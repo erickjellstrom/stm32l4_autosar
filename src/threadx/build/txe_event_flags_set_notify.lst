@@ -1,0 +1,211 @@
+ARM GAS  /tmp/ccBdE829.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"txe_event_flags_set_notify.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/txe_event_flags_set_notify.c"
+  20              		.section	.text._txe_event_flags_set_notify,"ax",%progbits
+  21              		.align	1
+  22              		.global	_txe_event_flags_set_notify
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_txe_event_flags_set_notify:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/txe_event_flags_set_notify.c **** /***************************************************************************
+   2:common/src/txe_event_flags_set_notify.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/txe_event_flags_set_notify.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/txe_event_flags_set_notify.c ****  *
+   5:common/src/txe_event_flags_set_notify.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/txe_event_flags_set_notify.c ****  * terms of the MIT License which is available at
+   7:common/src/txe_event_flags_set_notify.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/txe_event_flags_set_notify.c ****  *
+   9:common/src/txe_event_flags_set_notify.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/txe_event_flags_set_notify.c ****  **************************************************************************/
+  11:common/src/txe_event_flags_set_notify.c **** 
+  12:common/src/txe_event_flags_set_notify.c **** 
+  13:common/src/txe_event_flags_set_notify.c **** /**************************************************************************/
+  14:common/src/txe_event_flags_set_notify.c **** /**************************************************************************/
+  15:common/src/txe_event_flags_set_notify.c **** /**                                                                       */
+  16:common/src/txe_event_flags_set_notify.c **** /** ThreadX Component                                                     */
+  17:common/src/txe_event_flags_set_notify.c **** /**                                                                       */
+  18:common/src/txe_event_flags_set_notify.c **** /**   Event Flags                                                         */
+  19:common/src/txe_event_flags_set_notify.c **** /**                                                                       */
+  20:common/src/txe_event_flags_set_notify.c **** /**************************************************************************/
+  21:common/src/txe_event_flags_set_notify.c **** /**************************************************************************/
+  22:common/src/txe_event_flags_set_notify.c **** 
+  23:common/src/txe_event_flags_set_notify.c **** #define TX_SOURCE_CODE
+  24:common/src/txe_event_flags_set_notify.c **** 
+  25:common/src/txe_event_flags_set_notify.c **** 
+  26:common/src/txe_event_flags_set_notify.c **** /* Include necessary system files.  */
+  27:common/src/txe_event_flags_set_notify.c **** 
+  28:common/src/txe_event_flags_set_notify.c **** #include "tx_api.h"
+  29:common/src/txe_event_flags_set_notify.c **** #include "tx_event_flags.h"
+ARM GAS  /tmp/ccBdE829.s 			page 2
+
+
+  30:common/src/txe_event_flags_set_notify.c **** 
+  31:common/src/txe_event_flags_set_notify.c **** 
+  32:common/src/txe_event_flags_set_notify.c **** /**************************************************************************/
+  33:common/src/txe_event_flags_set_notify.c **** /*                                                                        */
+  34:common/src/txe_event_flags_set_notify.c **** /*  FUNCTION                                               RELEASE        */
+  35:common/src/txe_event_flags_set_notify.c **** /*                                                                        */
+  36:common/src/txe_event_flags_set_notify.c **** /*    _txe_event_flags_set_notify                         PORTABLE C      */
+  37:common/src/txe_event_flags_set_notify.c **** /*                                                           6.1          */
+  38:common/src/txe_event_flags_set_notify.c **** /*  AUTHOR                                                                */
+  39:common/src/txe_event_flags_set_notify.c **** /*                                                                        */
+  40:common/src/txe_event_flags_set_notify.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  41:common/src/txe_event_flags_set_notify.c **** /*                                                                        */
+  42:common/src/txe_event_flags_set_notify.c **** /*  DESCRIPTION                                                           */
+  43:common/src/txe_event_flags_set_notify.c **** /*                                                                        */
+  44:common/src/txe_event_flags_set_notify.c **** /*    This function checks for errors in the event flags set notify       */
+  45:common/src/txe_event_flags_set_notify.c **** /*    callback function call.                                             */
+  46:common/src/txe_event_flags_set_notify.c **** /*                                                                        */
+  47:common/src/txe_event_flags_set_notify.c **** /*  INPUT                                                                 */
+  48:common/src/txe_event_flags_set_notify.c **** /*                                                                        */
+  49:common/src/txe_event_flags_set_notify.c **** /*    group_ptr                             Pointer to group control block*/
+  50:common/src/txe_event_flags_set_notify.c **** /*    group_put_notify                      Application callback function */
+  51:common/src/txe_event_flags_set_notify.c **** /*                                            (TX_NULL disables notify)   */
+  52:common/src/txe_event_flags_set_notify.c **** /*                                                                        */
+  53:common/src/txe_event_flags_set_notify.c **** /*  OUTPUT                                                                */
+  54:common/src/txe_event_flags_set_notify.c **** /*                                                                        */
+  55:common/src/txe_event_flags_set_notify.c **** /*    status                                Service return status         */
+  56:common/src/txe_event_flags_set_notify.c **** /*                                                                        */
+  57:common/src/txe_event_flags_set_notify.c **** /*  CALLS                                                                 */
+  58:common/src/txe_event_flags_set_notify.c **** /*                                                                        */
+  59:common/src/txe_event_flags_set_notify.c **** /*    _tx_event_flags_set_notify            Actual event flags set notify */
+  60:common/src/txe_event_flags_set_notify.c **** /*                                            call                        */
+  61:common/src/txe_event_flags_set_notify.c **** /*                                                                        */
+  62:common/src/txe_event_flags_set_notify.c **** /*  CALLED BY                                                             */
+  63:common/src/txe_event_flags_set_notify.c **** /*                                                                        */
+  64:common/src/txe_event_flags_set_notify.c **** /*    Application Code                                                    */
+  65:common/src/txe_event_flags_set_notify.c **** /*                                                                        */
+  66:common/src/txe_event_flags_set_notify.c **** /**************************************************************************/
+  67:common/src/txe_event_flags_set_notify.c **** UINT  _txe_event_flags_set_notify(TX_EVENT_FLAGS_GROUP *group_ptr, VOID (*events_set_notify)(TX_EVE
+  68:common/src/txe_event_flags_set_notify.c **** {
+  30              		.loc 1 68 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  69:common/src/txe_event_flags_set_notify.c **** 
+  70:common/src/txe_event_flags_set_notify.c **** UINT    status;
+  34              		.loc 1 70 1 view .LVU1
+  71:common/src/txe_event_flags_set_notify.c **** 
+  72:common/src/txe_event_flags_set_notify.c **** 
+  73:common/src/txe_event_flags_set_notify.c ****     /* Check for an invalid group pointer.  */
+  74:common/src/txe_event_flags_set_notify.c ****     if (group_ptr == TX_NULL)
+  35              		.loc 1 74 5 view .LVU2
+  36              		.loc 1 74 8 is_stmt 0 view .LVU3
+  37 0000 58B1     		cbz	r0, .L3
+  68:common/src/txe_event_flags_set_notify.c **** 
+  38              		.loc 1 68 1 view .LVU4
+  39 0002 08B5     		push	{r3, lr}
+  40              		.cfi_def_cfa_offset 8
+ARM GAS  /tmp/ccBdE829.s 			page 3
+
+
+  41              		.cfi_offset 3, -8
+  42              		.cfi_offset 14, -4
+  43 0004 0346     		mov	r3, r0
+  75:common/src/txe_event_flags_set_notify.c ****     {
+  76:common/src/txe_event_flags_set_notify.c **** 
+  77:common/src/txe_event_flags_set_notify.c ****         /* Event flags group pointer is invalid, return appropriate error code.  */
+  78:common/src/txe_event_flags_set_notify.c ****         status =  TX_GROUP_ERROR;
+  79:common/src/txe_event_flags_set_notify.c ****     }
+  80:common/src/txe_event_flags_set_notify.c **** 
+  81:common/src/txe_event_flags_set_notify.c ****     /* Now check for invalid event group ID.  */
+  82:common/src/txe_event_flags_set_notify.c ****     else if (group_ptr -> tx_event_flags_group_id != TX_EVENT_FLAGS_ID)
+  44              		.loc 1 82 10 is_stmt 1 view .LVU5
+  45              		.loc 1 82 24 is_stmt 0 view .LVU6
+  46 0006 0068     		ldr	r0, [r0]
+  47              	.LVL1:
+  48              		.loc 1 82 13 view .LVU7
+  49 0008 054A     		ldr	r2, .L10
+  50 000a 9042     		cmp	r0, r2
+  51 000c 01D0     		beq	.L9
+  83:common/src/txe_event_flags_set_notify.c ****     {
+  84:common/src/txe_event_flags_set_notify.c **** 
+  85:common/src/txe_event_flags_set_notify.c ****         /* Event flags group pointer is invalid, return appropriate error code.  */
+  86:common/src/txe_event_flags_set_notify.c ****         status =  TX_GROUP_ERROR;
+  52              		.loc 1 86 16 view .LVU8
+  53 000e 0620     		movs	r0, #6
+  54              	.LVL2:
+  87:common/src/txe_event_flags_set_notify.c ****     }
+  88:common/src/txe_event_flags_set_notify.c ****     else
+  89:common/src/txe_event_flags_set_notify.c ****     {
+  90:common/src/txe_event_flags_set_notify.c **** 
+  91:common/src/txe_event_flags_set_notify.c ****         /* Call actual event flags set notify function.  */
+  92:common/src/txe_event_flags_set_notify.c ****         status =  _tx_event_flags_set_notify(group_ptr, events_set_notify);
+  93:common/src/txe_event_flags_set_notify.c ****     }
+  94:common/src/txe_event_flags_set_notify.c **** 
+  95:common/src/txe_event_flags_set_notify.c ****     /* Return completion status.  */
+  96:common/src/txe_event_flags_set_notify.c ****     return(status);
+  55              		.loc 1 96 5 is_stmt 1 view .LVU9
+  56              	.L1:
+  97:common/src/txe_event_flags_set_notify.c **** }
+  57              		.loc 1 97 1 is_stmt 0 view .LVU10
+  58 0010 08BD     		pop	{r3, pc}
+  59              	.LVL3:
+  60              	.L9:
+  92:common/src/txe_event_flags_set_notify.c ****     }
+  61              		.loc 1 92 9 is_stmt 1 view .LVU11
+  92:common/src/txe_event_flags_set_notify.c ****     }
+  62              		.loc 1 92 19 is_stmt 0 view .LVU12
+  63 0012 1846     		mov	r0, r3
+  64 0014 FFF7FEFF 		bl	_tx_event_flags_set_notify
+  65              	.LVL4:
+  92:common/src/txe_event_flags_set_notify.c ****     }
+  66              		.loc 1 92 19 view .LVU13
+  67 0018 FAE7     		b	.L1
+  68              	.LVL5:
+  69              	.L3:
+  70              		.cfi_def_cfa_offset 0
+  71              		.cfi_restore 3
+ARM GAS  /tmp/ccBdE829.s 			page 4
+
+
+  72              		.cfi_restore 14
+  78:common/src/txe_event_flags_set_notify.c ****     }
+  73              		.loc 1 78 16 view .LVU14
+  74 001a 0620     		movs	r0, #6
+  75              	.LVL6:
+  76              		.loc 1 97 1 view .LVU15
+  77 001c 7047     		bx	lr
+  78              	.L11:
+  79 001e 00BF     		.align	2
+  80              	.L10:
+  81 0020 4E445644 		.word	1146504270
+  82              		.cfi_endproc
+  83              	.LFE8:
+  85              		.text
+  86              	.Letext0:
+  87              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+  88              		.file 3 "common/inc/tx_api.h"
+ARM GAS  /tmp/ccBdE829.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 txe_event_flags_set_notify.c
+     /tmp/ccBdE829.s:21     .text._txe_event_flags_set_notify:00000000 $t
+     /tmp/ccBdE829.s:27     .text._txe_event_flags_set_notify:00000000 _txe_event_flags_set_notify
+     /tmp/ccBdE829.s:81     .text._txe_event_flags_set_notify:00000020 $d
+
+UNDEFINED SYMBOLS
+_tx_event_flags_set_notify

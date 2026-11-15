@@ -1,0 +1,207 @@
+ARM GAS  /tmp/ccGZpJX5.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"txe_thread_suspend.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/txe_thread_suspend.c"
+  20              		.section	.text._txe_thread_suspend,"ax",%progbits
+  21              		.align	1
+  22              		.global	_txe_thread_suspend
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_txe_thread_suspend:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/txe_thread_suspend.c **** /***************************************************************************
+   2:common/src/txe_thread_suspend.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/txe_thread_suspend.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/txe_thread_suspend.c ****  *
+   5:common/src/txe_thread_suspend.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/txe_thread_suspend.c ****  * terms of the MIT License which is available at
+   7:common/src/txe_thread_suspend.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/txe_thread_suspend.c ****  *
+   9:common/src/txe_thread_suspend.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/txe_thread_suspend.c ****  **************************************************************************/
+  11:common/src/txe_thread_suspend.c **** 
+  12:common/src/txe_thread_suspend.c **** 
+  13:common/src/txe_thread_suspend.c **** /**************************************************************************/
+  14:common/src/txe_thread_suspend.c **** /**************************************************************************/
+  15:common/src/txe_thread_suspend.c **** /**                                                                       */
+  16:common/src/txe_thread_suspend.c **** /** ThreadX Component                                                     */
+  17:common/src/txe_thread_suspend.c **** /**                                                                       */
+  18:common/src/txe_thread_suspend.c **** /**   Thread                                                              */
+  19:common/src/txe_thread_suspend.c **** /**                                                                       */
+  20:common/src/txe_thread_suspend.c **** /**************************************************************************/
+  21:common/src/txe_thread_suspend.c **** /**************************************************************************/
+  22:common/src/txe_thread_suspend.c **** 
+  23:common/src/txe_thread_suspend.c **** #define TX_SOURCE_CODE
+  24:common/src/txe_thread_suspend.c **** 
+  25:common/src/txe_thread_suspend.c **** 
+  26:common/src/txe_thread_suspend.c **** /* Include necessary system files.  */
+  27:common/src/txe_thread_suspend.c **** 
+  28:common/src/txe_thread_suspend.c **** #include "tx_api.h"
+  29:common/src/txe_thread_suspend.c **** #include "tx_thread.h"
+ARM GAS  /tmp/ccGZpJX5.s 			page 2
+
+
+  30:common/src/txe_thread_suspend.c **** 
+  31:common/src/txe_thread_suspend.c **** 
+  32:common/src/txe_thread_suspend.c **** /**************************************************************************/
+  33:common/src/txe_thread_suspend.c **** /*                                                                        */
+  34:common/src/txe_thread_suspend.c **** /*  FUNCTION                                               RELEASE        */
+  35:common/src/txe_thread_suspend.c **** /*                                                                        */
+  36:common/src/txe_thread_suspend.c **** /*    _txe_thread_suspend                                 PORTABLE C      */
+  37:common/src/txe_thread_suspend.c **** /*                                                           6.1          */
+  38:common/src/txe_thread_suspend.c **** /*  AUTHOR                                                                */
+  39:common/src/txe_thread_suspend.c **** /*                                                                        */
+  40:common/src/txe_thread_suspend.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  41:common/src/txe_thread_suspend.c **** /*                                                                        */
+  42:common/src/txe_thread_suspend.c **** /*  DESCRIPTION                                                           */
+  43:common/src/txe_thread_suspend.c **** /*                                                                        */
+  44:common/src/txe_thread_suspend.c **** /*    This function checks for errors in the thread suspend function      */
+  45:common/src/txe_thread_suspend.c **** /*    call.                                                               */
+  46:common/src/txe_thread_suspend.c **** /*                                                                        */
+  47:common/src/txe_thread_suspend.c **** /*  INPUT                                                                 */
+  48:common/src/txe_thread_suspend.c **** /*                                                                        */
+  49:common/src/txe_thread_suspend.c **** /*    thread_ptr                            Pointer to thread to suspend  */
+  50:common/src/txe_thread_suspend.c **** /*                                                                        */
+  51:common/src/txe_thread_suspend.c **** /*  OUTPUT                                                                */
+  52:common/src/txe_thread_suspend.c **** /*                                                                        */
+  53:common/src/txe_thread_suspend.c **** /*    TX_THREAD_ERROR                       Invalid thread pointer        */
+  54:common/src/txe_thread_suspend.c **** /*    TX_CALLER_ERROR                       Invalid caller of function    */
+  55:common/src/txe_thread_suspend.c **** /*    status                                Actual completion status      */
+  56:common/src/txe_thread_suspend.c **** /*                                                                        */
+  57:common/src/txe_thread_suspend.c **** /*  CALLS                                                                 */
+  58:common/src/txe_thread_suspend.c **** /*                                                                        */
+  59:common/src/txe_thread_suspend.c **** /*    _tx_thread_suspend                    Actual thread suspension      */
+  60:common/src/txe_thread_suspend.c **** /*                                                                        */
+  61:common/src/txe_thread_suspend.c **** /*  CALLED BY                                                             */
+  62:common/src/txe_thread_suspend.c **** /*                                                                        */
+  63:common/src/txe_thread_suspend.c **** /*    Application code                                                    */
+  64:common/src/txe_thread_suspend.c **** /*                                                                        */
+  65:common/src/txe_thread_suspend.c **** /**************************************************************************/
+  66:common/src/txe_thread_suspend.c **** UINT  _txe_thread_suspend(TX_THREAD *thread_ptr)
+  67:common/src/txe_thread_suspend.c **** {
+  30              		.loc 1 67 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  68:common/src/txe_thread_suspend.c **** 
+  69:common/src/txe_thread_suspend.c **** UINT    status;
+  34              		.loc 1 69 1 view .LVU1
+  70:common/src/txe_thread_suspend.c **** 
+  71:common/src/txe_thread_suspend.c **** 
+  72:common/src/txe_thread_suspend.c ****     /* Check for an invalid thread pointer.  */
+  73:common/src/txe_thread_suspend.c ****     if (thread_ptr == TX_NULL)
+  35              		.loc 1 73 5 view .LVU2
+  36              		.loc 1 73 8 is_stmt 0 view .LVU3
+  37 0000 48B1     		cbz	r0, .L3
+  67:common/src/txe_thread_suspend.c **** 
+  38              		.loc 1 67 1 view .LVU4
+  39 0002 08B5     		push	{r3, lr}
+  40              		.cfi_def_cfa_offset 8
+  41              		.cfi_offset 3, -8
+ARM GAS  /tmp/ccGZpJX5.s 			page 3
+
+
+  42              		.cfi_offset 14, -4
+  74:common/src/txe_thread_suspend.c ****     {
+  75:common/src/txe_thread_suspend.c **** 
+  76:common/src/txe_thread_suspend.c ****         /* Thread pointer is invalid, return appropriate error code.  */
+  77:common/src/txe_thread_suspend.c ****         status =  TX_THREAD_ERROR;
+  78:common/src/txe_thread_suspend.c ****     }
+  79:common/src/txe_thread_suspend.c **** 
+  80:common/src/txe_thread_suspend.c ****     /* Now check for invalid thread ID.  */
+  81:common/src/txe_thread_suspend.c ****     else if (thread_ptr -> tx_thread_id != TX_THREAD_ID)
+  43              		.loc 1 81 10 is_stmt 1 view .LVU5
+  44              		.loc 1 81 25 is_stmt 0 view .LVU6
+  45 0004 0168     		ldr	r1, [r0]
+  46              		.loc 1 81 13 view .LVU7
+  47 0006 054A     		ldr	r2, .L10
+  48 0008 9142     		cmp	r1, r2
+  49 000a 01D0     		beq	.L9
+  82:common/src/txe_thread_suspend.c ****     {
+  83:common/src/txe_thread_suspend.c **** 
+  84:common/src/txe_thread_suspend.c ****         /* Thread pointer is invalid, return appropriate error code.  */
+  85:common/src/txe_thread_suspend.c ****         status =  TX_THREAD_ERROR;
+  50              		.loc 1 85 16 view .LVU8
+  51 000c 0E20     		movs	r0, #14
+  52              	.LVL1:
+  86:common/src/txe_thread_suspend.c ****     }
+  87:common/src/txe_thread_suspend.c ****     else
+  88:common/src/txe_thread_suspend.c ****     {
+  89:common/src/txe_thread_suspend.c **** 
+  90:common/src/txe_thread_suspend.c ****         /* Call actual thread suspend function.  */
+  91:common/src/txe_thread_suspend.c ****         status =  _tx_thread_suspend(thread_ptr);
+  92:common/src/txe_thread_suspend.c ****     }
+  93:common/src/txe_thread_suspend.c **** 
+  94:common/src/txe_thread_suspend.c ****     /* Return completion status.  */
+  95:common/src/txe_thread_suspend.c ****     return(status);
+  53              		.loc 1 95 5 is_stmt 1 view .LVU9
+  54              	.L1:
+  96:common/src/txe_thread_suspend.c **** }
+  55              		.loc 1 96 1 is_stmt 0 view .LVU10
+  56 000e 08BD     		pop	{r3, pc}
+  57              	.LVL2:
+  58              	.L9:
+  91:common/src/txe_thread_suspend.c ****     }
+  59              		.loc 1 91 9 is_stmt 1 view .LVU11
+  91:common/src/txe_thread_suspend.c ****     }
+  60              		.loc 1 91 19 is_stmt 0 view .LVU12
+  61 0010 FFF7FEFF 		bl	_tx_thread_suspend
+  62              	.LVL3:
+  91:common/src/txe_thread_suspend.c ****     }
+  63              		.loc 1 91 19 view .LVU13
+  64 0014 FBE7     		b	.L1
+  65              	.LVL4:
+  66              	.L3:
+  67              		.cfi_def_cfa_offset 0
+  68              		.cfi_restore 3
+  69              		.cfi_restore 14
+  77:common/src/txe_thread_suspend.c ****     }
+  70              		.loc 1 77 16 view .LVU14
+  71 0016 0E20     		movs	r0, #14
+ARM GAS  /tmp/ccGZpJX5.s 			page 4
+
+
+  72              	.LVL5:
+  73              		.loc 1 96 1 view .LVU15
+  74 0018 7047     		bx	lr
+  75              	.L11:
+  76 001a 00BF     		.align	2
+  77              	.L10:
+  78 001c 44524854 		.word	1414025796
+  79              		.cfi_endproc
+  80              	.LFE8:
+  82              		.text
+  83              	.Letext0:
+  84              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+  85              		.file 3 "common/inc/tx_api.h"
+ARM GAS  /tmp/ccGZpJX5.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 txe_thread_suspend.c
+     /tmp/ccGZpJX5.s:21     .text._txe_thread_suspend:00000000 $t
+     /tmp/ccGZpJX5.s:27     .text._txe_thread_suspend:00000000 _txe_thread_suspend
+     /tmp/ccGZpJX5.s:78     .text._txe_thread_suspend:0000001c $d
+
+UNDEFINED SYMBOLS
+_tx_thread_suspend

@@ -1,0 +1,204 @@
+ARM GAS  /tmp/ccMECiqv.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tx_trace_initialize.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/tx_trace_initialize.c"
+  20              		.section	.text._tx_trace_initialize,"ax",%progbits
+  21              		.align	1
+  22              		.global	_tx_trace_initialize
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_tx_trace_initialize:
+  28              	.LFB8:
+   1:common/src/tx_trace_initialize.c **** /***************************************************************************
+   2:common/src/tx_trace_initialize.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/tx_trace_initialize.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/tx_trace_initialize.c ****  *
+   5:common/src/tx_trace_initialize.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/tx_trace_initialize.c ****  * terms of the MIT License which is available at
+   7:common/src/tx_trace_initialize.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/tx_trace_initialize.c ****  *
+   9:common/src/tx_trace_initialize.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/tx_trace_initialize.c ****  **************************************************************************/
+  11:common/src/tx_trace_initialize.c **** 
+  12:common/src/tx_trace_initialize.c **** 
+  13:common/src/tx_trace_initialize.c **** /**************************************************************************/
+  14:common/src/tx_trace_initialize.c **** /**************************************************************************/
+  15:common/src/tx_trace_initialize.c **** /**                                                                       */
+  16:common/src/tx_trace_initialize.c **** /** ThreadX Component                                                     */
+  17:common/src/tx_trace_initialize.c **** /**                                                                       */
+  18:common/src/tx_trace_initialize.c **** /**   Trace                                                               */
+  19:common/src/tx_trace_initialize.c **** /**                                                                       */
+  20:common/src/tx_trace_initialize.c **** /**************************************************************************/
+  21:common/src/tx_trace_initialize.c **** /**************************************************************************/
+  22:common/src/tx_trace_initialize.c **** 
+  23:common/src/tx_trace_initialize.c **** #define TX_SOURCE_CODE
+  24:common/src/tx_trace_initialize.c **** 
+  25:common/src/tx_trace_initialize.c **** 
+  26:common/src/tx_trace_initialize.c **** /* Include necessary system files.  */
+  27:common/src/tx_trace_initialize.c **** 
+  28:common/src/tx_trace_initialize.c **** #include "tx_api.h"
+  29:common/src/tx_trace_initialize.c **** #include "tx_trace.h"
+  30:common/src/tx_trace_initialize.c **** #ifdef TX_ENABLE_EVENT_TRACE
+ARM GAS  /tmp/ccMECiqv.s 			page 2
+
+
+  31:common/src/tx_trace_initialize.c **** 
+  32:common/src/tx_trace_initialize.c **** 
+  33:common/src/tx_trace_initialize.c **** /* Define the pointer to the start of the trace buffer control structure.   */
+  34:common/src/tx_trace_initialize.c **** 
+  35:common/src/tx_trace_initialize.c **** TX_TRACE_HEADER                   *_tx_trace_header_ptr;
+  36:common/src/tx_trace_initialize.c **** 
+  37:common/src/tx_trace_initialize.c **** 
+  38:common/src/tx_trace_initialize.c **** /* Define the pointer to the start of the trace object registry area in the trace buffer.  */
+  39:common/src/tx_trace_initialize.c **** 
+  40:common/src/tx_trace_initialize.c **** TX_TRACE_OBJECT_ENTRY             *_tx_trace_registry_start_ptr;
+  41:common/src/tx_trace_initialize.c **** 
+  42:common/src/tx_trace_initialize.c **** 
+  43:common/src/tx_trace_initialize.c **** /* Define the pointer to the end of the trace object registry area in the trace buffer.  */
+  44:common/src/tx_trace_initialize.c **** 
+  45:common/src/tx_trace_initialize.c **** TX_TRACE_OBJECT_ENTRY             *_tx_trace_registry_end_ptr;
+  46:common/src/tx_trace_initialize.c **** 
+  47:common/src/tx_trace_initialize.c **** 
+  48:common/src/tx_trace_initialize.c **** /* Define the pointer to the starting entry of the actual trace event area of the trace buffer.  */
+  49:common/src/tx_trace_initialize.c **** 
+  50:common/src/tx_trace_initialize.c **** TX_TRACE_BUFFER_ENTRY             *_tx_trace_buffer_start_ptr;
+  51:common/src/tx_trace_initialize.c **** 
+  52:common/src/tx_trace_initialize.c **** 
+  53:common/src/tx_trace_initialize.c **** /* Define the pointer to the ending entry of the actual trace event area of the trace buffer.  */
+  54:common/src/tx_trace_initialize.c **** 
+  55:common/src/tx_trace_initialize.c **** TX_TRACE_BUFFER_ENTRY             *_tx_trace_buffer_end_ptr;
+  56:common/src/tx_trace_initialize.c **** 
+  57:common/src/tx_trace_initialize.c **** 
+  58:common/src/tx_trace_initialize.c **** /* Define the pointer to the current entry of the actual trace event area of the trace buffer.  */
+  59:common/src/tx_trace_initialize.c **** 
+  60:common/src/tx_trace_initialize.c **** TX_TRACE_BUFFER_ENTRY             *_tx_trace_buffer_current_ptr;
+  61:common/src/tx_trace_initialize.c **** 
+  62:common/src/tx_trace_initialize.c **** 
+  63:common/src/tx_trace_initialize.c **** /* Define the trace event enable bits, where each bit represents a type of event that can be enable
+  64:common/src/tx_trace_initialize.c ****    or disabled dynamically by the application.  */
+  65:common/src/tx_trace_initialize.c **** 
+  66:common/src/tx_trace_initialize.c **** ULONG                            _tx_trace_event_enable_bits;
+  67:common/src/tx_trace_initialize.c **** 
+  68:common/src/tx_trace_initialize.c **** 
+  69:common/src/tx_trace_initialize.c **** /* Define a counter that is used in environments that don't have a timer source. This counter
+  70:common/src/tx_trace_initialize.c ****    is incremented on each use giving each event a unique timestamp.  */
+  71:common/src/tx_trace_initialize.c **** 
+  72:common/src/tx_trace_initialize.c **** ULONG                             _tx_trace_simulated_time;
+  73:common/src/tx_trace_initialize.c **** 
+  74:common/src/tx_trace_initialize.c **** 
+  75:common/src/tx_trace_initialize.c **** /* Define the function pointer used to call the application when the trace buffer wraps. If NULL,
+  76:common/src/tx_trace_initialize.c ****    the application has not registered a callback function.  */
+  77:common/src/tx_trace_initialize.c **** 
+  78:common/src/tx_trace_initialize.c **** VOID                             (*_tx_trace_full_notify_function)(VOID *buffer);
+  79:common/src/tx_trace_initialize.c **** 
+  80:common/src/tx_trace_initialize.c **** 
+  81:common/src/tx_trace_initialize.c **** /* Define the total number of registry entries.  */
+  82:common/src/tx_trace_initialize.c **** 
+  83:common/src/tx_trace_initialize.c **** ULONG                             _tx_trace_total_registry_entries;
+  84:common/src/tx_trace_initialize.c **** 
+  85:common/src/tx_trace_initialize.c **** 
+  86:common/src/tx_trace_initialize.c **** /* Define a counter that is used to track the number of available registry entries.  */
+  87:common/src/tx_trace_initialize.c **** 
+ARM GAS  /tmp/ccMECiqv.s 			page 3
+
+
+  88:common/src/tx_trace_initialize.c **** ULONG                             _tx_trace_available_registry_entries;
+  89:common/src/tx_trace_initialize.c **** 
+  90:common/src/tx_trace_initialize.c **** 
+  91:common/src/tx_trace_initialize.c **** /* Define an index that represents the start of the registry search.  */
+  92:common/src/tx_trace_initialize.c **** 
+  93:common/src/tx_trace_initialize.c **** ULONG                             _tx_trace_registry_search_start;
+  94:common/src/tx_trace_initialize.c **** 
+  95:common/src/tx_trace_initialize.c **** #endif
+  96:common/src/tx_trace_initialize.c **** 
+  97:common/src/tx_trace_initialize.c **** 
+  98:common/src/tx_trace_initialize.c **** /**************************************************************************/
+  99:common/src/tx_trace_initialize.c **** /*                                                                        */
+ 100:common/src/tx_trace_initialize.c **** /*  FUNCTION                                               RELEASE        */
+ 101:common/src/tx_trace_initialize.c **** /*                                                                        */
+ 102:common/src/tx_trace_initialize.c **** /*    _tx_trace_initialize                                PORTABLE C      */
+ 103:common/src/tx_trace_initialize.c **** /*                                                           6.1          */
+ 104:common/src/tx_trace_initialize.c **** /*  AUTHOR                                                                */
+ 105:common/src/tx_trace_initialize.c **** /*                                                                        */
+ 106:common/src/tx_trace_initialize.c **** /*    William E. Lamie, Microsoft Corporation                             */
+ 107:common/src/tx_trace_initialize.c **** /*                                                                        */
+ 108:common/src/tx_trace_initialize.c **** /*  DESCRIPTION                                                           */
+ 109:common/src/tx_trace_initialize.c **** /*                                                                        */
+ 110:common/src/tx_trace_initialize.c **** /*    This function initializes the various control data structures for   */
+ 111:common/src/tx_trace_initialize.c **** /*    the trace component.                                                */
+ 112:common/src/tx_trace_initialize.c **** /*                                                                        */
+ 113:common/src/tx_trace_initialize.c **** /*  INPUT                                                                 */
+ 114:common/src/tx_trace_initialize.c **** /*                                                                        */
+ 115:common/src/tx_trace_initialize.c **** /*    None                                                                */
+ 116:common/src/tx_trace_initialize.c **** /*                                                                        */
+ 117:common/src/tx_trace_initialize.c **** /*  OUTPUT                                                                */
+ 118:common/src/tx_trace_initialize.c **** /*                                                                        */
+ 119:common/src/tx_trace_initialize.c **** /*    None                                                                */
+ 120:common/src/tx_trace_initialize.c **** /*                                                                        */
+ 121:common/src/tx_trace_initialize.c **** /*  CALLS                                                                 */
+ 122:common/src/tx_trace_initialize.c **** /*                                                                        */
+ 123:common/src/tx_trace_initialize.c **** /*    None                                                                */
+ 124:common/src/tx_trace_initialize.c **** /*                                                                        */
+ 125:common/src/tx_trace_initialize.c **** /*  CALLED BY                                                             */
+ 126:common/src/tx_trace_initialize.c **** /*                                                                        */
+ 127:common/src/tx_trace_initialize.c **** /*    _tx_initialize_high_level         High level initialization         */
+ 128:common/src/tx_trace_initialize.c **** /*                                                                        */
+ 129:common/src/tx_trace_initialize.c **** /**************************************************************************/
+ 130:common/src/tx_trace_initialize.c **** VOID  _tx_trace_initialize(VOID)
+ 131:common/src/tx_trace_initialize.c **** {
+  29              		.loc 1 131 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+ 132:common/src/tx_trace_initialize.c **** 
+ 133:common/src/tx_trace_initialize.c **** #ifdef TX_ENABLE_EVENT_TRACE
+ 134:common/src/tx_trace_initialize.c **** #ifndef TX_DISABLE_REDUNDANT_CLEARING
+ 135:common/src/tx_trace_initialize.c **** 
+ 136:common/src/tx_trace_initialize.c ****     /* Initialize all the pointers to the trace buffer to NULL.  */
+ 137:common/src/tx_trace_initialize.c ****     _tx_trace_header_ptr =          TX_NULL;
+ 138:common/src/tx_trace_initialize.c ****     _tx_trace_registry_start_ptr =  TX_NULL;
+ 139:common/src/tx_trace_initialize.c ****     _tx_trace_registry_end_ptr =    TX_NULL;
+ARM GAS  /tmp/ccMECiqv.s 			page 4
+
+
+ 140:common/src/tx_trace_initialize.c ****     _tx_trace_buffer_start_ptr =    TX_NULL;
+ 141:common/src/tx_trace_initialize.c ****     _tx_trace_buffer_end_ptr =      TX_NULL;
+ 142:common/src/tx_trace_initialize.c ****     _tx_trace_buffer_current_ptr =  TX_NULL;
+ 143:common/src/tx_trace_initialize.c **** #endif
+ 144:common/src/tx_trace_initialize.c **** #endif
+ 145:common/src/tx_trace_initialize.c **** }
+  34              		.loc 1 145 1 view .LVU1
+  35 0000 7047     		bx	lr
+  36              		.cfi_endproc
+  37              	.LFE8:
+  39              		.text
+  40              	.Letext0:
+ARM GAS  /tmp/ccMECiqv.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tx_trace_initialize.c
+     /tmp/ccMECiqv.s:21     .text._tx_trace_initialize:00000000 $t
+     /tmp/ccMECiqv.s:27     .text._tx_trace_initialize:00000000 _tx_trace_initialize
+
+NO UNDEFINED SYMBOLS

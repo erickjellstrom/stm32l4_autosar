@@ -1,0 +1,374 @@
+ARM GAS  /tmp/ccDkJ7kV.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tx_initialize_high_level.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/tx_initialize_high_level.c"
+  20              		.section	.text._tx_initialize_high_level,"ax",%progbits
+  21              		.align	1
+  22              		.global	_tx_initialize_high_level
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_tx_initialize_high_level:
+  28              	.LFB8:
+   1:common/src/tx_initialize_high_level.c **** /***************************************************************************
+   2:common/src/tx_initialize_high_level.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/tx_initialize_high_level.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/tx_initialize_high_level.c ****  *
+   5:common/src/tx_initialize_high_level.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/tx_initialize_high_level.c ****  * terms of the MIT License which is available at
+   7:common/src/tx_initialize_high_level.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/tx_initialize_high_level.c ****  *
+   9:common/src/tx_initialize_high_level.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/tx_initialize_high_level.c ****  **************************************************************************/
+  11:common/src/tx_initialize_high_level.c **** 
+  12:common/src/tx_initialize_high_level.c **** 
+  13:common/src/tx_initialize_high_level.c **** /**************************************************************************/
+  14:common/src/tx_initialize_high_level.c **** /**************************************************************************/
+  15:common/src/tx_initialize_high_level.c **** /**                                                                       */
+  16:common/src/tx_initialize_high_level.c **** /** ThreadX Component                                                     */
+  17:common/src/tx_initialize_high_level.c **** /**                                                                       */
+  18:common/src/tx_initialize_high_level.c **** /**   Initialize                                                          */
+  19:common/src/tx_initialize_high_level.c **** /**                                                                       */
+  20:common/src/tx_initialize_high_level.c **** /**************************************************************************/
+  21:common/src/tx_initialize_high_level.c **** /**************************************************************************/
+  22:common/src/tx_initialize_high_level.c **** 
+  23:common/src/tx_initialize_high_level.c **** #define TX_SOURCE_CODE
+  24:common/src/tx_initialize_high_level.c **** 
+  25:common/src/tx_initialize_high_level.c **** 
+  26:common/src/tx_initialize_high_level.c **** /* Include necessary system files.  */
+  27:common/src/tx_initialize_high_level.c **** 
+  28:common/src/tx_initialize_high_level.c **** #include "tx_api.h"
+  29:common/src/tx_initialize_high_level.c **** #include "tx_trace.h"
+  30:common/src/tx_initialize_high_level.c **** 
+ARM GAS  /tmp/ccDkJ7kV.s 			page 2
+
+
+  31:common/src/tx_initialize_high_level.c **** /* Determine if in-line initialization is required.  */
+  32:common/src/tx_initialize_high_level.c **** #ifdef TX_INLINE_INITIALIZATION
+  33:common/src/tx_initialize_high_level.c **** #define TX_INVOKE_INLINE_INITIALIZATION
+  34:common/src/tx_initialize_high_level.c **** #endif
+  35:common/src/tx_initialize_high_level.c **** 
+  36:common/src/tx_initialize_high_level.c **** #include "tx_initialize.h"
+  37:common/src/tx_initialize_high_level.c **** #include "tx_thread.h"
+  38:common/src/tx_initialize_high_level.c **** #include "tx_timer.h"
+  39:common/src/tx_initialize_high_level.c **** #include "tx_semaphore.h"
+  40:common/src/tx_initialize_high_level.c **** #include "tx_queue.h"
+  41:common/src/tx_initialize_high_level.c **** #include "tx_event_flags.h"
+  42:common/src/tx_initialize_high_level.c **** #include "tx_mutex.h"
+  43:common/src/tx_initialize_high_level.c **** #include "tx_block_pool.h"
+  44:common/src/tx_initialize_high_level.c **** #include "tx_byte_pool.h"
+  45:common/src/tx_initialize_high_level.c **** 
+  46:common/src/tx_initialize_high_level.c **** 
+  47:common/src/tx_initialize_high_level.c **** /* Define the unused memory pointer.  The value of the first available
+  48:common/src/tx_initialize_high_level.c ****    memory address is placed in this variable in the low-level
+  49:common/src/tx_initialize_high_level.c ****    initialization function.  The content of this variable is passed
+  50:common/src/tx_initialize_high_level.c ****    to the application's system definition function.  */
+  51:common/src/tx_initialize_high_level.c **** 
+  52:common/src/tx_initialize_high_level.c **** VOID     *_tx_initialize_unused_memory;
+  53:common/src/tx_initialize_high_level.c **** 
+  54:common/src/tx_initialize_high_level.c **** 
+  55:common/src/tx_initialize_high_level.c **** /**************************************************************************/
+  56:common/src/tx_initialize_high_level.c **** /*                                                                        */
+  57:common/src/tx_initialize_high_level.c **** /*  FUNCTION                                               RELEASE        */
+  58:common/src/tx_initialize_high_level.c **** /*                                                                        */
+  59:common/src/tx_initialize_high_level.c **** /*    _tx_initialize_high_level                           PORTABLE C      */
+  60:common/src/tx_initialize_high_level.c **** /*                                                           6.1          */
+  61:common/src/tx_initialize_high_level.c **** /*  AUTHOR                                                                */
+  62:common/src/tx_initialize_high_level.c **** /*                                                                        */
+  63:common/src/tx_initialize_high_level.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  64:common/src/tx_initialize_high_level.c **** /*                                                                        */
+  65:common/src/tx_initialize_high_level.c **** /*  DESCRIPTION                                                           */
+  66:common/src/tx_initialize_high_level.c **** /*                                                                        */
+  67:common/src/tx_initialize_high_level.c **** /*    This function is responsible for initializing all of the other      */
+  68:common/src/tx_initialize_high_level.c **** /*    components in the ThreadX real-time kernel.                         */
+  69:common/src/tx_initialize_high_level.c **** /*                                                                        */
+  70:common/src/tx_initialize_high_level.c **** /*  INPUT                                                                 */
+  71:common/src/tx_initialize_high_level.c **** /*                                                                        */
+  72:common/src/tx_initialize_high_level.c **** /*    None                                                                */
+  73:common/src/tx_initialize_high_level.c **** /*                                                                        */
+  74:common/src/tx_initialize_high_level.c **** /*  OUTPUT                                                                */
+  75:common/src/tx_initialize_high_level.c **** /*                                                                        */
+  76:common/src/tx_initialize_high_level.c **** /*    None                                                                */
+  77:common/src/tx_initialize_high_level.c **** /*                                                                        */
+  78:common/src/tx_initialize_high_level.c **** /*  CALLS                                                                 */
+  79:common/src/tx_initialize_high_level.c **** /*                                                                        */
+  80:common/src/tx_initialize_high_level.c **** /*    _tx_thread_initialize             Initialize the thread control     */
+  81:common/src/tx_initialize_high_level.c **** /*                                        component                       */
+  82:common/src/tx_initialize_high_level.c **** /*    _tx_timer_initialize              Initialize the timer control      */
+  83:common/src/tx_initialize_high_level.c **** /*                                        component                       */
+  84:common/src/tx_initialize_high_level.c **** /*    _tx_semaphore_initialize          Initialize the semaphore control  */
+  85:common/src/tx_initialize_high_level.c **** /*                                        component                       */
+  86:common/src/tx_initialize_high_level.c **** /*    _tx_queue_initialize              Initialize the queue control      */
+  87:common/src/tx_initialize_high_level.c **** /*                                        component                       */
+ARM GAS  /tmp/ccDkJ7kV.s 			page 3
+
+
+  88:common/src/tx_initialize_high_level.c **** /*    _tx_event_flags_initialize        Initialize the event flags control*/
+  89:common/src/tx_initialize_high_level.c **** /*                                        component                       */
+  90:common/src/tx_initialize_high_level.c **** /*    _tx_block_pool_initialize         Initialize the block pool control */
+  91:common/src/tx_initialize_high_level.c **** /*                                        component                       */
+  92:common/src/tx_initialize_high_level.c **** /*    _tx_byte_pool_initialize          Initialize the byte pool control  */
+  93:common/src/tx_initialize_high_level.c **** /*                                        component                       */
+  94:common/src/tx_initialize_high_level.c **** /*    _tx_mutex_initialize              Initialize the mutex control      */
+  95:common/src/tx_initialize_high_level.c **** /*                                        component                       */
+  96:common/src/tx_initialize_high_level.c **** /*                                                                        */
+  97:common/src/tx_initialize_high_level.c **** /*  CALLED BY                                                             */
+  98:common/src/tx_initialize_high_level.c **** /*                                                                        */
+  99:common/src/tx_initialize_high_level.c **** /*    _tx_initialize_kernel_enter       Kernel entry function             */
+ 100:common/src/tx_initialize_high_level.c **** /*    _tx_initialize_kernel_setup       Early kernel setup function that  */
+ 101:common/src/tx_initialize_high_level.c **** /*                                        is optionally called by         */
+ 102:common/src/tx_initialize_high_level.c **** /*                                        compiler's startup code.        */
+ 103:common/src/tx_initialize_high_level.c **** /*                                                                        */
+ 104:common/src/tx_initialize_high_level.c **** /**************************************************************************/
+ 105:common/src/tx_initialize_high_level.c **** VOID    _tx_initialize_high_level(VOID)
+ 106:common/src/tx_initialize_high_level.c **** {
+  29              		.loc 1 106 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33 0000 08B5     		push	{r3, lr}
+  34              		.cfi_def_cfa_offset 8
+  35              		.cfi_offset 3, -8
+  36              		.cfi_offset 14, -4
+ 107:common/src/tx_initialize_high_level.c **** 
+ 108:common/src/tx_initialize_high_level.c ****     /* Initialize event tracing, if enabled.  */
+ 109:common/src/tx_initialize_high_level.c ****     TX_TRACE_INITIALIZE
+ 110:common/src/tx_initialize_high_level.c **** 
+ 111:common/src/tx_initialize_high_level.c ****     /* Initialize the event log, if enabled.  */
+ 112:common/src/tx_initialize_high_level.c ****     TX_EL_INITIALIZE
+ 113:common/src/tx_initialize_high_level.c **** 
+ 114:common/src/tx_initialize_high_level.c ****     /* Call the thread control initialization function.  */
+ 115:common/src/tx_initialize_high_level.c ****     _tx_thread_initialize();
+  37              		.loc 1 115 5 view .LVU1
+  38 0002 FFF7FEFF 		bl	_tx_thread_initialize
+  39              	.LVL0:
+ 116:common/src/tx_initialize_high_level.c **** 
+ 117:common/src/tx_initialize_high_level.c **** #ifndef TX_NO_TIMER
+ 118:common/src/tx_initialize_high_level.c **** 
+ 119:common/src/tx_initialize_high_level.c ****     /* Call the timer control initialization function.  */
+ 120:common/src/tx_initialize_high_level.c ****     _tx_timer_initialize();
+  40              		.loc 1 120 5 view .LVU2
+  41 0006 FFF7FEFF 		bl	_tx_timer_initialize
+  42              	.LVL1:
+ 121:common/src/tx_initialize_high_level.c **** #endif
+ 122:common/src/tx_initialize_high_level.c **** 
+ 123:common/src/tx_initialize_high_level.c **** #ifndef TX_DISABLE_REDUNDANT_CLEARING
+ 124:common/src/tx_initialize_high_level.c **** 
+ 125:common/src/tx_initialize_high_level.c ****     /* Call the semaphore initialization function.  */
+ 126:common/src/tx_initialize_high_level.c ****     _tx_semaphore_initialize();
+  43              		.loc 1 126 5 view .LVU3
+  44 000a 0023     		movs	r3, #0
+  45 000c 0C4A     		ldr	r2, .L3
+  46 000e 1360     		str	r3, [r2]
+ARM GAS  /tmp/ccDkJ7kV.s 			page 4
+
+
+  47              		.loc 1 126 5 view .LVU4
+  48 0010 0C4A     		ldr	r2, .L3+4
+  49 0012 1360     		str	r3, [r2]
+ 127:common/src/tx_initialize_high_level.c **** 
+ 128:common/src/tx_initialize_high_level.c ****     /* Call the queue initialization function.  */
+ 129:common/src/tx_initialize_high_level.c ****     _tx_queue_initialize();
+  50              		.loc 1 129 5 view .LVU5
+  51 0014 0C4A     		ldr	r2, .L3+8
+  52 0016 1360     		str	r3, [r2]
+  53              		.loc 1 129 5 view .LVU6
+  54 0018 0C4A     		ldr	r2, .L3+12
+  55 001a 1360     		str	r3, [r2]
+ 130:common/src/tx_initialize_high_level.c **** 
+ 131:common/src/tx_initialize_high_level.c ****     /* Call the event flag initialization function.  */
+ 132:common/src/tx_initialize_high_level.c ****     _tx_event_flags_initialize();
+  56              		.loc 1 132 5 view .LVU7
+  57 001c 0C4A     		ldr	r2, .L3+16
+  58 001e 1360     		str	r3, [r2]
+  59              		.loc 1 132 5 view .LVU8
+  60 0020 0C4A     		ldr	r2, .L3+20
+  61 0022 1360     		str	r3, [r2]
+ 133:common/src/tx_initialize_high_level.c **** 
+ 134:common/src/tx_initialize_high_level.c ****     /* Call the block pool initialization function.  */
+ 135:common/src/tx_initialize_high_level.c ****     _tx_block_pool_initialize();
+  62              		.loc 1 135 5 view .LVU9
+  63 0024 0C4A     		ldr	r2, .L3+24
+  64 0026 1360     		str	r3, [r2]
+  65              		.loc 1 135 5 view .LVU10
+  66 0028 0C4A     		ldr	r2, .L3+28
+  67 002a 1360     		str	r3, [r2]
+ 136:common/src/tx_initialize_high_level.c **** 
+ 137:common/src/tx_initialize_high_level.c ****     /* Call the byte pool initialization function.  */
+ 138:common/src/tx_initialize_high_level.c ****     _tx_byte_pool_initialize();
+  68              		.loc 1 138 5 view .LVU11
+  69 002c 0C4A     		ldr	r2, .L3+32
+  70 002e 1360     		str	r3, [r2]
+  71              		.loc 1 138 5 view .LVU12
+  72 0030 0C4A     		ldr	r2, .L3+36
+  73 0032 1360     		str	r3, [r2]
+ 139:common/src/tx_initialize_high_level.c **** 
+ 140:common/src/tx_initialize_high_level.c ****     /* Call the mutex initialization function.  */
+ 141:common/src/tx_initialize_high_level.c ****     _tx_mutex_initialize();
+  74              		.loc 1 141 5 view .LVU13
+  75 0034 0C4A     		ldr	r2, .L3+40
+  76 0036 1360     		str	r3, [r2]
+  77              		.loc 1 141 5 view .LVU14
+  78 0038 0C4A     		ldr	r2, .L3+44
+  79 003a 1360     		str	r3, [r2]
+ 142:common/src/tx_initialize_high_level.c **** #endif
+ 143:common/src/tx_initialize_high_level.c **** }
+  80              		.loc 1 143 1 is_stmt 0 view .LVU15
+  81 003c 08BD     		pop	{r3, pc}
+  82              	.L4:
+  83 003e 00BF     		.align	2
+  84              	.L3:
+  85 0040 00000000 		.word	_tx_semaphore_created_ptr
+  86 0044 00000000 		.word	_tx_semaphore_created_count
+ARM GAS  /tmp/ccDkJ7kV.s 			page 5
+
+
+  87 0048 00000000 		.word	_tx_queue_created_ptr
+  88 004c 00000000 		.word	_tx_queue_created_count
+  89 0050 00000000 		.word	_tx_event_flags_created_ptr
+  90 0054 00000000 		.word	_tx_event_flags_created_count
+  91 0058 00000000 		.word	_tx_block_pool_created_ptr
+  92 005c 00000000 		.word	_tx_block_pool_created_count
+  93 0060 00000000 		.word	_tx_byte_pool_created_ptr
+  94 0064 00000000 		.word	_tx_byte_pool_created_count
+  95 0068 00000000 		.word	_tx_mutex_created_ptr
+  96 006c 00000000 		.word	_tx_mutex_created_count
+  97              		.cfi_endproc
+  98              	.LFE8:
+ 100              		.global	_tx_initialize_unused_memory
+ 101              		.section	.bss._tx_initialize_unused_memory,"aw",%nobits
+ 102              		.align	2
+ 105              	_tx_initialize_unused_memory:
+ 106 0000 00000000 		.space	4
+ 107              		.global	_tx_byte_pool_created_count
+ 108              		.section	.bss._tx_byte_pool_created_count,"aw",%nobits
+ 109              		.align	2
+ 112              	_tx_byte_pool_created_count:
+ 113 0000 00000000 		.space	4
+ 114              		.global	_tx_byte_pool_created_ptr
+ 115              		.section	.bss._tx_byte_pool_created_ptr,"aw",%nobits
+ 116              		.align	2
+ 119              	_tx_byte_pool_created_ptr:
+ 120 0000 00000000 		.space	4
+ 121              		.global	_tx_block_pool_created_count
+ 122              		.section	.bss._tx_block_pool_created_count,"aw",%nobits
+ 123              		.align	2
+ 126              	_tx_block_pool_created_count:
+ 127 0000 00000000 		.space	4
+ 128              		.global	_tx_block_pool_created_ptr
+ 129              		.section	.bss._tx_block_pool_created_ptr,"aw",%nobits
+ 130              		.align	2
+ 133              	_tx_block_pool_created_ptr:
+ 134 0000 00000000 		.space	4
+ 135              		.global	_tx_mutex_created_count
+ 136              		.section	.bss._tx_mutex_created_count,"aw",%nobits
+ 137              		.align	2
+ 140              	_tx_mutex_created_count:
+ 141 0000 00000000 		.space	4
+ 142              		.global	_tx_mutex_created_ptr
+ 143              		.section	.bss._tx_mutex_created_ptr,"aw",%nobits
+ 144              		.align	2
+ 147              	_tx_mutex_created_ptr:
+ 148 0000 00000000 		.space	4
+ 149              		.global	_tx_event_flags_created_count
+ 150              		.section	.bss._tx_event_flags_created_count,"aw",%nobits
+ 151              		.align	2
+ 154              	_tx_event_flags_created_count:
+ 155 0000 00000000 		.space	4
+ 156              		.global	_tx_event_flags_created_ptr
+ 157              		.section	.bss._tx_event_flags_created_ptr,"aw",%nobits
+ 158              		.align	2
+ 161              	_tx_event_flags_created_ptr:
+ 162 0000 00000000 		.space	4
+ARM GAS  /tmp/ccDkJ7kV.s 			page 6
+
+
+ 163              		.global	_tx_queue_created_count
+ 164              		.section	.bss._tx_queue_created_count,"aw",%nobits
+ 165              		.align	2
+ 168              	_tx_queue_created_count:
+ 169 0000 00000000 		.space	4
+ 170              		.global	_tx_queue_created_ptr
+ 171              		.section	.bss._tx_queue_created_ptr,"aw",%nobits
+ 172              		.align	2
+ 175              	_tx_queue_created_ptr:
+ 176 0000 00000000 		.space	4
+ 177              		.global	_tx_semaphore_created_count
+ 178              		.section	.bss._tx_semaphore_created_count,"aw",%nobits
+ 179              		.align	2
+ 182              	_tx_semaphore_created_count:
+ 183 0000 00000000 		.space	4
+ 184              		.global	_tx_semaphore_created_ptr
+ 185              		.section	.bss._tx_semaphore_created_ptr,"aw",%nobits
+ 186              		.align	2
+ 189              	_tx_semaphore_created_ptr:
+ 190 0000 00000000 		.space	4
+ 191              		.text
+ 192              	.Letext0:
+ 193              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+ 194              		.file 3 "common/inc/tx_api.h"
+ 195              		.file 4 "common/inc/tx_initialize.h"
+ 196              		.file 5 "common/inc/tx_semaphore.h"
+ 197              		.file 6 "common/inc/tx_queue.h"
+ 198              		.file 7 "common/inc/tx_event_flags.h"
+ 199              		.file 8 "common/inc/tx_mutex.h"
+ 200              		.file 9 "common/inc/tx_block_pool.h"
+ 201              		.file 10 "common/inc/tx_byte_pool.h"
+ 202              		.file 11 "common/inc/tx_timer.h"
+ 203              		.file 12 "common/inc/tx_thread.h"
+ARM GAS  /tmp/ccDkJ7kV.s 			page 7
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tx_initialize_high_level.c
+     /tmp/ccDkJ7kV.s:21     .text._tx_initialize_high_level:00000000 $t
+     /tmp/ccDkJ7kV.s:27     .text._tx_initialize_high_level:00000000 _tx_initialize_high_level
+     /tmp/ccDkJ7kV.s:85     .text._tx_initialize_high_level:00000040 $d
+     /tmp/ccDkJ7kV.s:189    .bss._tx_semaphore_created_ptr:00000000 _tx_semaphore_created_ptr
+     /tmp/ccDkJ7kV.s:182    .bss._tx_semaphore_created_count:00000000 _tx_semaphore_created_count
+     /tmp/ccDkJ7kV.s:175    .bss._tx_queue_created_ptr:00000000 _tx_queue_created_ptr
+     /tmp/ccDkJ7kV.s:168    .bss._tx_queue_created_count:00000000 _tx_queue_created_count
+     /tmp/ccDkJ7kV.s:161    .bss._tx_event_flags_created_ptr:00000000 _tx_event_flags_created_ptr
+     /tmp/ccDkJ7kV.s:154    .bss._tx_event_flags_created_count:00000000 _tx_event_flags_created_count
+     /tmp/ccDkJ7kV.s:133    .bss._tx_block_pool_created_ptr:00000000 _tx_block_pool_created_ptr
+     /tmp/ccDkJ7kV.s:126    .bss._tx_block_pool_created_count:00000000 _tx_block_pool_created_count
+     /tmp/ccDkJ7kV.s:119    .bss._tx_byte_pool_created_ptr:00000000 _tx_byte_pool_created_ptr
+     /tmp/ccDkJ7kV.s:112    .bss._tx_byte_pool_created_count:00000000 _tx_byte_pool_created_count
+     /tmp/ccDkJ7kV.s:147    .bss._tx_mutex_created_ptr:00000000 _tx_mutex_created_ptr
+     /tmp/ccDkJ7kV.s:140    .bss._tx_mutex_created_count:00000000 _tx_mutex_created_count
+     /tmp/ccDkJ7kV.s:105    .bss._tx_initialize_unused_memory:00000000 _tx_initialize_unused_memory
+     /tmp/ccDkJ7kV.s:102    .bss._tx_initialize_unused_memory:00000000 $d
+     /tmp/ccDkJ7kV.s:109    .bss._tx_byte_pool_created_count:00000000 $d
+     /tmp/ccDkJ7kV.s:116    .bss._tx_byte_pool_created_ptr:00000000 $d
+     /tmp/ccDkJ7kV.s:123    .bss._tx_block_pool_created_count:00000000 $d
+     /tmp/ccDkJ7kV.s:130    .bss._tx_block_pool_created_ptr:00000000 $d
+     /tmp/ccDkJ7kV.s:137    .bss._tx_mutex_created_count:00000000 $d
+     /tmp/ccDkJ7kV.s:144    .bss._tx_mutex_created_ptr:00000000 $d
+     /tmp/ccDkJ7kV.s:151    .bss._tx_event_flags_created_count:00000000 $d
+     /tmp/ccDkJ7kV.s:158    .bss._tx_event_flags_created_ptr:00000000 $d
+     /tmp/ccDkJ7kV.s:165    .bss._tx_queue_created_count:00000000 $d
+     /tmp/ccDkJ7kV.s:172    .bss._tx_queue_created_ptr:00000000 $d
+     /tmp/ccDkJ7kV.s:179    .bss._tx_semaphore_created_count:00000000 $d
+     /tmp/ccDkJ7kV.s:186    .bss._tx_semaphore_created_ptr:00000000 $d
+
+UNDEFINED SYMBOLS
+_tx_thread_initialize
+_tx_timer_initialize

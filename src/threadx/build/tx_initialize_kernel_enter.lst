@@ -1,0 +1,283 @@
+ARM GAS  /tmp/cc6tolJD.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tx_initialize_kernel_enter.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/tx_initialize_kernel_enter.c"
+  20              		.section	.text._tx_initialize_kernel_enter,"ax",%progbits
+  21              		.align	1
+  22              		.global	_tx_initialize_kernel_enter
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_tx_initialize_kernel_enter:
+  28              	.LFB8:
+   1:common/src/tx_initialize_kernel_enter.c **** /***************************************************************************
+   2:common/src/tx_initialize_kernel_enter.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/tx_initialize_kernel_enter.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/tx_initialize_kernel_enter.c ****  *
+   5:common/src/tx_initialize_kernel_enter.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/tx_initialize_kernel_enter.c ****  * terms of the MIT License which is available at
+   7:common/src/tx_initialize_kernel_enter.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/tx_initialize_kernel_enter.c ****  *
+   9:common/src/tx_initialize_kernel_enter.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/tx_initialize_kernel_enter.c ****  **************************************************************************/
+  11:common/src/tx_initialize_kernel_enter.c **** 
+  12:common/src/tx_initialize_kernel_enter.c **** 
+  13:common/src/tx_initialize_kernel_enter.c **** /**************************************************************************/
+  14:common/src/tx_initialize_kernel_enter.c **** /**************************************************************************/
+  15:common/src/tx_initialize_kernel_enter.c **** /**                                                                       */
+  16:common/src/tx_initialize_kernel_enter.c **** /** ThreadX Component                                                     */
+  17:common/src/tx_initialize_kernel_enter.c **** /**                                                                       */
+  18:common/src/tx_initialize_kernel_enter.c **** /**   Initialize                                                          */
+  19:common/src/tx_initialize_kernel_enter.c **** /**                                                                       */
+  20:common/src/tx_initialize_kernel_enter.c **** /**************************************************************************/
+  21:common/src/tx_initialize_kernel_enter.c **** /**************************************************************************/
+  22:common/src/tx_initialize_kernel_enter.c **** 
+  23:common/src/tx_initialize_kernel_enter.c **** #define TX_SOURCE_CODE
+  24:common/src/tx_initialize_kernel_enter.c **** 
+  25:common/src/tx_initialize_kernel_enter.c **** 
+  26:common/src/tx_initialize_kernel_enter.c **** /* Include necessary system files.  */
+  27:common/src/tx_initialize_kernel_enter.c **** 
+  28:common/src/tx_initialize_kernel_enter.c **** #include "tx_api.h"
+  29:common/src/tx_initialize_kernel_enter.c **** #include "tx_initialize.h"
+  30:common/src/tx_initialize_kernel_enter.c **** #include "tx_thread.h"
+ARM GAS  /tmp/cc6tolJD.s 			page 2
+
+
+  31:common/src/tx_initialize_kernel_enter.c **** #include "tx_timer.h"
+  32:common/src/tx_initialize_kernel_enter.c **** 
+  33:common/src/tx_initialize_kernel_enter.c **** #if defined(TX_ENABLE_EXECUTION_CHANGE_NOTIFY) || defined(TX_EXECUTION_PROFILE_ENABLE)
+  34:common/src/tx_initialize_kernel_enter.c **** extern VOID _tx_execution_initialize(VOID);
+  35:common/src/tx_initialize_kernel_enter.c **** #endif
+  36:common/src/tx_initialize_kernel_enter.c **** 
+  37:common/src/tx_initialize_kernel_enter.c **** /* Define any port-specific scheduling data structures.  */
+  38:common/src/tx_initialize_kernel_enter.c **** 
+  39:common/src/tx_initialize_kernel_enter.c **** TX_PORT_SPECIFIC_DATA
+  40:common/src/tx_initialize_kernel_enter.c **** 
+  41:common/src/tx_initialize_kernel_enter.c **** 
+  42:common/src/tx_initialize_kernel_enter.c **** #ifdef TX_SAFETY_CRITICAL
+  43:common/src/tx_initialize_kernel_enter.c **** TX_SAFETY_CRITICAL_EXCEPTION_HANDLER
+  44:common/src/tx_initialize_kernel_enter.c **** #endif
+  45:common/src/tx_initialize_kernel_enter.c **** 
+  46:common/src/tx_initialize_kernel_enter.c **** 
+  47:common/src/tx_initialize_kernel_enter.c **** /**************************************************************************/
+  48:common/src/tx_initialize_kernel_enter.c **** /*                                                                        */
+  49:common/src/tx_initialize_kernel_enter.c **** /*  FUNCTION                                               RELEASE        */
+  50:common/src/tx_initialize_kernel_enter.c **** /*                                                                        */
+  51:common/src/tx_initialize_kernel_enter.c **** /*    _tx_initialize_kernel_enter                         PORTABLE C      */
+  52:common/src/tx_initialize_kernel_enter.c **** /*                                                           6.3.0        */
+  53:common/src/tx_initialize_kernel_enter.c **** /*  AUTHOR                                                                */
+  54:common/src/tx_initialize_kernel_enter.c **** /*                                                                        */
+  55:common/src/tx_initialize_kernel_enter.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  56:common/src/tx_initialize_kernel_enter.c **** /*                                                                        */
+  57:common/src/tx_initialize_kernel_enter.c **** /*  DESCRIPTION                                                           */
+  58:common/src/tx_initialize_kernel_enter.c **** /*                                                                        */
+  59:common/src/tx_initialize_kernel_enter.c **** /*    This function is the first ThreadX function called during           */
+  60:common/src/tx_initialize_kernel_enter.c **** /*    initialization.  It is called from the application's "main()"       */
+  61:common/src/tx_initialize_kernel_enter.c **** /*    function.  It is important to note that this routine never          */
+  62:common/src/tx_initialize_kernel_enter.c **** /*    returns.  The processing of this function is relatively simple:     */
+  63:common/src/tx_initialize_kernel_enter.c **** /*    it calls several ThreadX initialization functions (if needed),      */
+  64:common/src/tx_initialize_kernel_enter.c **** /*    calls the application define function, and then invokes the         */
+  65:common/src/tx_initialize_kernel_enter.c **** /*    scheduler.                                                          */
+  66:common/src/tx_initialize_kernel_enter.c **** /*                                                                        */
+  67:common/src/tx_initialize_kernel_enter.c **** /*  INPUT                                                                 */
+  68:common/src/tx_initialize_kernel_enter.c **** /*                                                                        */
+  69:common/src/tx_initialize_kernel_enter.c **** /*    None                                                                */
+  70:common/src/tx_initialize_kernel_enter.c **** /*                                                                        */
+  71:common/src/tx_initialize_kernel_enter.c **** /*  OUTPUT                                                                */
+  72:common/src/tx_initialize_kernel_enter.c **** /*                                                                        */
+  73:common/src/tx_initialize_kernel_enter.c **** /*    None                                                                */
+  74:common/src/tx_initialize_kernel_enter.c **** /*                                                                        */
+  75:common/src/tx_initialize_kernel_enter.c **** /*  CALLS                                                                 */
+  76:common/src/tx_initialize_kernel_enter.c **** /*                                                                        */
+  77:common/src/tx_initialize_kernel_enter.c **** /*    _tx_initialize_low_level          Low-level initialization          */
+  78:common/src/tx_initialize_kernel_enter.c **** /*    _tx_initialize_high_level         High-level initialization         */
+  79:common/src/tx_initialize_kernel_enter.c **** /*    tx_application_define             Application define function       */
+  80:common/src/tx_initialize_kernel_enter.c **** /*    _tx_thread_scheduler              ThreadX scheduling loop           */
+  81:common/src/tx_initialize_kernel_enter.c **** /*                                                                        */
+  82:common/src/tx_initialize_kernel_enter.c **** /*  CALLED BY                                                             */
+  83:common/src/tx_initialize_kernel_enter.c **** /*                                                                        */
+  84:common/src/tx_initialize_kernel_enter.c **** /*    main                              Application main program          */
+  85:common/src/tx_initialize_kernel_enter.c **** /*                                                                        */
+  86:common/src/tx_initialize_kernel_enter.c **** /**************************************************************************/
+  87:common/src/tx_initialize_kernel_enter.c **** VOID  _tx_initialize_kernel_enter(VOID)
+ARM GAS  /tmp/cc6tolJD.s 			page 3
+
+
+  88:common/src/tx_initialize_kernel_enter.c **** {
+  29              		.loc 1 88 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33 0000 10B5     		push	{r4, lr}
+  34              		.cfi_def_cfa_offset 8
+  35              		.cfi_offset 4, -8
+  36              		.cfi_offset 14, -4
+  89:common/src/tx_initialize_kernel_enter.c **** 
+  90:common/src/tx_initialize_kernel_enter.c ****     /* Determine if the compiler has pre-initialized ThreadX.  */
+  91:common/src/tx_initialize_kernel_enter.c ****     if (_tx_thread_system_state != TX_INITIALIZE_ALMOST_DONE)
+  37              		.loc 1 91 5 view .LVU1
+  38              		.loc 1 91 33 is_stmt 0 view .LVU2
+  39 0002 0F4B     		ldr	r3, .L5
+  40 0004 1B68     		ldr	r3, [r3]
+  41              		.loc 1 91 8 view .LVU3
+  42 0006 13F10F3F 		cmn	r3, #252645135
+  43 000a 0CD1     		bne	.L4
+  44              	.L2:
+  92:common/src/tx_initialize_kernel_enter.c ****     {
+  93:common/src/tx_initialize_kernel_enter.c **** 
+  94:common/src/tx_initialize_kernel_enter.c ****         /* No, the initialization still needs to take place.  */
+  95:common/src/tx_initialize_kernel_enter.c **** 
+  96:common/src/tx_initialize_kernel_enter.c ****         /* Ensure that the system state variable is set to indicate
+  97:common/src/tx_initialize_kernel_enter.c ****            initialization is in progress.  Note that this variable is
+  98:common/src/tx_initialize_kernel_enter.c ****            later used to represent interrupt nesting.  */
+  99:common/src/tx_initialize_kernel_enter.c ****         _tx_thread_system_state =  TX_INITIALIZE_IN_PROGRESS;
+ 100:common/src/tx_initialize_kernel_enter.c **** 
+ 101:common/src/tx_initialize_kernel_enter.c ****         /* Call any port specific preprocessing.  */
+ 102:common/src/tx_initialize_kernel_enter.c ****         TX_PORT_SPECIFIC_PRE_INITIALIZATION
+ 103:common/src/tx_initialize_kernel_enter.c **** 
+ 104:common/src/tx_initialize_kernel_enter.c ****         /* Invoke the low-level initialization to handle all processor specific
+ 105:common/src/tx_initialize_kernel_enter.c ****            initialization issues.  */
+ 106:common/src/tx_initialize_kernel_enter.c ****         _tx_initialize_low_level();
+ 107:common/src/tx_initialize_kernel_enter.c **** 
+ 108:common/src/tx_initialize_kernel_enter.c ****         /* Invoke the high-level initialization to exercise all of the
+ 109:common/src/tx_initialize_kernel_enter.c ****            ThreadX components and the application's initialization
+ 110:common/src/tx_initialize_kernel_enter.c ****            function.  */
+ 111:common/src/tx_initialize_kernel_enter.c ****         _tx_initialize_high_level();
+ 112:common/src/tx_initialize_kernel_enter.c **** 
+ 113:common/src/tx_initialize_kernel_enter.c ****         /* Call any port specific post-processing.  */
+ 114:common/src/tx_initialize_kernel_enter.c ****         TX_PORT_SPECIFIC_POST_INITIALIZATION
+ 115:common/src/tx_initialize_kernel_enter.c ****     }
+ 116:common/src/tx_initialize_kernel_enter.c **** 
+ 117:common/src/tx_initialize_kernel_enter.c ****     /* Optional processing extension.  */
+ 118:common/src/tx_initialize_kernel_enter.c ****     TX_INITIALIZE_KERNEL_ENTER_EXTENSION
+ 119:common/src/tx_initialize_kernel_enter.c **** 
+ 120:common/src/tx_initialize_kernel_enter.c ****     /* Ensure that the system state variable is set to indicate
+ 121:common/src/tx_initialize_kernel_enter.c ****        initialization is in progress.  Note that this variable is
+ 122:common/src/tx_initialize_kernel_enter.c ****        later used to represent interrupt nesting.  */
+ 123:common/src/tx_initialize_kernel_enter.c ****     _tx_thread_system_state =  TX_INITIALIZE_IN_PROGRESS;
+  45              		.loc 1 123 5 is_stmt 1 view .LVU4
+  46              		.loc 1 123 29 is_stmt 0 view .LVU5
+  47 000c 0C4C     		ldr	r4, .L5
+  48 000e 4FF0F033 		mov	r3, #-252645136
+  49 0012 2360     		str	r3, [r4]
+ARM GAS  /tmp/cc6tolJD.s 			page 4
+
+
+ 124:common/src/tx_initialize_kernel_enter.c **** 
+ 125:common/src/tx_initialize_kernel_enter.c ****     /* Optional random number generator initialization.  */
+ 126:common/src/tx_initialize_kernel_enter.c ****     TX_INITIALIZE_RANDOM_GENERATOR_INITIALIZATION
+ 127:common/src/tx_initialize_kernel_enter.c **** 
+ 128:common/src/tx_initialize_kernel_enter.c ****     /* Call the application provided initialization function.  Pass the
+ 129:common/src/tx_initialize_kernel_enter.c ****        first available memory address to it.  */
+ 130:common/src/tx_initialize_kernel_enter.c ****     tx_application_define(_tx_initialize_unused_memory);
+  50              		.loc 1 130 5 is_stmt 1 view .LVU6
+  51 0014 0B4B     		ldr	r3, .L5+4
+  52 0016 1868     		ldr	r0, [r3]
+  53 0018 FFF7FEFF 		bl	tx_application_define
+  54              	.LVL0:
+ 131:common/src/tx_initialize_kernel_enter.c **** 
+ 132:common/src/tx_initialize_kernel_enter.c ****     /* Set the system state in preparation for entering the thread
+ 133:common/src/tx_initialize_kernel_enter.c ****        scheduler.  */
+ 134:common/src/tx_initialize_kernel_enter.c ****     _tx_thread_system_state =  TX_INITIALIZE_IS_FINISHED;
+  55              		.loc 1 134 5 view .LVU7
+  56              		.loc 1 134 29 is_stmt 0 view .LVU8
+  57 001c 0023     		movs	r3, #0
+  58 001e 2360     		str	r3, [r4]
+ 135:common/src/tx_initialize_kernel_enter.c **** 
+ 136:common/src/tx_initialize_kernel_enter.c ****     /* Call any port specific pre-scheduler processing.  */
+ 137:common/src/tx_initialize_kernel_enter.c ****     TX_PORT_SPECIFIC_PRE_SCHEDULER_INITIALIZATION
+ 138:common/src/tx_initialize_kernel_enter.c **** 
+ 139:common/src/tx_initialize_kernel_enter.c **** #if defined(TX_ENABLE_EXECUTION_CHANGE_NOTIFY) || defined(TX_EXECUTION_PROFILE_ENABLE)
+ 140:common/src/tx_initialize_kernel_enter.c ****     /* Initialize Execution Profile Kit.  */
+ 141:common/src/tx_initialize_kernel_enter.c ****     _tx_execution_initialize();
+ 142:common/src/tx_initialize_kernel_enter.c **** #endif
+ 143:common/src/tx_initialize_kernel_enter.c **** 
+ 144:common/src/tx_initialize_kernel_enter.c ****     /* Enter the scheduling loop to start executing threads!  */
+ 145:common/src/tx_initialize_kernel_enter.c ****     _tx_thread_schedule();
+  59              		.loc 1 145 5 is_stmt 1 view .LVU9
+  60 0020 FFF7FEFF 		bl	_tx_thread_schedule
+  61              	.LVL1:
+ 146:common/src/tx_initialize_kernel_enter.c **** 
+ 147:common/src/tx_initialize_kernel_enter.c **** #ifdef TX_SAFETY_CRITICAL
+ 148:common/src/tx_initialize_kernel_enter.c **** 
+ 149:common/src/tx_initialize_kernel_enter.c ****     /* If we ever get here, raise safety critical exception.  */
+ 150:common/src/tx_initialize_kernel_enter.c ****     TX_SAFETY_CRITICAL_EXCEPTION(__FILE__, __LINE__, 0);
+ 151:common/src/tx_initialize_kernel_enter.c **** #endif
+ 152:common/src/tx_initialize_kernel_enter.c **** }
+  62              		.loc 1 152 1 is_stmt 0 view .LVU10
+  63 0024 10BD     		pop	{r4, pc}
+  64              	.L4:
+  99:common/src/tx_initialize_kernel_enter.c **** 
+  65              		.loc 1 99 9 is_stmt 1 view .LVU11
+  99:common/src/tx_initialize_kernel_enter.c **** 
+  66              		.loc 1 99 33 is_stmt 0 view .LVU12
+  67 0026 064B     		ldr	r3, .L5
+  68 0028 4FF0F032 		mov	r2, #-252645136
+  69 002c 1A60     		str	r2, [r3]
+ 106:common/src/tx_initialize_kernel_enter.c **** 
+  70              		.loc 1 106 9 is_stmt 1 view .LVU13
+  71 002e FFF7FEFF 		bl	_tx_initialize_low_level
+  72              	.LVL2:
+ 111:common/src/tx_initialize_kernel_enter.c **** 
+  73              		.loc 1 111 9 view .LVU14
+ARM GAS  /tmp/cc6tolJD.s 			page 5
+
+
+  74 0032 FFF7FEFF 		bl	_tx_initialize_high_level
+  75              	.LVL3:
+ 114:common/src/tx_initialize_kernel_enter.c ****     }
+  76              		.loc 1 114 9 view .LVU15
+  77 0036 044A     		ldr	r2, .L5+8
+  78 0038 1368     		ldr	r3, [r2]
+  79 003a 0133     		adds	r3, r3, #1
+  80 003c 1360     		str	r3, [r2]
+  81 003e E5E7     		b	.L2
+  82              	.L6:
+  83              		.align	2
+  84              	.L5:
+  85 0040 00000000 		.word	_tx_thread_system_state
+  86 0044 00000000 		.word	_tx_initialize_unused_memory
+  87 0048 00000000 		.word	_tx_thread_preempt_disable
+  88              		.cfi_endproc
+  89              	.LFE8:
+  91              		.text
+  92              	.Letext0:
+  93              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+  94              		.file 3 "common/inc/tx_initialize.h"
+  95              		.file 4 "common/inc/tx_thread.h"
+  96              		.file 5 "common/inc/tx_api.h"
+ARM GAS  /tmp/cc6tolJD.s 			page 6
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tx_initialize_kernel_enter.c
+     /tmp/cc6tolJD.s:21     .text._tx_initialize_kernel_enter:00000000 $t
+     /tmp/cc6tolJD.s:27     .text._tx_initialize_kernel_enter:00000000 _tx_initialize_kernel_enter
+     /tmp/cc6tolJD.s:85     .text._tx_initialize_kernel_enter:00000040 $d
+
+UNDEFINED SYMBOLS
+tx_application_define
+_tx_thread_schedule
+_tx_initialize_low_level
+_tx_initialize_high_level
+_tx_thread_system_state
+_tx_initialize_unused_memory
+_tx_thread_preempt_disable

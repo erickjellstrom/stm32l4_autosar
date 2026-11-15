@@ -1,0 +1,301 @@
+ARM GAS  /tmp/ccKyeNIw.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tx_mutex_performance_info_get.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/tx_mutex_performance_info_get.c"
+  20              		.section	.text._tx_mutex_performance_info_get,"ax",%progbits
+  21              		.align	1
+  22              		.global	_tx_mutex_performance_info_get
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_tx_mutex_performance_info_get:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/tx_mutex_performance_info_get.c **** /***************************************************************************
+   2:common/src/tx_mutex_performance_info_get.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/tx_mutex_performance_info_get.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/tx_mutex_performance_info_get.c ****  *
+   5:common/src/tx_mutex_performance_info_get.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/tx_mutex_performance_info_get.c ****  * terms of the MIT License which is available at
+   7:common/src/tx_mutex_performance_info_get.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/tx_mutex_performance_info_get.c ****  *
+   9:common/src/tx_mutex_performance_info_get.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/tx_mutex_performance_info_get.c ****  **************************************************************************/
+  11:common/src/tx_mutex_performance_info_get.c **** 
+  12:common/src/tx_mutex_performance_info_get.c **** 
+  13:common/src/tx_mutex_performance_info_get.c **** /**************************************************************************/
+  14:common/src/tx_mutex_performance_info_get.c **** /**************************************************************************/
+  15:common/src/tx_mutex_performance_info_get.c **** /**                                                                       */
+  16:common/src/tx_mutex_performance_info_get.c **** /** ThreadX Component                                                     */
+  17:common/src/tx_mutex_performance_info_get.c **** /**                                                                       */
+  18:common/src/tx_mutex_performance_info_get.c **** /**   Mutex                                                               */
+  19:common/src/tx_mutex_performance_info_get.c **** /**                                                                       */
+  20:common/src/tx_mutex_performance_info_get.c **** /**************************************************************************/
+  21:common/src/tx_mutex_performance_info_get.c **** /**************************************************************************/
+  22:common/src/tx_mutex_performance_info_get.c **** 
+  23:common/src/tx_mutex_performance_info_get.c **** #define TX_SOURCE_CODE
+  24:common/src/tx_mutex_performance_info_get.c **** 
+  25:common/src/tx_mutex_performance_info_get.c **** 
+  26:common/src/tx_mutex_performance_info_get.c **** /* Include necessary system files.  */
+  27:common/src/tx_mutex_performance_info_get.c **** 
+  28:common/src/tx_mutex_performance_info_get.c **** #include "tx_api.h"
+  29:common/src/tx_mutex_performance_info_get.c **** #include "tx_mutex.h"
+ARM GAS  /tmp/ccKyeNIw.s 			page 2
+
+
+  30:common/src/tx_mutex_performance_info_get.c **** #ifdef TX_MUTEX_ENABLE_PERFORMANCE_INFO
+  31:common/src/tx_mutex_performance_info_get.c **** #include "tx_trace.h"
+  32:common/src/tx_mutex_performance_info_get.c **** #endif
+  33:common/src/tx_mutex_performance_info_get.c **** 
+  34:common/src/tx_mutex_performance_info_get.c **** /**************************************************************************/
+  35:common/src/tx_mutex_performance_info_get.c **** /*                                                                        */
+  36:common/src/tx_mutex_performance_info_get.c **** /*  FUNCTION                                               RELEASE        */
+  37:common/src/tx_mutex_performance_info_get.c **** /*                                                                        */
+  38:common/src/tx_mutex_performance_info_get.c **** /*    _tx_mutex_performance_info_get                      PORTABLE C      */
+  39:common/src/tx_mutex_performance_info_get.c **** /*                                                           6.1          */
+  40:common/src/tx_mutex_performance_info_get.c **** /*  AUTHOR                                                                */
+  41:common/src/tx_mutex_performance_info_get.c **** /*                                                                        */
+  42:common/src/tx_mutex_performance_info_get.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  43:common/src/tx_mutex_performance_info_get.c **** /*                                                                        */
+  44:common/src/tx_mutex_performance_info_get.c **** /*  DESCRIPTION                                                           */
+  45:common/src/tx_mutex_performance_info_get.c **** /*                                                                        */
+  46:common/src/tx_mutex_performance_info_get.c **** /*    This function retrieves performance information from the specified  */
+  47:common/src/tx_mutex_performance_info_get.c **** /*    mutex.                                                              */
+  48:common/src/tx_mutex_performance_info_get.c **** /*                                                                        */
+  49:common/src/tx_mutex_performance_info_get.c **** /*  INPUT                                                                 */
+  50:common/src/tx_mutex_performance_info_get.c **** /*                                                                        */
+  51:common/src/tx_mutex_performance_info_get.c **** /*    mutex_ptr                         Pointer to mutex control block    */
+  52:common/src/tx_mutex_performance_info_get.c **** /*    puts                              Destination for the number of     */
+  53:common/src/tx_mutex_performance_info_get.c **** /*                                        puts on to this mutex           */
+  54:common/src/tx_mutex_performance_info_get.c **** /*    gets                              Destination for the number of     */
+  55:common/src/tx_mutex_performance_info_get.c **** /*                                        gets on this mutex              */
+  56:common/src/tx_mutex_performance_info_get.c **** /*    suspensions                       Destination for the number of     */
+  57:common/src/tx_mutex_performance_info_get.c **** /*                                        suspensions on this mutex       */
+  58:common/src/tx_mutex_performance_info_get.c **** /*    timeouts                          Destination for number of timeouts*/
+  59:common/src/tx_mutex_performance_info_get.c **** /*                                        on this mutex                   */
+  60:common/src/tx_mutex_performance_info_get.c **** /*    inversions                        Destination for number of priority*/
+  61:common/src/tx_mutex_performance_info_get.c **** /*                                        inversions on this mutex        */
+  62:common/src/tx_mutex_performance_info_get.c **** /*    inheritances                      Destination for number of priority*/
+  63:common/src/tx_mutex_performance_info_get.c **** /*                                        inheritances on this mutex      */
+  64:common/src/tx_mutex_performance_info_get.c **** /*                                                                        */
+  65:common/src/tx_mutex_performance_info_get.c **** /*  OUTPUT                                                                */
+  66:common/src/tx_mutex_performance_info_get.c **** /*                                                                        */
+  67:common/src/tx_mutex_performance_info_get.c **** /*    status                            Completion status                 */
+  68:common/src/tx_mutex_performance_info_get.c **** /*                                                                        */
+  69:common/src/tx_mutex_performance_info_get.c **** /*  CALLS                                                                 */
+  70:common/src/tx_mutex_performance_info_get.c **** /*                                                                        */
+  71:common/src/tx_mutex_performance_info_get.c **** /*    None                                                                */
+  72:common/src/tx_mutex_performance_info_get.c **** /*                                                                        */
+  73:common/src/tx_mutex_performance_info_get.c **** /*  CALLED BY                                                             */
+  74:common/src/tx_mutex_performance_info_get.c **** /*                                                                        */
+  75:common/src/tx_mutex_performance_info_get.c **** /*    Application Code                                                    */
+  76:common/src/tx_mutex_performance_info_get.c **** /*                                                                        */
+  77:common/src/tx_mutex_performance_info_get.c **** /**************************************************************************/
+  78:common/src/tx_mutex_performance_info_get.c **** UINT  _tx_mutex_performance_info_get(TX_MUTEX *mutex_ptr, ULONG *puts, ULONG *gets,
+  79:common/src/tx_mutex_performance_info_get.c ****                     ULONG *suspensions, ULONG *timeouts, ULONG *inversions, ULONG *inheritances)
+  80:common/src/tx_mutex_performance_info_get.c **** {
+  30              		.loc 1 80 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 12, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+  81:common/src/tx_mutex_performance_info_get.c **** 
+ARM GAS  /tmp/ccKyeNIw.s 			page 3
+
+
+  82:common/src/tx_mutex_performance_info_get.c **** #ifdef TX_MUTEX_ENABLE_PERFORMANCE_INFO
+  83:common/src/tx_mutex_performance_info_get.c **** 
+  84:common/src/tx_mutex_performance_info_get.c **** TX_INTERRUPT_SAVE_AREA
+  85:common/src/tx_mutex_performance_info_get.c **** UINT                    status;
+  86:common/src/tx_mutex_performance_info_get.c **** 
+  87:common/src/tx_mutex_performance_info_get.c **** 
+  88:common/src/tx_mutex_performance_info_get.c ****     /* Default status to success.  */
+  89:common/src/tx_mutex_performance_info_get.c ****     status =  TX_SUCCESS;
+  90:common/src/tx_mutex_performance_info_get.c **** 
+  91:common/src/tx_mutex_performance_info_get.c ****     /* Determine if this is a legal request.  */
+  92:common/src/tx_mutex_performance_info_get.c ****     if (mutex_ptr == TX_NULL)
+  93:common/src/tx_mutex_performance_info_get.c ****     {
+  94:common/src/tx_mutex_performance_info_get.c **** 
+  95:common/src/tx_mutex_performance_info_get.c ****         /* Mutex pointer is illegal, return error.  */
+  96:common/src/tx_mutex_performance_info_get.c ****         status =  TX_PTR_ERROR;
+  97:common/src/tx_mutex_performance_info_get.c ****     }
+  98:common/src/tx_mutex_performance_info_get.c **** 
+  99:common/src/tx_mutex_performance_info_get.c ****     /* Determine if the mutex ID is invalid.  */
+ 100:common/src/tx_mutex_performance_info_get.c ****     else if (mutex_ptr -> tx_mutex_id != TX_MUTEX_ID)
+ 101:common/src/tx_mutex_performance_info_get.c ****     {
+ 102:common/src/tx_mutex_performance_info_get.c **** 
+ 103:common/src/tx_mutex_performance_info_get.c ****         /* Mutex pointer is illegal, return error.  */
+ 104:common/src/tx_mutex_performance_info_get.c ****         status =  TX_PTR_ERROR;
+ 105:common/src/tx_mutex_performance_info_get.c ****     }
+ 106:common/src/tx_mutex_performance_info_get.c ****     else
+ 107:common/src/tx_mutex_performance_info_get.c ****     {
+ 108:common/src/tx_mutex_performance_info_get.c **** 
+ 109:common/src/tx_mutex_performance_info_get.c ****         /* Disable interrupts.  */
+ 110:common/src/tx_mutex_performance_info_get.c ****         TX_DISABLE
+ 111:common/src/tx_mutex_performance_info_get.c **** 
+ 112:common/src/tx_mutex_performance_info_get.c ****         /* If trace is enabled, insert this event into the trace buffer.  */
+ 113:common/src/tx_mutex_performance_info_get.c ****         TX_TRACE_IN_LINE_INSERT(TX_TRACE_MUTEX_PERFORMANCE_INFO_GET, mutex_ptr, 0, 0, 0, TX_TRACE_M
+ 114:common/src/tx_mutex_performance_info_get.c **** 
+ 115:common/src/tx_mutex_performance_info_get.c ****         /* Log this kernel call.  */
+ 116:common/src/tx_mutex_performance_info_get.c ****         TX_EL_MUTEX_PERFORMANCE_INFO_GET_INSERT
+ 117:common/src/tx_mutex_performance_info_get.c **** 
+ 118:common/src/tx_mutex_performance_info_get.c ****         /* Retrieve all the pertinent information and return it in the supplied
+ 119:common/src/tx_mutex_performance_info_get.c ****            destinations.  */
+ 120:common/src/tx_mutex_performance_info_get.c **** 
+ 121:common/src/tx_mutex_performance_info_get.c ****         /* Retrieve the number of puts on this mutex.  */
+ 122:common/src/tx_mutex_performance_info_get.c ****         if (puts != TX_NULL)
+ 123:common/src/tx_mutex_performance_info_get.c ****         {
+ 124:common/src/tx_mutex_performance_info_get.c **** 
+ 125:common/src/tx_mutex_performance_info_get.c ****             *puts =  mutex_ptr -> tx_mutex_performance_put_count;
+ 126:common/src/tx_mutex_performance_info_get.c ****         }
+ 127:common/src/tx_mutex_performance_info_get.c **** 
+ 128:common/src/tx_mutex_performance_info_get.c ****         /* Retrieve the number of gets on this mutex.  */
+ 129:common/src/tx_mutex_performance_info_get.c ****         if (gets != TX_NULL)
+ 130:common/src/tx_mutex_performance_info_get.c ****         {
+ 131:common/src/tx_mutex_performance_info_get.c **** 
+ 132:common/src/tx_mutex_performance_info_get.c ****             *gets =  mutex_ptr -> tx_mutex_performance_get_count;
+ 133:common/src/tx_mutex_performance_info_get.c ****         }
+ 134:common/src/tx_mutex_performance_info_get.c **** 
+ 135:common/src/tx_mutex_performance_info_get.c ****         /* Retrieve the number of suspensions on this mutex.  */
+ 136:common/src/tx_mutex_performance_info_get.c ****         if (suspensions != TX_NULL)
+ 137:common/src/tx_mutex_performance_info_get.c ****         {
+ 138:common/src/tx_mutex_performance_info_get.c **** 
+ARM GAS  /tmp/ccKyeNIw.s 			page 4
+
+
+ 139:common/src/tx_mutex_performance_info_get.c ****             *suspensions =  mutex_ptr -> tx_mutex_performance_suspension_count;
+ 140:common/src/tx_mutex_performance_info_get.c ****         }
+ 141:common/src/tx_mutex_performance_info_get.c **** 
+ 142:common/src/tx_mutex_performance_info_get.c ****         /* Retrieve the number of timeouts on this mutex.  */
+ 143:common/src/tx_mutex_performance_info_get.c ****         if (timeouts != TX_NULL)
+ 144:common/src/tx_mutex_performance_info_get.c ****         {
+ 145:common/src/tx_mutex_performance_info_get.c **** 
+ 146:common/src/tx_mutex_performance_info_get.c ****             *timeouts =  mutex_ptr -> tx_mutex_performance_timeout_count;
+ 147:common/src/tx_mutex_performance_info_get.c ****         }
+ 148:common/src/tx_mutex_performance_info_get.c **** 
+ 149:common/src/tx_mutex_performance_info_get.c ****         /* Retrieve the number of priority inversions on this mutex.  */
+ 150:common/src/tx_mutex_performance_info_get.c ****         if (inversions != TX_NULL)
+ 151:common/src/tx_mutex_performance_info_get.c ****         {
+ 152:common/src/tx_mutex_performance_info_get.c **** 
+ 153:common/src/tx_mutex_performance_info_get.c ****             *inversions =  mutex_ptr -> tx_mutex_performance_priority_inversion_count;
+ 154:common/src/tx_mutex_performance_info_get.c ****         }
+ 155:common/src/tx_mutex_performance_info_get.c **** 
+ 156:common/src/tx_mutex_performance_info_get.c ****         /* Retrieve the number of priority inheritances on this mutex.  */
+ 157:common/src/tx_mutex_performance_info_get.c ****         if (inheritances != TX_NULL)
+ 158:common/src/tx_mutex_performance_info_get.c ****         {
+ 159:common/src/tx_mutex_performance_info_get.c **** 
+ 160:common/src/tx_mutex_performance_info_get.c ****             *inheritances =  mutex_ptr -> tx_mutex_performance__priority_inheritance_count;
+ 161:common/src/tx_mutex_performance_info_get.c ****         }
+ 162:common/src/tx_mutex_performance_info_get.c **** 
+ 163:common/src/tx_mutex_performance_info_get.c ****         /* Restore interrupts.  */
+ 164:common/src/tx_mutex_performance_info_get.c ****         TX_RESTORE
+ 165:common/src/tx_mutex_performance_info_get.c ****     }
+ 166:common/src/tx_mutex_performance_info_get.c **** #else
+ 167:common/src/tx_mutex_performance_info_get.c **** UINT                    status;
+  35              		.loc 1 167 1 view .LVU1
+ 168:common/src/tx_mutex_performance_info_get.c **** 
+ 169:common/src/tx_mutex_performance_info_get.c **** 
+ 170:common/src/tx_mutex_performance_info_get.c ****     /* Access input arguments just for the sake of lint, MISRA, etc.  */
+ 171:common/src/tx_mutex_performance_info_get.c ****     if (mutex_ptr != TX_NULL)
+  36              		.loc 1 171 5 view .LVU2
+ 172:common/src/tx_mutex_performance_info_get.c ****     {
+ 173:common/src/tx_mutex_performance_info_get.c **** 
+ 174:common/src/tx_mutex_performance_info_get.c ****         /* Not enabled, return error.  */
+ 175:common/src/tx_mutex_performance_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 176:common/src/tx_mutex_performance_info_get.c ****     }
+ 177:common/src/tx_mutex_performance_info_get.c ****     else if (puts != TX_NULL)
+  37              		.loc 1 177 10 view .LVU3
+ 178:common/src/tx_mutex_performance_info_get.c ****     {
+ 179:common/src/tx_mutex_performance_info_get.c **** 
+ 180:common/src/tx_mutex_performance_info_get.c ****         /* Not enabled, return error.  */
+ 181:common/src/tx_mutex_performance_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 182:common/src/tx_mutex_performance_info_get.c ****     }
+ 183:common/src/tx_mutex_performance_info_get.c ****     else if (gets != TX_NULL)
+  38              		.loc 1 183 10 view .LVU4
+ 184:common/src/tx_mutex_performance_info_get.c ****     {
+ 185:common/src/tx_mutex_performance_info_get.c **** 
+ 186:common/src/tx_mutex_performance_info_get.c ****         /* Not enabled, return error.  */
+ 187:common/src/tx_mutex_performance_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 188:common/src/tx_mutex_performance_info_get.c ****     }
+ 189:common/src/tx_mutex_performance_info_get.c ****     else if (suspensions != TX_NULL)
+  39              		.loc 1 189 10 view .LVU5
+ 190:common/src/tx_mutex_performance_info_get.c ****     {
+ARM GAS  /tmp/ccKyeNIw.s 			page 5
+
+
+ 191:common/src/tx_mutex_performance_info_get.c **** 
+ 192:common/src/tx_mutex_performance_info_get.c ****         /* Not enabled, return error.  */
+ 193:common/src/tx_mutex_performance_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 194:common/src/tx_mutex_performance_info_get.c ****     }
+ 195:common/src/tx_mutex_performance_info_get.c ****     else if (timeouts != TX_NULL)
+  40              		.loc 1 195 10 view .LVU6
+ 196:common/src/tx_mutex_performance_info_get.c ****     {
+ 197:common/src/tx_mutex_performance_info_get.c **** 
+ 198:common/src/tx_mutex_performance_info_get.c ****         /* Not enabled, return error.  */
+ 199:common/src/tx_mutex_performance_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 200:common/src/tx_mutex_performance_info_get.c ****     }
+ 201:common/src/tx_mutex_performance_info_get.c ****     else if (inversions != TX_NULL)
+  41              		.loc 1 201 10 view .LVU7
+ 202:common/src/tx_mutex_performance_info_get.c ****     {
+ 203:common/src/tx_mutex_performance_info_get.c **** 
+ 204:common/src/tx_mutex_performance_info_get.c ****         /* Not enabled, return error.  */
+ 205:common/src/tx_mutex_performance_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 206:common/src/tx_mutex_performance_info_get.c ****     }
+ 207:common/src/tx_mutex_performance_info_get.c ****     else if (inheritances != TX_NULL)
+  42              		.loc 1 207 10 view .LVU8
+ 208:common/src/tx_mutex_performance_info_get.c ****     {
+ 209:common/src/tx_mutex_performance_info_get.c **** 
+ 210:common/src/tx_mutex_performance_info_get.c ****         /* Not enabled, return error.  */
+ 211:common/src/tx_mutex_performance_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 212:common/src/tx_mutex_performance_info_get.c ****     }
+ 213:common/src/tx_mutex_performance_info_get.c ****     else
+ 214:common/src/tx_mutex_performance_info_get.c ****     {
+ 215:common/src/tx_mutex_performance_info_get.c **** 
+ 216:common/src/tx_mutex_performance_info_get.c ****         /* Not enabled, return error.  */
+ 217:common/src/tx_mutex_performance_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+  43              		.loc 1 217 9 view .LVU9
+ 218:common/src/tx_mutex_performance_info_get.c ****     }
+ 219:common/src/tx_mutex_performance_info_get.c **** #endif
+ 220:common/src/tx_mutex_performance_info_get.c **** 
+ 221:common/src/tx_mutex_performance_info_get.c ****     /* Return completion status.  */
+ 222:common/src/tx_mutex_performance_info_get.c ****     return(status);
+  44              		.loc 1 222 5 view .LVU10
+ 223:common/src/tx_mutex_performance_info_get.c **** }
+  45              		.loc 1 223 1 is_stmt 0 view .LVU11
+  46 0000 FF20     		movs	r0, #255
+  47              	.LVL1:
+  48              		.loc 1 223 1 view .LVU12
+  49 0002 7047     		bx	lr
+  50              		.cfi_endproc
+  51              	.LFE8:
+  53              		.text
+  54              	.Letext0:
+  55              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+  56              		.file 3 "common/inc/tx_api.h"
+ARM GAS  /tmp/ccKyeNIw.s 			page 6
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tx_mutex_performance_info_get.c
+     /tmp/ccKyeNIw.s:21     .text._tx_mutex_performance_info_get:00000000 $t
+     /tmp/ccKyeNIw.s:27     .text._tx_mutex_performance_info_get:00000000 _tx_mutex_performance_info_get
+
+NO UNDEFINED SYMBOLS

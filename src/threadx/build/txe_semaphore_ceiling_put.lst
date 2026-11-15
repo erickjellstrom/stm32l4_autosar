@@ -1,0 +1,235 @@
+ARM GAS  /tmp/ccpV4Dyt.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"txe_semaphore_ceiling_put.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/txe_semaphore_ceiling_put.c"
+  20              		.section	.text._txe_semaphore_ceiling_put,"ax",%progbits
+  21              		.align	1
+  22              		.global	_txe_semaphore_ceiling_put
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_txe_semaphore_ceiling_put:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/txe_semaphore_ceiling_put.c **** /***************************************************************************
+   2:common/src/txe_semaphore_ceiling_put.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/txe_semaphore_ceiling_put.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/txe_semaphore_ceiling_put.c ****  *
+   5:common/src/txe_semaphore_ceiling_put.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/txe_semaphore_ceiling_put.c ****  * terms of the MIT License which is available at
+   7:common/src/txe_semaphore_ceiling_put.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/txe_semaphore_ceiling_put.c ****  *
+   9:common/src/txe_semaphore_ceiling_put.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/txe_semaphore_ceiling_put.c ****  **************************************************************************/
+  11:common/src/txe_semaphore_ceiling_put.c **** 
+  12:common/src/txe_semaphore_ceiling_put.c **** 
+  13:common/src/txe_semaphore_ceiling_put.c **** /**************************************************************************/
+  14:common/src/txe_semaphore_ceiling_put.c **** /**************************************************************************/
+  15:common/src/txe_semaphore_ceiling_put.c **** /**                                                                       */
+  16:common/src/txe_semaphore_ceiling_put.c **** /** ThreadX Component                                                     */
+  17:common/src/txe_semaphore_ceiling_put.c **** /**                                                                       */
+  18:common/src/txe_semaphore_ceiling_put.c **** /**   Semaphore                                                           */
+  19:common/src/txe_semaphore_ceiling_put.c **** /**                                                                       */
+  20:common/src/txe_semaphore_ceiling_put.c **** /**************************************************************************/
+  21:common/src/txe_semaphore_ceiling_put.c **** /**************************************************************************/
+  22:common/src/txe_semaphore_ceiling_put.c **** 
+  23:common/src/txe_semaphore_ceiling_put.c **** #define TX_SOURCE_CODE
+  24:common/src/txe_semaphore_ceiling_put.c **** 
+  25:common/src/txe_semaphore_ceiling_put.c **** 
+  26:common/src/txe_semaphore_ceiling_put.c **** /* Include necessary system files.  */
+  27:common/src/txe_semaphore_ceiling_put.c **** 
+  28:common/src/txe_semaphore_ceiling_put.c **** #include "tx_api.h"
+  29:common/src/txe_semaphore_ceiling_put.c **** #include "tx_semaphore.h"
+ARM GAS  /tmp/ccpV4Dyt.s 			page 2
+
+
+  30:common/src/txe_semaphore_ceiling_put.c **** 
+  31:common/src/txe_semaphore_ceiling_put.c **** 
+  32:common/src/txe_semaphore_ceiling_put.c **** /**************************************************************************/
+  33:common/src/txe_semaphore_ceiling_put.c **** /*                                                                        */
+  34:common/src/txe_semaphore_ceiling_put.c **** /*  FUNCTION                                               RELEASE        */
+  35:common/src/txe_semaphore_ceiling_put.c **** /*                                                                        */
+  36:common/src/txe_semaphore_ceiling_put.c **** /*    _txe_semaphore_ceiling_put                          PORTABLE C      */
+  37:common/src/txe_semaphore_ceiling_put.c **** /*                                                           6.1          */
+  38:common/src/txe_semaphore_ceiling_put.c **** /*  AUTHOR                                                                */
+  39:common/src/txe_semaphore_ceiling_put.c **** /*                                                                        */
+  40:common/src/txe_semaphore_ceiling_put.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  41:common/src/txe_semaphore_ceiling_put.c **** /*                                                                        */
+  42:common/src/txe_semaphore_ceiling_put.c **** /*  DESCRIPTION                                                           */
+  43:common/src/txe_semaphore_ceiling_put.c **** /*                                                                        */
+  44:common/src/txe_semaphore_ceiling_put.c **** /*    This function checks for errors in the semaphore ceiling put        */
+  45:common/src/txe_semaphore_ceiling_put.c **** /*    function call.                                                      */
+  46:common/src/txe_semaphore_ceiling_put.c **** /*                                                                        */
+  47:common/src/txe_semaphore_ceiling_put.c **** /*  INPUT                                                                 */
+  48:common/src/txe_semaphore_ceiling_put.c **** /*                                                                        */
+  49:common/src/txe_semaphore_ceiling_put.c **** /*    semaphore_ptr                         Pointer to semaphore          */
+  50:common/src/txe_semaphore_ceiling_put.c **** /*    ceiling                               Maximum value of semaphore    */
+  51:common/src/txe_semaphore_ceiling_put.c **** /*                                                                        */
+  52:common/src/txe_semaphore_ceiling_put.c **** /*  OUTPUT                                                                */
+  53:common/src/txe_semaphore_ceiling_put.c **** /*                                                                        */
+  54:common/src/txe_semaphore_ceiling_put.c **** /*    TX_SEMAPHORE_ERROR                    Invalid semaphore pointer     */
+  55:common/src/txe_semaphore_ceiling_put.c **** /*    TX_INVALID_CEILING                    Invalid semaphore ceiling     */
+  56:common/src/txe_semaphore_ceiling_put.c **** /*    status                                Actual completion status      */
+  57:common/src/txe_semaphore_ceiling_put.c **** /*                                                                        */
+  58:common/src/txe_semaphore_ceiling_put.c **** /*  CALLS                                                                 */
+  59:common/src/txe_semaphore_ceiling_put.c **** /*                                                                        */
+  60:common/src/txe_semaphore_ceiling_put.c **** /*    _tx_semaphore_ceiling_put             Actual semaphore ceiling put  */
+  61:common/src/txe_semaphore_ceiling_put.c **** /*                                            function                    */
+  62:common/src/txe_semaphore_ceiling_put.c **** /*                                                                        */
+  63:common/src/txe_semaphore_ceiling_put.c **** /*  CALLED BY                                                             */
+  64:common/src/txe_semaphore_ceiling_put.c **** /*                                                                        */
+  65:common/src/txe_semaphore_ceiling_put.c **** /*    Application Code                                                    */
+  66:common/src/txe_semaphore_ceiling_put.c **** /*                                                                        */
+  67:common/src/txe_semaphore_ceiling_put.c **** /**************************************************************************/
+  68:common/src/txe_semaphore_ceiling_put.c **** UINT  _txe_semaphore_ceiling_put(TX_SEMAPHORE *semaphore_ptr, ULONG ceiling)
+  69:common/src/txe_semaphore_ceiling_put.c **** {
+  30              		.loc 1 69 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  70:common/src/txe_semaphore_ceiling_put.c **** 
+  71:common/src/txe_semaphore_ceiling_put.c **** UINT        status;
+  34              		.loc 1 71 1 view .LVU1
+  72:common/src/txe_semaphore_ceiling_put.c **** 
+  73:common/src/txe_semaphore_ceiling_put.c **** 
+  74:common/src/txe_semaphore_ceiling_put.c ****     /* Check for an invalid semaphore pointer.  */
+  75:common/src/txe_semaphore_ceiling_put.c ****     if (semaphore_ptr == TX_NULL)
+  35              		.loc 1 75 5 view .LVU2
+  36              		.loc 1 75 8 is_stmt 0 view .LVU3
+  37 0000 70B1     		cbz	r0, .L3
+  69:common/src/txe_semaphore_ceiling_put.c **** 
+  38              		.loc 1 69 1 view .LVU4
+  39 0002 08B5     		push	{r3, lr}
+ARM GAS  /tmp/ccpV4Dyt.s 			page 3
+
+
+  40              		.cfi_def_cfa_offset 8
+  41              		.cfi_offset 3, -8
+  42              		.cfi_offset 14, -4
+  43 0004 0346     		mov	r3, r0
+  76:common/src/txe_semaphore_ceiling_put.c ****     {
+  77:common/src/txe_semaphore_ceiling_put.c **** 
+  78:common/src/txe_semaphore_ceiling_put.c ****         /* Semaphore pointer is invalid, return appropriate error code.  */
+  79:common/src/txe_semaphore_ceiling_put.c ****         status =  TX_SEMAPHORE_ERROR;
+  80:common/src/txe_semaphore_ceiling_put.c ****     }
+  81:common/src/txe_semaphore_ceiling_put.c **** 
+  82:common/src/txe_semaphore_ceiling_put.c ****     /* Now check for a valid semaphore ID.  */
+  83:common/src/txe_semaphore_ceiling_put.c ****     else if (semaphore_ptr -> tx_semaphore_id != TX_SEMAPHORE_ID)
+  44              		.loc 1 83 10 is_stmt 1 view .LVU5
+  45              		.loc 1 83 28 is_stmt 0 view .LVU6
+  46 0006 0068     		ldr	r0, [r0]
+  47              	.LVL1:
+  48              		.loc 1 83 13 view .LVU7
+  49 0008 064A     		ldr	r2, .L12
+  50 000a 9042     		cmp	r0, r2
+  51 000c 01D0     		beq	.L10
+  84:common/src/txe_semaphore_ceiling_put.c ****     {
+  85:common/src/txe_semaphore_ceiling_put.c **** 
+  86:common/src/txe_semaphore_ceiling_put.c ****         /* Semaphore pointer is invalid, return appropriate error code.  */
+  87:common/src/txe_semaphore_ceiling_put.c ****         status =  TX_SEMAPHORE_ERROR;
+  52              		.loc 1 87 16 view .LVU8
+  53 000e 0C20     		movs	r0, #12
+  54              	.LVL2:
+  55              	.L1:
+  88:common/src/txe_semaphore_ceiling_put.c ****     }
+  89:common/src/txe_semaphore_ceiling_put.c **** 
+  90:common/src/txe_semaphore_ceiling_put.c ****     /* Determine if the ceiling is valid - must be greater than 1.  */
+  91:common/src/txe_semaphore_ceiling_put.c ****     else if (ceiling == ((ULONG) 0))
+  92:common/src/txe_semaphore_ceiling_put.c ****     {
+  93:common/src/txe_semaphore_ceiling_put.c **** 
+  94:common/src/txe_semaphore_ceiling_put.c ****         /* Invalid ceiling, return error.  */
+  95:common/src/txe_semaphore_ceiling_put.c ****         status =  TX_INVALID_CEILING;
+  96:common/src/txe_semaphore_ceiling_put.c ****     }
+  97:common/src/txe_semaphore_ceiling_put.c ****     else
+  98:common/src/txe_semaphore_ceiling_put.c ****     {
+  99:common/src/txe_semaphore_ceiling_put.c **** 
+ 100:common/src/txe_semaphore_ceiling_put.c ****         /* Call actual semaphore ceiling put function.  */
+ 101:common/src/txe_semaphore_ceiling_put.c ****         status =  _tx_semaphore_ceiling_put(semaphore_ptr, ceiling);
+ 102:common/src/txe_semaphore_ceiling_put.c ****     }
+ 103:common/src/txe_semaphore_ceiling_put.c **** 
+ 104:common/src/txe_semaphore_ceiling_put.c ****     /* Return completion status.  */
+ 105:common/src/txe_semaphore_ceiling_put.c ****     return(status);
+ 106:common/src/txe_semaphore_ceiling_put.c **** }
+  56              		.loc 1 106 1 view .LVU9
+  57 0010 08BD     		pop	{r3, pc}
+  58              	.LVL3:
+  59              	.L10:
+  91:common/src/txe_semaphore_ceiling_put.c ****     {
+  60              		.loc 1 91 10 is_stmt 1 view .LVU10
+  91:common/src/txe_semaphore_ceiling_put.c ****     {
+  61              		.loc 1 91 13 is_stmt 0 view .LVU11
+  62 0012 09B9     		cbnz	r1, .L11
+  95:common/src/txe_semaphore_ceiling_put.c ****     }
+ARM GAS  /tmp/ccpV4Dyt.s 			page 4
+
+
+  63              		.loc 1 95 16 view .LVU12
+  64 0014 2220     		movs	r0, #34
+  65              	.LVL4:
+ 105:common/src/txe_semaphore_ceiling_put.c **** }
+  66              		.loc 1 105 5 is_stmt 1 view .LVU13
+ 105:common/src/txe_semaphore_ceiling_put.c **** }
+  67              		.loc 1 105 11 is_stmt 0 view .LVU14
+  68 0016 FBE7     		b	.L1
+  69              	.LVL5:
+  70              	.L11:
+ 101:common/src/txe_semaphore_ceiling_put.c ****     }
+  71              		.loc 1 101 9 is_stmt 1 view .LVU15
+ 101:common/src/txe_semaphore_ceiling_put.c ****     }
+  72              		.loc 1 101 19 is_stmt 0 view .LVU16
+  73 0018 1846     		mov	r0, r3
+  74 001a FFF7FEFF 		bl	_tx_semaphore_ceiling_put
+  75              	.LVL6:
+ 101:common/src/txe_semaphore_ceiling_put.c ****     }
+  76              		.loc 1 101 19 view .LVU17
+  77 001e F7E7     		b	.L1
+  78              	.LVL7:
+  79              	.L3:
+  80              		.cfi_def_cfa_offset 0
+  81              		.cfi_restore 3
+  82              		.cfi_restore 14
+  79:common/src/txe_semaphore_ceiling_put.c ****     }
+  83              		.loc 1 79 16 view .LVU18
+  84 0020 0C20     		movs	r0, #12
+  85              	.LVL8:
+  86              		.loc 1 106 1 view .LVU19
+  87 0022 7047     		bx	lr
+  88              	.L13:
+  89              		.align	2
+  90              	.L12:
+  91 0024 414D4553 		.word	1397050689
+  92              		.cfi_endproc
+  93              	.LFE8:
+  95              		.text
+  96              	.Letext0:
+  97              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+  98              		.file 3 "common/inc/tx_api.h"
+ARM GAS  /tmp/ccpV4Dyt.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 txe_semaphore_ceiling_put.c
+     /tmp/ccpV4Dyt.s:21     .text._txe_semaphore_ceiling_put:00000000 $t
+     /tmp/ccpV4Dyt.s:27     .text._txe_semaphore_ceiling_put:00000000 _txe_semaphore_ceiling_put
+     /tmp/ccpV4Dyt.s:91     .text._txe_semaphore_ceiling_put:00000024 $d
+
+UNDEFINED SYMBOLS
+_tx_semaphore_ceiling_put

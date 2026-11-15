@@ -1,0 +1,2510 @@
+ARM GAS  /tmp/ccMG45nK.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tx_mutex_put.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/tx_mutex_put.c"
+  20              		.section	.text._tx_mutex_put,"ax",%progbits
+  21              		.align	1
+  22              		.global	_tx_mutex_put
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_tx_mutex_put:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/tx_mutex_put.c **** /***************************************************************************
+   2:common/src/tx_mutex_put.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/tx_mutex_put.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/tx_mutex_put.c ****  *
+   5:common/src/tx_mutex_put.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/tx_mutex_put.c ****  * terms of the MIT License which is available at
+   7:common/src/tx_mutex_put.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/tx_mutex_put.c ****  *
+   9:common/src/tx_mutex_put.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/tx_mutex_put.c ****  **************************************************************************/
+  11:common/src/tx_mutex_put.c **** 
+  12:common/src/tx_mutex_put.c **** 
+  13:common/src/tx_mutex_put.c **** /**************************************************************************/
+  14:common/src/tx_mutex_put.c **** /**************************************************************************/
+  15:common/src/tx_mutex_put.c **** /**                                                                       */
+  16:common/src/tx_mutex_put.c **** /** ThreadX Component                                                     */
+  17:common/src/tx_mutex_put.c **** /**                                                                       */
+  18:common/src/tx_mutex_put.c **** /**   Mutex                                                               */
+  19:common/src/tx_mutex_put.c **** /**                                                                       */
+  20:common/src/tx_mutex_put.c **** /**************************************************************************/
+  21:common/src/tx_mutex_put.c **** /**************************************************************************/
+  22:common/src/tx_mutex_put.c **** 
+  23:common/src/tx_mutex_put.c **** #define TX_SOURCE_CODE
+  24:common/src/tx_mutex_put.c **** 
+  25:common/src/tx_mutex_put.c **** 
+  26:common/src/tx_mutex_put.c **** /* Include necessary system files.  */
+  27:common/src/tx_mutex_put.c **** 
+  28:common/src/tx_mutex_put.c **** #include "tx_api.h"
+  29:common/src/tx_mutex_put.c **** #include "tx_trace.h"
+ARM GAS  /tmp/ccMG45nK.s 			page 2
+
+
+  30:common/src/tx_mutex_put.c **** #include "tx_thread.h"
+  31:common/src/tx_mutex_put.c **** #include "tx_mutex.h"
+  32:common/src/tx_mutex_put.c **** 
+  33:common/src/tx_mutex_put.c **** 
+  34:common/src/tx_mutex_put.c **** /**************************************************************************/
+  35:common/src/tx_mutex_put.c **** /*                                                                        */
+  36:common/src/tx_mutex_put.c **** /*  FUNCTION                                               RELEASE        */
+  37:common/src/tx_mutex_put.c **** /*                                                                        */
+  38:common/src/tx_mutex_put.c **** /*    _tx_mutex_put                                       PORTABLE C      */
+  39:common/src/tx_mutex_put.c **** /*                                                           6.1          */
+  40:common/src/tx_mutex_put.c **** /*  AUTHOR                                                                */
+  41:common/src/tx_mutex_put.c **** /*                                                                        */
+  42:common/src/tx_mutex_put.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  43:common/src/tx_mutex_put.c **** /*                                                                        */
+  44:common/src/tx_mutex_put.c **** /*  DESCRIPTION                                                           */
+  45:common/src/tx_mutex_put.c **** /*                                                                        */
+  46:common/src/tx_mutex_put.c **** /*    This function puts back an instance of the specified mutex.         */
+  47:common/src/tx_mutex_put.c **** /*                                                                        */
+  48:common/src/tx_mutex_put.c **** /*  INPUT                                                                 */
+  49:common/src/tx_mutex_put.c **** /*                                                                        */
+  50:common/src/tx_mutex_put.c **** /*    mutex_ptr                         Pointer to mutex control block    */
+  51:common/src/tx_mutex_put.c **** /*                                                                        */
+  52:common/src/tx_mutex_put.c **** /*  OUTPUT                                                                */
+  53:common/src/tx_mutex_put.c **** /*                                                                        */
+  54:common/src/tx_mutex_put.c **** /*    TX_SUCCESS                        Success completion status         */
+  55:common/src/tx_mutex_put.c **** /*                                                                        */
+  56:common/src/tx_mutex_put.c **** /*  CALLS                                                                 */
+  57:common/src/tx_mutex_put.c **** /*                                                                        */
+  58:common/src/tx_mutex_put.c **** /*    _tx_thread_system_preempt_check   Check for preemption              */
+  59:common/src/tx_mutex_put.c **** /*    _tx_thread_system_resume          Resume thread service             */
+  60:common/src/tx_mutex_put.c **** /*    _tx_thread_system_ni_resume       Non-interruptable resume thread   */
+  61:common/src/tx_mutex_put.c **** /*    _tx_mutex_priority_change         Restore previous thread priority  */
+  62:common/src/tx_mutex_put.c **** /*    _tx_mutex_prioritize              Prioritize the mutex suspension   */
+  63:common/src/tx_mutex_put.c **** /*    _tx_mutex_thread_release          Release all thread's mutexes      */
+  64:common/src/tx_mutex_put.c **** /*    _tx_mutex_delete                  Release ownership upon mutex      */
+  65:common/src/tx_mutex_put.c **** /*                                        deletion                        */
+  66:common/src/tx_mutex_put.c **** /*                                                                        */
+  67:common/src/tx_mutex_put.c **** /*  CALLED BY                                                             */
+  68:common/src/tx_mutex_put.c **** /*                                                                        */
+  69:common/src/tx_mutex_put.c **** /*    Application Code                                                    */
+  70:common/src/tx_mutex_put.c **** /*                                                                        */
+  71:common/src/tx_mutex_put.c **** /**************************************************************************/
+  72:common/src/tx_mutex_put.c **** UINT  _tx_mutex_put(TX_MUTEX *mutex_ptr)
+  73:common/src/tx_mutex_put.c **** {
+  30              		.loc 1 73 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		.loc 1 73 1 is_stmt 0 view .LVU1
+  35 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+  36              		.cfi_def_cfa_offset 24
+  37              		.cfi_offset 4, -24
+  38              		.cfi_offset 5, -20
+  39              		.cfi_offset 6, -16
+  40              		.cfi_offset 7, -12
+  41              		.cfi_offset 8, -8
+  42              		.cfi_offset 14, -4
+ARM GAS  /tmp/ccMG45nK.s 			page 3
+
+
+  74:common/src/tx_mutex_put.c **** 
+  75:common/src/tx_mutex_put.c **** TX_INTERRUPT_SAVE_AREA
+  43              		.loc 1 75 1 is_stmt 1 view .LVU2
+  76:common/src/tx_mutex_put.c **** 
+  77:common/src/tx_mutex_put.c **** TX_THREAD       *thread_ptr;
+  44              		.loc 1 77 1 view .LVU3
+  78:common/src/tx_mutex_put.c **** TX_THREAD       *old_owner;
+  45              		.loc 1 78 1 view .LVU4
+  79:common/src/tx_mutex_put.c **** UINT            old_priority;
+  46              		.loc 1 79 1 view .LVU5
+  80:common/src/tx_mutex_put.c **** UINT            status;
+  47              		.loc 1 80 1 view .LVU6
+  81:common/src/tx_mutex_put.c **** TX_MUTEX        *next_mutex;
+  48              		.loc 1 81 1 view .LVU7
+  82:common/src/tx_mutex_put.c **** TX_MUTEX        *previous_mutex;
+  49              		.loc 1 82 1 view .LVU8
+  83:common/src/tx_mutex_put.c **** UINT            owned_count;
+  50              		.loc 1 83 1 view .LVU9
+  84:common/src/tx_mutex_put.c **** UINT            suspended_count;
+  51              		.loc 1 84 1 view .LVU10
+  85:common/src/tx_mutex_put.c **** TX_THREAD       *current_thread;
+  52              		.loc 1 85 1 view .LVU11
+  86:common/src/tx_mutex_put.c **** TX_THREAD       *next_thread;
+  53              		.loc 1 86 1 view .LVU12
+  87:common/src/tx_mutex_put.c **** TX_THREAD       *previous_thread;
+  54              		.loc 1 87 1 view .LVU13
+  88:common/src/tx_mutex_put.c **** TX_THREAD       *suspended_thread;
+  55              		.loc 1 88 1 view .LVU14
+  89:common/src/tx_mutex_put.c **** UINT            inheritance_priority;
+  56              		.loc 1 89 1 view .LVU15
+  90:common/src/tx_mutex_put.c **** 
+  91:common/src/tx_mutex_put.c **** 
+  92:common/src/tx_mutex_put.c ****     /* Setup status to indicate the processing is not complete.  */
+  93:common/src/tx_mutex_put.c ****     status =  TX_NOT_DONE;
+  57              		.loc 1 93 5 view .LVU16
+  58              	.LVL1:
+  94:common/src/tx_mutex_put.c **** 
+  95:common/src/tx_mutex_put.c ****     /* Disable interrupts to put an instance back to the mutex.  */
+  96:common/src/tx_mutex_put.c ****     TX_DISABLE
+  59              		.loc 1 96 5 view .LVU17
+  60              	.LBB46:
+  61              	.LBI46:
+  62              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+   1:ports/cortex_m4/gnu/inc/tx_port.h **** /***************************************************************************
+   2:ports/cortex_m4/gnu/inc/tx_port.h ****  * Copyright (c) 2024 Microsoft Corporation
+   3:ports/cortex_m4/gnu/inc/tx_port.h ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:ports/cortex_m4/gnu/inc/tx_port.h ****  *
+   5:ports/cortex_m4/gnu/inc/tx_port.h ****  * This program and the accompanying materials are made available under the
+   6:ports/cortex_m4/gnu/inc/tx_port.h ****  * terms of the MIT License which is available at
+   7:ports/cortex_m4/gnu/inc/tx_port.h ****  * https://opensource.org/licenses/MIT.
+   8:ports/cortex_m4/gnu/inc/tx_port.h ****  *
+   9:ports/cortex_m4/gnu/inc/tx_port.h ****  * SPDX-License-Identifier: MIT
+  10:ports/cortex_m4/gnu/inc/tx_port.h ****  **************************************************************************/
+  11:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  12:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  13:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  14:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+ARM GAS  /tmp/ccMG45nK.s 			page 4
+
+
+  15:ports/cortex_m4/gnu/inc/tx_port.h **** /**                                                                       */
+  16:ports/cortex_m4/gnu/inc/tx_port.h **** /** ThreadX Component                                                     */
+  17:ports/cortex_m4/gnu/inc/tx_port.h **** /**                                                                       */
+  18:ports/cortex_m4/gnu/inc/tx_port.h **** /**   Port Specific                                                       */
+  19:ports/cortex_m4/gnu/inc/tx_port.h **** /**                                                                       */
+  20:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  21:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  22:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  23:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  24:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  25:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  26:ports/cortex_m4/gnu/inc/tx_port.h **** /*  PORT SPECIFIC C INFORMATION                            RELEASE        */
+  27:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  28:ports/cortex_m4/gnu/inc/tx_port.h **** /*    tx_port.h                                         Cortex-M4/GNU     */
+  29:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                           6.1.12       */
+  30:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  31:ports/cortex_m4/gnu/inc/tx_port.h **** /*  AUTHOR                                                                */
+  32:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  33:ports/cortex_m4/gnu/inc/tx_port.h **** /*    Scott Larson, Microsoft Corporation                                 */
+  34:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  35:ports/cortex_m4/gnu/inc/tx_port.h **** /*  DESCRIPTION                                                           */
+  36:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  37:ports/cortex_m4/gnu/inc/tx_port.h **** /*    This file contains data type definitions that make the ThreadX      */
+  38:ports/cortex_m4/gnu/inc/tx_port.h **** /*    real-time kernel function identically on a variety of different     */
+  39:ports/cortex_m4/gnu/inc/tx_port.h **** /*    processor architectures.  For example, the size or number of bits   */
+  40:ports/cortex_m4/gnu/inc/tx_port.h **** /*    in an "int" data type vary between microprocessor architectures and */
+  41:ports/cortex_m4/gnu/inc/tx_port.h **** /*    even C compilers for the same microprocessor.  ThreadX does not     */
+  42:ports/cortex_m4/gnu/inc/tx_port.h **** /*    directly use native C data types.  Instead, ThreadX creates its     */
+  43:ports/cortex_m4/gnu/inc/tx_port.h **** /*    own special types that can be mapped to actual data types by this   */
+  44:ports/cortex_m4/gnu/inc/tx_port.h **** /*    file to guarantee consistency in the interface and functionality.   */
+  45:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  46:ports/cortex_m4/gnu/inc/tx_port.h **** /*    This file replaces the previous Cortex-M3/M4/M7 files. It unifies   */
+  47:ports/cortex_m4/gnu/inc/tx_port.h **** /*    the ARMv7-M architecture and compilers into one common file.        */
+  48:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  49:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  50:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  51:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_PORT_H
+  52:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_H
+  53:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  54:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  55:ports/cortex_m4/gnu/inc/tx_port.h **** /* Determine if the optional ThreadX user define file should be used.  */
+  56:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  57:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_INCLUDE_USER_DEFINE_FILE
+  58:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  59:ports/cortex_m4/gnu/inc/tx_port.h **** /* Yes, include the user defines in tx_user.h. The defines in this file may
+  60:ports/cortex_m4/gnu/inc/tx_port.h ****    alternately be defined on the command line.  */
+  61:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  62:ports/cortex_m4/gnu/inc/tx_port.h **** #include "tx_user.h"
+  63:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  64:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  65:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  66:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define compiler library include files.  */
+  67:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  68:ports/cortex_m4/gnu/inc/tx_port.h **** #include <stdlib.h>
+  69:ports/cortex_m4/gnu/inc/tx_port.h **** #include <string.h>
+  70:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  71:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __ICCARM__
+ARM GAS  /tmp/ccMG45nK.s 			page 5
+
+
+  72:ports/cortex_m4/gnu/inc/tx_port.h **** #include <intrinsics.h>                     /* IAR Intrinsics */
+  73:ports/cortex_m4/gnu/inc/tx_port.h **** #define __asm__ __asm                       /* Define to make all inline asm look similar */
+  74:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef  TX_ENABLE_IAR_LIBRARY_SUPPORT
+  75:ports/cortex_m4/gnu/inc/tx_port.h **** #include <yvals.h>
+  76:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  77:ports/cortex_m4/gnu/inc/tx_port.h **** #endif /* __ICCARM__ */
+  78:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  79:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __ghs__
+  80:ports/cortex_m4/gnu/inc/tx_port.h **** #include <arm_ghs.h>
+  81:ports/cortex_m4/gnu/inc/tx_port.h **** #include "tx_ghs.h"
+  82:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* __ghs__ */
+  83:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  84:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  85:ports/cortex_m4/gnu/inc/tx_port.h **** #if !defined(__GNUC__) && !defined(__CC_ARM)
+  86:ports/cortex_m4/gnu/inc/tx_port.h **** #define __get_control_value __get_CONTROL
+  87:ports/cortex_m4/gnu/inc/tx_port.h **** #define __set_control_value __set_CONTROL
+  88:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  89:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  90:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef __GNUC__
+  91:ports/cortex_m4/gnu/inc/tx_port.h **** #define __get_ipsr_value __get_IPSR
+  92:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  93:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  94:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define ThreadX basic types for this port.  */
+  95:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  96:ports/cortex_m4/gnu/inc/tx_port.h **** #define VOID                                    void
+  97:ports/cortex_m4/gnu/inc/tx_port.h **** typedef char                                    CHAR;
+  98:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned char                           UCHAR;
+  99:ports/cortex_m4/gnu/inc/tx_port.h **** typedef int                                     INT;
+ 100:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned int                            UINT;
+ 101:ports/cortex_m4/gnu/inc/tx_port.h **** typedef long                                    LONG;
+ 102:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned long                           ULONG;
+ 103:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned long long                      ULONG64;
+ 104:ports/cortex_m4/gnu/inc/tx_port.h **** typedef short                                   SHORT;
+ 105:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned short                          USHORT;
+ 106:ports/cortex_m4/gnu/inc/tx_port.h **** #define ULONG64_DEFINED
+ 107:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 108:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the priority levels for ThreadX.  Legal values range
+ 109:ports/cortex_m4/gnu/inc/tx_port.h ****    from 32 to 1024 and MUST be evenly divisible by 32.  */
+ 110:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 111:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MAX_PRIORITIES
+ 112:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MAX_PRIORITIES                       32
+ 113:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 114:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 115:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 116:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the minimum stack for a ThreadX thread on this processor. If the size supplied during
+ 117:ports/cortex_m4/gnu/inc/tx_port.h ****    thread creation is less than this value, the thread create call will return an error.  */
+ 118:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 119:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MINIMUM_STACK
+ 120:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MINIMUM_STACK                        200         /* Minimum stack size for this port  */
+ 121:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 122:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 123:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 124:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the system timer thread's default stack size and priority.  These are only applicable
+ 125:ports/cortex_m4/gnu/inc/tx_port.h ****    if TX_TIMER_PROCESS_IN_ISR is not defined.  */
+ 126:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 127:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_TIMER_THREAD_STACK_SIZE
+ 128:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_THREAD_STACK_SIZE              1024        /* Default timer thread stack size  */
+ARM GAS  /tmp/ccMG45nK.s 			page 6
+
+
+ 129:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 130:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 131:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_TIMER_THREAD_PRIORITY
+ 132:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_THREAD_PRIORITY                0           /* Default timer thread priority    */
+ 133:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 134:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 135:ports/cortex_m4/gnu/inc/tx_port.h **** /* By default, ThreadX for Cortex-M uses the PRIMASK register to enable/disable interrupts.
+ 136:ports/cortex_m4/gnu/inc/tx_port.h **** If using BASEPRI is desired, define the following two symbols for both c and assembly files:
+ 137:ports/cortex_m4/gnu/inc/tx_port.h **** TX_PORT_USE_BASEPRI - This tells ThreadX to use BASEPRI instead of PRIMASK.
+ 138:ports/cortex_m4/gnu/inc/tx_port.h **** TX_PORT_BASEPRI = (priority_mask << (8 - number_priority_bits)) - this defines the maximum priority
+ 139:ports/cortex_m4/gnu/inc/tx_port.h **** Any interrupt with a higher priority than priority_mask will not be masked, thus the interrupt will
+ 140:ports/cortex_m4/gnu/inc/tx_port.h **** */
+ 141:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 142:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define various constants for the ThreadX Cortex-M port.  */
+ 143:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 144:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_INT_DISABLE                          1           /* Disable interrupts               */
+ 145:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_INT_ENABLE                           0           /* Enable interrupts                */
+ 146:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 147:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 148:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the clock source for trace event entry time stamp. The following two item are port specif
+ 149:ports/cortex_m4/gnu/inc/tx_port.h ****    For example, if the time source is at the address 0x0a800024 and is 16-bits in size, the clock
+ 150:ports/cortex_m4/gnu/inc/tx_port.h ****    source constants would be:
+ 151:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 152:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_SOURCE                    *((volatile ULONG *) 0x0a800024)
+ 153:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_MASK                      0x0000FFFFUL
+ 154:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 155:ports/cortex_m4/gnu/inc/tx_port.h **** */
+ 156:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 157:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 158:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_TRACE_TIME_SOURCE
+ 159:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_SOURCE                    *((volatile ULONG *) 0xE0001004)
+ 160:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 161:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 162:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG   _tx_misra_time_stamp_get(VOID);
+ 163:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_SOURCE                    _tx_misra_time_stamp_get()
+ 164:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 165:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 166:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_TRACE_TIME_MASK
+ 167:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_MASK                      0xFFFFFFFFUL
+ 168:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 169:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 170:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __ghs__
+ 171:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define constants for Green Hills EventAnalyzer.  */
+ 172:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 173:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the number of ticks per second. This informs the EventAnalyzer what the timestamps
+ 174:ports/cortex_m4/gnu/inc/tx_port.h ****    represent.  By default, this is set to 1,000,000 i.e., one tick every microsecond. */
+ 175:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 176:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_EL_TICKS_PER_SECOND                  1000000
+ 177:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 178:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the method of how to get the upper and lower 32-bits of the time stamp. By default, simpl
+ 179:ports/cortex_m4/gnu/inc/tx_port.h ****    simulate the time-stamp source with a counter.  */
+ 180:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 181:ports/cortex_m4/gnu/inc/tx_port.h **** #define read_tbu()                              _tx_el_time_base_upper
+ 182:ports/cortex_m4/gnu/inc/tx_port.h **** #define read_tbl()                              ++_tx_el_time_base_lower
+ 183:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* __ghs__ */
+ 184:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 185:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the port specific options for the _tx_build_options variable. This variable indicates
+ARM GAS  /tmp/ccMG45nK.s 			page 7
+
+
+ 186:ports/cortex_m4/gnu/inc/tx_port.h ****    how the ThreadX library was built.  */
+ 187:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 188:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_SPECIFIC_BUILD_OPTIONS          (0)
+ 189:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 190:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 191:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the in-line initialization constant so that modules with in-line
+ 192:ports/cortex_m4/gnu/inc/tx_port.h ****    initialization capabilities can prevent their initialization from being
+ 193:ports/cortex_m4/gnu/inc/tx_port.h ****    a function call.  */
+ 194:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 195:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_MISRA_ENABLE
+ 196:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_DISABLE_INLINE
+ 197:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 198:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_INLINE_INITIALIZATION
+ 199:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 200:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 201:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 202:ports/cortex_m4/gnu/inc/tx_port.h **** /* Determine whether or not stack checking is enabled. By default, ThreadX stack checking is
+ 203:ports/cortex_m4/gnu/inc/tx_port.h ****    disabled. When the following is defined, ThreadX thread stack checking is enabled.  If stack
+ 204:ports/cortex_m4/gnu/inc/tx_port.h ****    checking is enabled (TX_ENABLE_STACK_CHECKING is defined), the TX_DISABLE_STACK_FILLING
+ 205:ports/cortex_m4/gnu/inc/tx_port.h ****    define is negated, thereby forcing the stack fill which is necessary for the stack checking
+ 206:ports/cortex_m4/gnu/inc/tx_port.h ****    logic.  */
+ 207:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 208:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 209:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_ENABLE_STACK_CHECKING
+ 210:ports/cortex_m4/gnu/inc/tx_port.h **** #undef TX_DISABLE_STACK_FILLING
+ 211:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 212:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 213:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 214:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 215:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the TX_THREAD control block extensions for this port. The main reason
+ 216:ports/cortex_m4/gnu/inc/tx_port.h ****    for the multiple macros is so that backward compatibility can be maintained with
+ 217:ports/cortex_m4/gnu/inc/tx_port.h ****    existing ThreadX kernel awareness modules.  */
+ 218:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 219:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_0
+ 220:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_1
+ 221:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef  TX_ENABLE_IAR_LIBRARY_SUPPORT
+ 222:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_2           VOID    *tx_thread_iar_tls_pointer;
+ 223:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__ghs__)
+ 224:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_2           VOID *  tx_thread_eh_globals;                           \
+ 225:ports/cortex_m4/gnu/inc/tx_port.h ****                                         int     Errno;             /* errno.  */                \
+ 226:ports/cortex_m4/gnu/inc/tx_port.h ****                                         char *  strtok_saved_pos;  /* strtok() position.  */
+ 227:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 228:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_2
+ 229:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 230:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 231:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 232:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_3
+ 233:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 234:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 235:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 236:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the port extensions of the remaining ThreadX objects.  */
+ 237:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 238:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BLOCK_POOL_EXTENSION
+ 239:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BYTE_POOL_EXTENSION
+ 240:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_EVENT_FLAGS_GROUP_EXTENSION
+ 241:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MUTEX_EXTENSION
+ 242:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_QUEUE_EXTENSION
+ARM GAS  /tmp/ccMG45nK.s 			page 8
+
+
+ 243:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_SEMAPHORE_EXTENSION
+ 244:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_EXTENSION
+ 245:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 246:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 247:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the user extension field of the thread control block.  Nothing
+ 248:ports/cortex_m4/gnu/inc/tx_port.h ****    additional is needed for this port so it is defined as white space.  */
+ 249:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 250:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_THREAD_USER_EXTENSION
+ 251:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_USER_EXTENSION
+ 252:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 253:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 254:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 255:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the macros for processing extensions in tx_thread_create, tx_thread_delete,
+ 256:ports/cortex_m4/gnu/inc/tx_port.h ****    tx_thread_shell_entry, and tx_thread_terminate.  */
+ 257:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 258:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 259:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef  TX_ENABLE_IAR_LIBRARY_SUPPORT
+ 260:ports/cortex_m4/gnu/inc/tx_port.h **** #if (__VER__ < 8000000)
+ 261:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_CREATE_EXTENSION(thread_ptr)                      thread_ptr -> tx_thread_iar_tls
+ 262:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_DELETE_EXTENSION(thread_ptr)                      __iar_dlib_perthread_deallocate
+ 263:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     thread_ptr -> tx_thread_iar_tls
+ 264:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_SPECIFIC_PRE_SCHEDULER_INITIALIZATION               __iar_dlib_perthread_access(0);
+ 265:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 266:ports/cortex_m4/gnu/inc/tx_port.h **** void    *_tx_iar_create_per_thread_tls_area(void);
+ 267:ports/cortex_m4/gnu/inc/tx_port.h **** void    _tx_iar_destroy_per_thread_tls_area(void *tls_ptr);
+ 268:ports/cortex_m4/gnu/inc/tx_port.h **** void    __iar_Initlocks(void);
+ 269:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 270:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_CREATE_EXTENSION(thread_ptr)                      thread_ptr -> tx_thread_iar_tls
+ 271:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_DELETE_EXTENSION(thread_ptr)                      do {_tx_iar_destroy_per_thread_
+ 272:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                         thread_ptr -> tx_thread_iar
+ 273:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_SPECIFIC_PRE_SCHEDULER_INITIALIZATION               do {__iar_Initlocks();} while(0
+ 274:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 275:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 276:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_CREATE_EXTENSION(thread_ptr)
+ 277:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_DELETE_EXTENSION(thread_ptr)
+ 278:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 279:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 280:ports/cortex_m4/gnu/inc/tx_port.h **** #if defined(__ARMVFP__) || defined(__ARM_PCS_VFP) || defined(__ARM_FP) || defined(__TARGET_FPU_VFP)
+ 281:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 282:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_MISRA_ENABLE
+ 283:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 284:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG  _tx_misra_control_get(void);
+ 285:ports/cortex_m4/gnu/inc/tx_port.h **** void   _tx_misra_control_set(ULONG value);
+ 286:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG  _tx_misra_fpccr_get(void);
+ 287:ports/cortex_m4/gnu/inc/tx_port.h **** void   _tx_misra_vfp_touch(void);
+ 288:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 289:ports/cortex_m4/gnu/inc/tx_port.h **** #else   /* TX_MISRA_ENABLE not defined */
+ 290:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 291:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define some helper functions (these are intrinsics in some compilers). */
+ 292:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __GNUC__ /* GCC and ARM Compiler 6 */
+ 293:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 294:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline ULONG __get_control_value(void)
+ 295:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 296:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG  control_value;
+ 297:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 298:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile (" MRS  %0,CONTROL ": "=r" (control_value) );
+ 299:ports/cortex_m4/gnu/inc/tx_port.h ****     return(control_value);
+ARM GAS  /tmp/ccMG45nK.s 			page 9
+
+
+ 300:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 301:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 302:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline void __set_control_value(ULONG control_value)
+ 303:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 304:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile (" MSR  CONTROL,%0": : "r" (control_value): "memory" );
+ 305:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 306:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 307:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_VFP_TOUCH()  __asm__ volatile ("VMOV.F32 s0, s0");
+ 308:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 309:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__CC_ARM) /* ARM Compiler 5 */
+ 310:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 311:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) ULONG __get_control_value(void)
+ 312:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 313:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG  control_value;
+ 314:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 315:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm volatile ("MRS control_value,CONTROL");
+ 316:ports/cortex_m4/gnu/inc/tx_port.h ****     return(control_value);
+ 317:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 318:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 319:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) void __set_control_value(ULONG control_value)
+ 320:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 321:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MSR CONTROL,control_value");
+ 322:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 323:ports/cortex_m4/gnu/inc/tx_port.h **** /* Can't access VFP registers with inline asm, so define this in tx_thread_schedule.  */
+ 324:ports/cortex_m4/gnu/inc/tx_port.h **** void _tx_vfp_access(void);
+ 325:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_VFP_TOUCH()  _tx_vfp_access();
+ 326:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 327:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__ICCARM__)  /* IAR */
+ 328:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_VFP_TOUCH()  __asm__ volatile ("VMOV.F32 s0, s0");
+ 329:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* Helper functions for different compilers */
+ 330:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 331:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* TX_MISRA_ENABLE */
+ 332:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 333:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 334:ports/cortex_m4/gnu/inc/tx_port.h **** /* A completed thread falls into _thread_shell_entry and we can simply deactivate the FPU via CONTR
+ 335:ports/cortex_m4/gnu/inc/tx_port.h ****    in order to ensure no lazy stacking will occur. */
+ 336:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 337:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 338:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 339:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_COMPLETED_EXTENSION(thread_ptr)   {                                              
+ 340:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     ULONG  _tx_vfp_state;                          
+ 341:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_vfp_state =  __get_control_value();    
+ 342:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_vfp_state =  _tx_vfp_state & ~((ULONG) 
+ 343:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         __set_control_value(_tx_vfp_state);        
+ 344:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     }
+ 345:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 346:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 347:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_COMPLETED_EXTENSION(thread_ptr)   {                                              
+ 348:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     ULONG  _tx_vfp_state;                          
+ 349:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_vfp_state =  _tx_misra_control_get();  
+ 350:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_vfp_state =  _tx_vfp_state & ~((ULONG) 
+ 351:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_misra_control_set(_tx_vfp_state);      
+ 352:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     }
+ 353:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 354:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 355:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 356:ports/cortex_m4/gnu/inc/tx_port.h **** /* A thread can be terminated by another thread, so we first check if it's self-terminating and not
+ARM GAS  /tmp/ccMG45nK.s 			page 10
+
+
+ 357:ports/cortex_m4/gnu/inc/tx_port.h ****    If so, deactivate the FPU via CONTROL.FPCA. Otherwise we are in an interrupt or another thread i
+ 358:ports/cortex_m4/gnu/inc/tx_port.h ****    this one, so if the FPCCR.LSPACT bit is set, we need to save the CONTROL.FPCA state, touch the F
+ 359:ports/cortex_m4/gnu/inc/tx_port.h ****    the lazy FPU save, then restore the CONTROL.FPCA state. */
+ 360:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 361:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 362:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 363:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_TERMINATED_EXTENSION(thread_ptr)  {                                              
+ 364:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     ULONG  _tx_system_state;                       
+ 365:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_system_state =  TX_THREAD_GET_SYSTEM_ST
+ 366:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         if ((_tx_system_state == ((ULONG) 0)) && ((
+ 367:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         {                                          
+ 368:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         ULONG  _tx_vfp_state;                      
+ 369:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_vfp_state =  __get_control_value();
+ 370:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_vfp_state =  _tx_vfp_state & ~((ULO
+ 371:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             __set_control_value(_tx_vfp_state);    
+ 372:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         }                                          
+ 373:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         else                                       
+ 374:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         {                                          
+ 375:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         ULONG  _tx_fpccr;                          
+ 376:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_fpccr =  *((volatile ULONG *) 0xE00
+ 377:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_fpccr =  _tx_fpccr & ((ULONG) 0x01)
+ 378:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             if (_tx_fpccr == ((ULONG) 0x01))       
+ 379:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             {                                      
+ 380:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             ULONG _tx_vfp_state;                   
+ 381:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_vfp_state = __get_control_value
+ 382:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_vfp_state =  _tx_vfp_state & ((
+ 383:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 TX_VFP_TOUCH();                    
+ 384:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 if (_tx_vfp_state == ((ULONG) 0))  
+ 385:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 {                                  
+ 386:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_vfp_state =  __get_control_
+ 387:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_vfp_state =  _tx_vfp_state 
+ 388:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     __set_control_value(_tx_vfp_sta
+ 389:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 }                                  
+ 390:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             }                                      
+ 391:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         }                                          
+ 392:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     }
+ 393:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 394:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 395:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_TERMINATED_EXTENSION(thread_ptr)  {                                              
+ 396:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     ULONG  _tx_system_state;                       
+ 397:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_system_state =  TX_THREAD_GET_SYSTEM_ST
+ 398:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         if ((_tx_system_state == ((ULONG) 0)) && ((
+ 399:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         {                                          
+ 400:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         ULONG  _tx_vfp_state;                      
+ 401:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_vfp_state =  _tx_misra_control_get(
+ 402:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_vfp_state =  _tx_vfp_state & ~((ULO
+ 403:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_misra_control_set(_tx_vfp_state);  
+ 404:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         }                                          
+ 405:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         else                                       
+ 406:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         {                                          
+ 407:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         ULONG  _tx_fpccr;                          
+ 408:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_fpccr =  _tx_misra_fpccr_get();    
+ 409:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_fpccr =  _tx_fpccr & ((ULONG) 0x01)
+ 410:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             if (_tx_fpccr == ((ULONG) 0x01))       
+ 411:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             {                                      
+ 412:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             ULONG _tx_vfp_state;                   
+ 413:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_vfp_state = _tx_misra_control_g
+ARM GAS  /tmp/ccMG45nK.s 			page 11
+
+
+ 414:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_vfp_state =  _tx_vfp_state & ((
+ 415:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_misra_vfp_touch();             
+ 416:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 if (_tx_vfp_state == ((ULONG) 0))  
+ 417:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 {                                  
+ 418:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_vfp_state =  _tx_misra_cont
+ 419:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_vfp_state =  _tx_vfp_state 
+ 420:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_misra_control_set(_tx_vfp_s
+ 421:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 }                                  
+ 422:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             }                                      
+ 423:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         }                                          
+ 424:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     }
+ 425:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 426:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 427:ports/cortex_m4/gnu/inc/tx_port.h **** #else   /* No VFP in use */
+ 428:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 429:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_COMPLETED_EXTENSION(thread_ptr)
+ 430:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_TERMINATED_EXTENSION(thread_ptr)
+ 431:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 432:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* defined(__ARMVFP__) || defined(__ARM_PCS_VFP) || defined(__ARM_FP) || defined(__TARGET_F
+ 433:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 434:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 435:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the ThreadX object creation extensions for the remaining objects.  */
+ 436:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 437:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BLOCK_POOL_CREATE_EXTENSION(pool_ptr)
+ 438:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BYTE_POOL_CREATE_EXTENSION(pool_ptr)
+ 439:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_EVENT_FLAGS_GROUP_CREATE_EXTENSION(group_ptr)
+ 440:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MUTEX_CREATE_EXTENSION(mutex_ptr)
+ 441:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_QUEUE_CREATE_EXTENSION(queue_ptr)
+ 442:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_SEMAPHORE_CREATE_EXTENSION(semaphore_ptr)
+ 443:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_CREATE_EXTENSION(timer_ptr)
+ 444:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 445:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 446:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the ThreadX object deletion extensions for the remaining objects.  */
+ 447:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 448:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BLOCK_POOL_DELETE_EXTENSION(pool_ptr)
+ 449:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BYTE_POOL_DELETE_EXTENSION(pool_ptr)
+ 450:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_EVENT_FLAGS_GROUP_DELETE_EXTENSION(group_ptr)
+ 451:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MUTEX_DELETE_EXTENSION(mutex_ptr)
+ 452:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_QUEUE_DELETE_EXTENSION(queue_ptr)
+ 453:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_SEMAPHORE_DELETE_EXTENSION(semaphore_ptr)
+ 454:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_DELETE_EXTENSION(timer_ptr)
+ 455:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 456:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 457:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the get system state macro.  */
+ 458:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 459:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_THREAD_GET_SYSTEM_STATE
+ 460:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 461:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 462:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __CC_ARM /* ARM Compiler 5 */
+ 463:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 464:ports/cortex_m4/gnu/inc/tx_port.h **** register unsigned int _ipsr __asm("ipsr");
+ 465:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_GET_SYSTEM_STATE()        (_tx_thread_system_state | _ipsr)
+ 466:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 467:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__GNUC__) /* GCC and ARM Compiler 6 */
+ 468:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 469:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline unsigned int __get_ipsr_value(void)
+ 470:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ARM GAS  /tmp/ccMG45nK.s 			page 12
+
+
+ 471:ports/cortex_m4/gnu/inc/tx_port.h **** unsigned int  ipsr_value;
+ 472:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile (" MRS  %0,IPSR ": "=r" (ipsr_value) );
+ 473:ports/cortex_m4/gnu/inc/tx_port.h ****     return(ipsr_value);
+ 474:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 475:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 476:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_GET_SYSTEM_STATE()        (_tx_thread_system_state | __get_ipsr_value())
+ 477:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 478:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__ICCARM__)   /* IAR */
+ 479:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 480:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_GET_SYSTEM_STATE()        (_tx_thread_system_state | __get_IPSR())
+ 481:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 482:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* TX_THREAD_GET_SYSTEM_STATE for different compilers */
+ 483:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 484:ports/cortex_m4/gnu/inc/tx_port.h **** #else   /* TX_MISRA_ENABLE is defined, use MISRA function. */
+ 485:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG   _tx_misra_ipsr_get(VOID);
+ 486:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_GET_SYSTEM_STATE()        (_tx_thread_system_state | _tx_misra_ipsr_get())
+ 487:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* TX_MISRA_ENABLE */
+ 488:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* TX_THREAD_GET_SYSTEM_STATE */
+ 489:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 490:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 491:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the check for whether or not to call the _tx_thread_system_return function.  A non-zero v
+ 492:ports/cortex_m4/gnu/inc/tx_port.h ****    indicates that _tx_thread_system_return should not be called. This overrides the definition in t
+ 493:ports/cortex_m4/gnu/inc/tx_port.h ****    for Cortex-M since so we don't waste time checking the _tx_thread_system_state variable that is 
+ 494:ports/cortex_m4/gnu/inc/tx_port.h ****    zero after initialization for Cortex-M ports. */
+ 495:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 496:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_THREAD_SYSTEM_RETURN_CHECK
+ 497:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_SYSTEM_RETURN_CHECK(c)    (c) = ((ULONG) _tx_thread_preempt_disable);
+ 498:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 499:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 500:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the macro to ensure _tx_thread_preempt_disable is set early in initialization in order to
+ 501:ports/cortex_m4/gnu/inc/tx_port.h ****    prevent early scheduling on Cortex-M parts.  */
+ 502:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 503:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_SPECIFIC_POST_INITIALIZATION    _tx_thread_preempt_disable++;
+ 504:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 505:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 506:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 507:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 508:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_DISABLE_INLINE
+ 509:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 510:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the TX_LOWEST_SET_BIT_CALCULATE macro for each compiler. */
+ 511:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __ICCARM__       /* IAR Compiler */
+ 512:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_LOWEST_SET_BIT_CALCULATE(m, b)       (b) = (UINT) __CLZ(__RBIT((m)));
+ 513:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__CC_ARM) /* AC5 Compiler */
+ 514:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_LOWEST_SET_BIT_CALCULATE(m, b)       (b) = (UINT) __clz(__rbit((m)));
+ 515:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__GNUC__) /* GCC and AC6 Compiler */
+ 516:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_LOWEST_SET_BIT_CALCULATE(m, b)       __asm__ volatile (" RBIT %0,%1 ": "=r" (m) : "r" (m
+ 517:ports/cortex_m4/gnu/inc/tx_port.h ****                                                 __asm__ volatile (" CLZ  %0,%1 ": "=r" (b) : "r" (m
+ 518:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 519:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 520:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 521:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 522:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the interrupt disable/restore macros for each compiler. */
+ 523:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 524:ports/cortex_m4/gnu/inc/tx_port.h **** #if defined(__GNUC__) || defined(__ICCARM__)
+ 525:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 526:ports/cortex_m4/gnu/inc/tx_port.h **** /*** GCC/AC6 and IAR ***/
+ 527:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ARM GAS  /tmp/ccMG45nK.s 			page 13
+
+
+ 528:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline unsigned int __get_interrupt_posture(void)
+ 529:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 530:ports/cortex_m4/gnu/inc/tx_port.h **** unsigned int posture;
+ 531:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 532:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MRS  %0, BASEPRI ": "=r" (posture));
+ 533:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 534:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MRS  %0, PRIMASK ": "=r" (posture));
+ 535:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 536:ports/cortex_m4/gnu/inc/tx_port.h ****     return(posture);
+ 537:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 538:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 539:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 540:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline void __set_basepri_value(unsigned int basepri_valu
+ 541:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 542:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MSR  BASEPRI,%0 ": : "r" (basepri_value));
+ 543:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 544:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 545:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline void __enable_interrupts(void)
+ 546:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 547:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("CPSIE  i": : : "memory");
+ 548:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 549:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 550:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline void __restore_interrupt(unsigned int int_posture)
+ 552:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 553:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 554:ports/cortex_m4/gnu/inc/tx_port.h ****     __set_basepri_value(int_posture);
+ 555:ports/cortex_m4/gnu/inc/tx_port.h ****     //__asm__ volatile ("MSR  BASEPRI,%0": : "r" (int_posture): "memory");
+ 556:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 557:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MSR  PRIMASK,%0": : "r" (int_posture): "memory");
+ 558:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 559:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 560:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 561:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline unsigned int __disable_interrupts(void)
+  63              		.loc 2 561 63 view .LVU18
+  64              	.LBB47:
+ 562:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 563:ports/cortex_m4/gnu/inc/tx_port.h **** unsigned int int_posture;
+  65              		.loc 2 563 1 view .LVU19
+ 564:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 565:ports/cortex_m4/gnu/inc/tx_port.h ****     int_posture = __get_interrupt_posture();
+  66              		.loc 2 565 5 view .LVU20
+  67              	.LBB48:
+  68              	.LBI48:
+ 528:ports/cortex_m4/gnu/inc/tx_port.h **** {
+  69              		.loc 2 528 63 view .LVU21
+  70              	.LBB49:
+ 530:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+  71              		.loc 2 530 1 view .LVU22
+ 534:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  72              		.loc 2 534 5 view .LVU23
+  73              		.syntax unified
+  74              	@ 534 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+  75 0004 EFF31083 		MRS  r3, PRIMASK 
+  76              	@ 0 "" 2
+  77              	.LVL2:
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ARM GAS  /tmp/ccMG45nK.s 			page 14
+
+
+  78              		.loc 2 536 5 view .LVU24
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+  79              		.loc 2 536 5 is_stmt 0 view .LVU25
+  80              		.thumb
+  81              		.syntax unified
+  82              	.LBE49:
+  83              	.LBE48:
+ 566:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 567:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 568:ports/cortex_m4/gnu/inc/tx_port.h ****     __set_basepri_value(TX_PORT_BASEPRI);
+ 569:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 570:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("CPSID i" : : : "memory");
+  84              		.loc 2 570 5 is_stmt 1 view .LVU26
+  85              		.syntax unified
+  86              	@ 570 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+  87 0008 72B6     		CPSID i
+  88              	@ 0 "" 2
+ 571:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 572:ports/cortex_m4/gnu/inc/tx_port.h ****     return(int_posture);
+  89              		.loc 2 572 5 view .LVU27
+  90              	.LVL3:
+  91              		.loc 2 572 5 is_stmt 0 view .LVU28
+  92              		.thumb
+  93              		.syntax unified
+  94              	.LBE47:
+  95              	.LBE46:
+  97:common/src/tx_mutex_put.c **** 
+  98:common/src/tx_mutex_put.c **** #ifdef TX_MUTEX_ENABLE_PERFORMANCE_INFO
+  99:common/src/tx_mutex_put.c **** 
+ 100:common/src/tx_mutex_put.c ****     /* Increment the total mutex put counter.  */
+ 101:common/src/tx_mutex_put.c ****     _tx_mutex_performance_put_count++;
+ 102:common/src/tx_mutex_put.c **** 
+ 103:common/src/tx_mutex_put.c ****     /* Increment the number of attempts to put this mutex.  */
+ 104:common/src/tx_mutex_put.c ****     mutex_ptr -> tx_mutex_performance_put_count++;
+ 105:common/src/tx_mutex_put.c **** #endif
+ 106:common/src/tx_mutex_put.c **** 
+ 107:common/src/tx_mutex_put.c ****     /* If trace is enabled, insert this event into the trace buffer.  */
+ 108:common/src/tx_mutex_put.c ****     TX_TRACE_IN_LINE_INSERT(TX_TRACE_MUTEX_PUT, mutex_ptr, TX_POINTER_TO_ULONG_CONVERT(mutex_ptr ->
+ 109:common/src/tx_mutex_put.c **** 
+ 110:common/src/tx_mutex_put.c ****     /* Log this kernel call.  */
+ 111:common/src/tx_mutex_put.c ****     TX_EL_MUTEX_PUT_INSERT
+ 112:common/src/tx_mutex_put.c **** 
+ 113:common/src/tx_mutex_put.c ****     /* Determine if this mutex is owned.  */
+ 114:common/src/tx_mutex_put.c ****     if (mutex_ptr -> tx_mutex_ownership_count != ((UINT) 0))
+  96              		.loc 1 114 5 is_stmt 1 view .LVU29
+  97              		.loc 1 114 19 is_stmt 0 view .LVU30
+  98 000a 8568     		ldr	r5, [r0, #8]
+  99              		.loc 1 114 8 view .LVU31
+ 100 000c 002D     		cmp	r5, #0
+ 101 000e 00F0F580 		beq	.L2
+ 102 0012 0446     		mov	r4, r0
+ 115:common/src/tx_mutex_put.c ****     {
+ 116:common/src/tx_mutex_put.c **** 
+ 117:common/src/tx_mutex_put.c ****         /* Pickup the owning thread pointer.  */
+ 118:common/src/tx_mutex_put.c ****         thread_ptr =  mutex_ptr -> tx_mutex_owner;
+ 103              		.loc 1 118 9 is_stmt 1 view .LVU32
+ 104              		.loc 1 118 20 is_stmt 0 view .LVU33
+ARM GAS  /tmp/ccMG45nK.s 			page 15
+
+
+ 105 0014 C268     		ldr	r2, [r0, #12]
+ 106              	.LVL4:
+ 119:common/src/tx_mutex_put.c **** 
+ 120:common/src/tx_mutex_put.c ****         /* Pickup thread pointer.  */
+ 121:common/src/tx_mutex_put.c ****         TX_THREAD_GET_CURRENT(current_thread)
+ 107              		.loc 1 121 9 is_stmt 1 view .LVU34
+ 108 0016 7C49     		ldr	r1, .L40
+ 109 0018 0968     		ldr	r1, [r1]
+ 110              	.LVL5:
+ 122:common/src/tx_mutex_put.c **** 
+ 123:common/src/tx_mutex_put.c ****         /* Check to see if the mutex is owned by the calling thread.  */
+ 124:common/src/tx_mutex_put.c ****         if (mutex_ptr -> tx_mutex_owner != current_thread)
+ 111              		.loc 1 124 9 view .LVU35
+ 112              		.loc 1 124 12 is_stmt 0 view .LVU36
+ 113 001a 8A42     		cmp	r2, r1
+ 114 001c 02D0     		beq	.L3
+ 125:common/src/tx_mutex_put.c ****         {
+ 126:common/src/tx_mutex_put.c **** 
+ 127:common/src/tx_mutex_put.c ****             /* Determine if the preempt disable flag is set, indicating that
+ 128:common/src/tx_mutex_put.c ****                the caller is not the application but from ThreadX. In such
+ 129:common/src/tx_mutex_put.c ****                cases, the thread mutex owner does not need to match.  */
+ 130:common/src/tx_mutex_put.c ****             if (_tx_thread_preempt_disable == ((UINT) 0))
+ 115              		.loc 1 130 13 is_stmt 1 view .LVU37
+ 116              		.loc 1 130 44 is_stmt 0 view .LVU38
+ 117 001e 7B49     		ldr	r1, .L40+4
+ 118              	.LVL6:
+ 119              		.loc 1 130 44 view .LVU39
+ 120 0020 0968     		ldr	r1, [r1]
+ 121              		.loc 1 130 16 view .LVU40
+ 122 0022 31B1     		cbz	r1, .L30
+ 123              	.L3:
+ 124              	.LVL7:
+ 131:common/src/tx_mutex_put.c ****             {
+ 132:common/src/tx_mutex_put.c **** 
+ 133:common/src/tx_mutex_put.c ****                 /* Invalid mutex release.  */
+ 134:common/src/tx_mutex_put.c **** 
+ 135:common/src/tx_mutex_put.c ****                 /* Restore interrupts.  */
+ 136:common/src/tx_mutex_put.c ****                 TX_RESTORE
+ 137:common/src/tx_mutex_put.c **** 
+ 138:common/src/tx_mutex_put.c ****                 /* Caller does not own the mutex.  */
+ 139:common/src/tx_mutex_put.c ****                 status =  TX_NOT_OWNED;
+ 140:common/src/tx_mutex_put.c ****             }
+ 141:common/src/tx_mutex_put.c ****         }
+ 142:common/src/tx_mutex_put.c **** 
+ 143:common/src/tx_mutex_put.c ****         /* Determine if we should continue.  */
+ 144:common/src/tx_mutex_put.c ****         if (status == TX_NOT_DONE)
+ 145:common/src/tx_mutex_put.c ****         {
+ 146:common/src/tx_mutex_put.c **** 
+ 147:common/src/tx_mutex_put.c ****             /* Decrement the mutex ownership count.  */
+ 148:common/src/tx_mutex_put.c ****             mutex_ptr -> tx_mutex_ownership_count--;
+ 125              		.loc 1 148 13 is_stmt 1 view .LVU41
+ 126              		.loc 1 148 50 is_stmt 0 view .LVU42
+ 127 0024 013D     		subs	r5, r5, #1
+ 128 0026 A560     		str	r5, [r4, #8]
+ 149:common/src/tx_mutex_put.c **** 
+ 150:common/src/tx_mutex_put.c ****             /* Determine if the mutex is still owned by the current thread.  */
+ 151:common/src/tx_mutex_put.c ****             if (mutex_ptr -> tx_mutex_ownership_count != ((UINT) 0))
+ARM GAS  /tmp/ccMG45nK.s 			page 16
+
+
+ 129              		.loc 1 151 13 is_stmt 1 view .LVU43
+ 130              		.loc 1 151 16 is_stmt 0 view .LVU44
+ 131 0028 3DB1     		cbz	r5, .L5
+ 152:common/src/tx_mutex_put.c ****             {
+ 153:common/src/tx_mutex_put.c **** 
+ 154:common/src/tx_mutex_put.c ****                 /* Restore interrupts.  */
+ 155:common/src/tx_mutex_put.c ****                 TX_RESTORE
+ 132              		.loc 1 155 17 is_stmt 1 view .LVU45
+ 133              	.LVL8:
+ 134              	.LBB50:
+ 135              	.LBI50:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 136              		.loc 2 551 55 view .LVU46
+ 137              	.LBB51:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 138              		.loc 2 557 5 view .LVU47
+ 139              		.syntax unified
+ 140              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 141 002a 83F31088 		MSR  PRIMASK,r3
+ 142              	@ 0 "" 2
+ 143              	.LVL9:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 144              		.loc 2 557 5 is_stmt 0 view .LVU48
+ 145              		.thumb
+ 146              		.syntax unified
+ 147              	.LBE51:
+ 148              	.LBE50:
+ 156:common/src/tx_mutex_put.c **** 
+ 157:common/src/tx_mutex_put.c ****                 /* Mutex is still owned, just return successful status.  */
+ 158:common/src/tx_mutex_put.c ****                 status =  TX_SUCCESS;
+ 149              		.loc 1 158 17 is_stmt 1 view .LVU49
+ 150              		.loc 1 158 24 is_stmt 0 view .LVU50
+ 151 002e 0025     		movs	r5, #0
+ 152 0030 E7E0     		b	.L1
+ 153              	.LVL10:
+ 154              	.L30:
+ 136:common/src/tx_mutex_put.c **** 
+ 155              		.loc 1 136 17 is_stmt 1 view .LVU51
+ 156              	.LBB52:
+ 157              	.LBI52:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 158              		.loc 2 551 55 view .LVU52
+ 159              	.LBB53:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 160              		.loc 2 557 5 view .LVU53
+ 161              		.syntax unified
+ 162              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 163 0032 83F31088 		MSR  PRIMASK,r3
+ 164              	@ 0 "" 2
+ 165              	.LVL11:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 166              		.loc 2 557 5 is_stmt 0 view .LVU54
+ 167              		.thumb
+ 168              		.syntax unified
+ 169              	.LBE53:
+ 170              	.LBE52:
+ 139:common/src/tx_mutex_put.c ****             }
+ARM GAS  /tmp/ccMG45nK.s 			page 17
+
+
+ 171              		.loc 1 139 17 is_stmt 1 view .LVU55
+ 144:common/src/tx_mutex_put.c ****         {
+ 172              		.loc 1 144 9 view .LVU56
+ 139:common/src/tx_mutex_put.c ****             }
+ 173              		.loc 1 139 24 is_stmt 0 view .LVU57
+ 174 0036 1E25     		movs	r5, #30
+ 175 0038 E3E0     		b	.L1
+ 176              	.LVL12:
+ 177              	.L5:
+ 159:common/src/tx_mutex_put.c ****             }
+ 160:common/src/tx_mutex_put.c ****             else
+ 161:common/src/tx_mutex_put.c ****             {
+ 162:common/src/tx_mutex_put.c **** 
+ 163:common/src/tx_mutex_put.c ****                 /* Check for a NULL thread pointer, which can only happen during initialization.   
+ 164:common/src/tx_mutex_put.c ****                 if (thread_ptr == TX_NULL)
+ 178              		.loc 1 164 17 is_stmt 1 view .LVU58
+ 179              		.loc 1 164 20 is_stmt 0 view .LVU59
+ 180 003a 002A     		cmp	r2, #0
+ 181 003c 47D0     		beq	.L31
+ 165:common/src/tx_mutex_put.c ****                 {
+ 166:common/src/tx_mutex_put.c **** 
+ 167:common/src/tx_mutex_put.c ****                     /* Restore interrupts.  */
+ 168:common/src/tx_mutex_put.c ****                     TX_RESTORE
+ 169:common/src/tx_mutex_put.c **** 
+ 170:common/src/tx_mutex_put.c ****                     /* Mutex is now available, return successful status.  */
+ 171:common/src/tx_mutex_put.c ****                     status =  TX_SUCCESS;
+ 172:common/src/tx_mutex_put.c ****                 }
+ 173:common/src/tx_mutex_put.c ****                 else
+ 174:common/src/tx_mutex_put.c ****                 {
+ 175:common/src/tx_mutex_put.c **** 
+ 176:common/src/tx_mutex_put.c ****                     /* The mutex is now available.   */
+ 177:common/src/tx_mutex_put.c **** 
+ 178:common/src/tx_mutex_put.c ****                     /* Remove this mutex from the owned mutex list.  */
+ 179:common/src/tx_mutex_put.c **** 
+ 180:common/src/tx_mutex_put.c ****                     /* Decrement the ownership count.  */
+ 181:common/src/tx_mutex_put.c ****                     thread_ptr -> tx_thread_owned_mutex_count--;
+ 182              		.loc 1 181 21 is_stmt 1 view .LVU60
+ 183              		.loc 1 181 32 is_stmt 0 view .LVU61
+ 184 003e D2F8A010 		ldr	r1, [r2, #160]
+ 185              		.loc 1 181 62 view .LVU62
+ 186 0042 0139     		subs	r1, r1, #1
+ 187 0044 C2F8A010 		str	r1, [r2, #160]
+ 182:common/src/tx_mutex_put.c **** 
+ 183:common/src/tx_mutex_put.c ****                     /* Determine if this mutex was the only one on the list.  */
+ 184:common/src/tx_mutex_put.c ****                     if (thread_ptr -> tx_thread_owned_mutex_count == ((UINT) 0))
+ 188              		.loc 1 184 21 is_stmt 1 view .LVU63
+ 189              		.loc 1 184 24 is_stmt 0 view .LVU64
+ 190 0048 0029     		cmp	r1, #0
+ 191 004a 43D1     		bne	.L7
+ 185:common/src/tx_mutex_put.c ****                     {
+ 186:common/src/tx_mutex_put.c **** 
+ 187:common/src/tx_mutex_put.c ****                         /* Yes, the list is empty.  Simply set the head pointer to NULL.  */
+ 188:common/src/tx_mutex_put.c ****                         thread_ptr -> tx_thread_owned_mutex_list =  TX_NULL;
+ 192              		.loc 1 188 25 is_stmt 1 view .LVU65
+ 193              		.loc 1 188 66 is_stmt 0 view .LVU66
+ 194 004c C2F8A410 		str	r1, [r2, #164]
+ 195              	.LVL13:
+ARM GAS  /tmp/ccMG45nK.s 			page 18
+
+
+ 196              	.L8:
+ 189:common/src/tx_mutex_put.c ****                     }
+ 190:common/src/tx_mutex_put.c ****                     else
+ 191:common/src/tx_mutex_put.c ****                     {
+ 192:common/src/tx_mutex_put.c **** 
+ 193:common/src/tx_mutex_put.c ****                         /* No, there are more mutexes on the list.  */
+ 194:common/src/tx_mutex_put.c **** 
+ 195:common/src/tx_mutex_put.c ****                         /* Link-up the neighbors.  */
+ 196:common/src/tx_mutex_put.c ****                         next_mutex =                             mutex_ptr -> tx_mutex_owned_next;
+ 197:common/src/tx_mutex_put.c ****                         previous_mutex =                         mutex_ptr -> tx_mutex_owned_previo
+ 198:common/src/tx_mutex_put.c ****                         next_mutex -> tx_mutex_owned_previous =  previous_mutex;
+ 199:common/src/tx_mutex_put.c ****                         previous_mutex -> tx_mutex_owned_next =  next_mutex;
+ 200:common/src/tx_mutex_put.c **** 
+ 201:common/src/tx_mutex_put.c ****                         /* See if we have to update the created list head pointer.  */
+ 202:common/src/tx_mutex_put.c ****                         if (thread_ptr -> tx_thread_owned_mutex_list == mutex_ptr)
+ 203:common/src/tx_mutex_put.c ****                         {
+ 204:common/src/tx_mutex_put.c **** 
+ 205:common/src/tx_mutex_put.c ****                             /* Yes, move the head pointer to the next link. */
+ 206:common/src/tx_mutex_put.c ****                             thread_ptr -> tx_thread_owned_mutex_list =  next_mutex;
+ 207:common/src/tx_mutex_put.c ****                         }
+ 208:common/src/tx_mutex_put.c ****                     }
+ 209:common/src/tx_mutex_put.c **** 
+ 210:common/src/tx_mutex_put.c ****                     /* Determine if the simple, non-suspension, non-priority inheritance case is pr
+ 211:common/src/tx_mutex_put.c ****                     if (mutex_ptr -> tx_mutex_suspension_list == TX_NULL)
+ 197              		.loc 1 211 21 is_stmt 1 view .LVU67
+ 198              		.loc 1 211 35 is_stmt 0 view .LVU68
+ 199 0050 A169     		ldr	r1, [r4, #24]
+ 200              		.loc 1 211 24 view .LVU69
+ 201 0052 0029     		cmp	r1, #0
+ 202 0054 49D0     		beq	.L32
+ 203              	.L9:
+ 204              	.LVL14:
+ 212:common/src/tx_mutex_put.c ****                     {
+ 213:common/src/tx_mutex_put.c **** 
+ 214:common/src/tx_mutex_put.c ****                         /* Is this a priority inheritance mutex?  */
+ 215:common/src/tx_mutex_put.c ****                         if (mutex_ptr -> tx_mutex_inherit == TX_FALSE)
+ 216:common/src/tx_mutex_put.c ****                         {
+ 217:common/src/tx_mutex_put.c **** 
+ 218:common/src/tx_mutex_put.c ****                             /* Yes, we are done - set the mutex owner to NULL.   */
+ 219:common/src/tx_mutex_put.c ****                             mutex_ptr -> tx_mutex_owner =  TX_NULL;
+ 220:common/src/tx_mutex_put.c **** 
+ 221:common/src/tx_mutex_put.c ****                             /* Restore interrupts.  */
+ 222:common/src/tx_mutex_put.c ****                             TX_RESTORE
+ 223:common/src/tx_mutex_put.c **** 
+ 224:common/src/tx_mutex_put.c ****                             /* Mutex is now available, return successful status.  */
+ 225:common/src/tx_mutex_put.c ****                             status =  TX_SUCCESS;
+ 226:common/src/tx_mutex_put.c ****                         }
+ 227:common/src/tx_mutex_put.c ****                     }
+ 228:common/src/tx_mutex_put.c **** 
+ 229:common/src/tx_mutex_put.c ****                     /* Determine if the processing is complete.  */
+ 230:common/src/tx_mutex_put.c ****                     if (status == TX_NOT_DONE)
+ 205              		.loc 1 230 21 is_stmt 1 view .LVU70
+ 231:common/src/tx_mutex_put.c ****                     {
+ 232:common/src/tx_mutex_put.c **** 
+ 233:common/src/tx_mutex_put.c ****                         /* Initialize original owner and thread priority.  */
+ 234:common/src/tx_mutex_put.c ****                         old_owner =      TX_NULL;
+ 206              		.loc 1 234 25 view .LVU71
+ARM GAS  /tmp/ccMG45nK.s 			page 19
+
+
+ 235:common/src/tx_mutex_put.c ****                         old_priority =   thread_ptr -> tx_thread_user_priority;
+ 207              		.loc 1 235 25 view .LVU72
+ 208              		.loc 1 235 38 is_stmt 0 view .LVU73
+ 209 0056 D2F89470 		ldr	r7, [r2, #148]
+ 210              	.LVL15:
+ 236:common/src/tx_mutex_put.c **** 
+ 237:common/src/tx_mutex_put.c ****                         /* Does this mutex support priority inheritance?  */
+ 238:common/src/tx_mutex_put.c ****                         if (mutex_ptr -> tx_mutex_inherit == TX_TRUE)
+ 211              		.loc 1 238 25 is_stmt 1 view .LVU74
+ 212              		.loc 1 238 39 is_stmt 0 view .LVU75
+ 213 005a 2169     		ldr	r1, [r4, #16]
+ 214              		.loc 1 238 28 view .LVU76
+ 215 005c 0129     		cmp	r1, #1
+ 216 005e 4DD0     		beq	.L33
+ 217              	.LVL16:
+ 218              	.L10:
+ 239:common/src/tx_mutex_put.c ****                         {
+ 240:common/src/tx_mutex_put.c **** 
+ 241:common/src/tx_mutex_put.c **** #ifndef TX_NOT_INTERRUPTABLE
+ 242:common/src/tx_mutex_put.c **** 
+ 243:common/src/tx_mutex_put.c ****                             /* Temporarily disable preemption.  */
+ 244:common/src/tx_mutex_put.c ****                             _tx_thread_preempt_disable++;
+ 245:common/src/tx_mutex_put.c **** 
+ 246:common/src/tx_mutex_put.c ****                             /* Restore interrupts.  */
+ 247:common/src/tx_mutex_put.c ****                             TX_RESTORE
+ 248:common/src/tx_mutex_put.c **** #endif
+ 249:common/src/tx_mutex_put.c **** 
+ 250:common/src/tx_mutex_put.c ****                             /* Default the inheritance priority to disabled.  */
+ 251:common/src/tx_mutex_put.c ****                             inheritance_priority =  ((UINT) TX_MAX_PRIORITIES);
+ 252:common/src/tx_mutex_put.c **** 
+ 253:common/src/tx_mutex_put.c ****                             /* Search the owned mutexes for this thread to determine the highest pr
+ 254:common/src/tx_mutex_put.c ****                                former mutex owner to return to.  */
+ 255:common/src/tx_mutex_put.c ****                             next_mutex =  thread_ptr -> tx_thread_owned_mutex_list;
+ 256:common/src/tx_mutex_put.c ****                             while (next_mutex != TX_NULL)
+ 257:common/src/tx_mutex_put.c ****                             {
+ 258:common/src/tx_mutex_put.c **** 
+ 259:common/src/tx_mutex_put.c ****                                 /* Does this mutex support priority inheritance?  */
+ 260:common/src/tx_mutex_put.c ****                                 if (next_mutex -> tx_mutex_inherit == TX_TRUE)
+ 261:common/src/tx_mutex_put.c ****                                 {
+ 262:common/src/tx_mutex_put.c **** 
+ 263:common/src/tx_mutex_put.c ****                                     /* Determine if highest priority field of the mutex is higher t
+ 264:common/src/tx_mutex_put.c ****                                        restore.  */
+ 265:common/src/tx_mutex_put.c ****                                     if (next_mutex -> tx_mutex_highest_priority_waiting < inheritan
+ 266:common/src/tx_mutex_put.c ****                                     {
+ 267:common/src/tx_mutex_put.c **** 
+ 268:common/src/tx_mutex_put.c ****                                         /* Use this priority to return releasing thread to.  */
+ 269:common/src/tx_mutex_put.c ****                                         inheritance_priority =   next_mutex -> tx_mutex_highest_pri
+ 270:common/src/tx_mutex_put.c ****                                     }
+ 271:common/src/tx_mutex_put.c ****                                 }
+ 272:common/src/tx_mutex_put.c **** 
+ 273:common/src/tx_mutex_put.c ****                                 /* Move mutex pointer to the next mutex in the list.  */
+ 274:common/src/tx_mutex_put.c ****                                 next_mutex =  next_mutex -> tx_mutex_owned_next;
+ 275:common/src/tx_mutex_put.c **** 
+ 276:common/src/tx_mutex_put.c ****                                 /* Are we at the end of the list?  */
+ 277:common/src/tx_mutex_put.c ****                                 if (next_mutex == thread_ptr -> tx_thread_owned_mutex_list)
+ 278:common/src/tx_mutex_put.c ****                                 {
+ 279:common/src/tx_mutex_put.c **** 
+ARM GAS  /tmp/ccMG45nK.s 			page 20
+
+
+ 280:common/src/tx_mutex_put.c ****                                     /* Yes, set the next mutex to NULL.  */
+ 281:common/src/tx_mutex_put.c ****                                     next_mutex =  TX_NULL;
+ 282:common/src/tx_mutex_put.c ****                                 }
+ 283:common/src/tx_mutex_put.c ****                             }
+ 284:common/src/tx_mutex_put.c **** 
+ 285:common/src/tx_mutex_put.c **** #ifndef TX_NOT_INTERRUPTABLE
+ 286:common/src/tx_mutex_put.c **** 
+ 287:common/src/tx_mutex_put.c ****                             /* Disable interrupts.  */
+ 288:common/src/tx_mutex_put.c ****                             TX_DISABLE
+ 289:common/src/tx_mutex_put.c **** 
+ 290:common/src/tx_mutex_put.c ****                             /* Undo the temporarily preemption disable.  */
+ 291:common/src/tx_mutex_put.c ****                             _tx_thread_preempt_disable--;
+ 292:common/src/tx_mutex_put.c **** #endif
+ 293:common/src/tx_mutex_put.c **** 
+ 294:common/src/tx_mutex_put.c ****                             /* Set the inherit priority to that of the highest priority thread wait
+ 295:common/src/tx_mutex_put.c ****                             thread_ptr -> tx_thread_inherit_priority =  inheritance_priority;
+ 296:common/src/tx_mutex_put.c **** 
+ 297:common/src/tx_mutex_put.c ****                             /* Determine if the inheritance priority is less than the default old p
+ 298:common/src/tx_mutex_put.c ****                             if (inheritance_priority < old_priority)
+ 299:common/src/tx_mutex_put.c ****                             {
+ 300:common/src/tx_mutex_put.c **** 
+ 301:common/src/tx_mutex_put.c ****                                 /* Yes, update the old priority.  */
+ 302:common/src/tx_mutex_put.c ****                                 old_priority =  inheritance_priority;
+ 303:common/src/tx_mutex_put.c ****                             }
+ 304:common/src/tx_mutex_put.c ****                         }
+ 305:common/src/tx_mutex_put.c **** 
+ 306:common/src/tx_mutex_put.c ****                         /* Determine if priority inheritance is in effect and there are one or more
+ 307:common/src/tx_mutex_put.c ****                            threads suspended on the mutex.  */
+ 308:common/src/tx_mutex_put.c ****                         if (mutex_ptr -> tx_mutex_suspended_count > ((UINT) 1))
+ 219              		.loc 1 308 25 is_stmt 1 view .LVU77
+ 220              		.loc 1 308 39 is_stmt 0 view .LVU78
+ 221 0060 E269     		ldr	r2, [r4, #28]
+ 222              	.LVL17:
+ 223              		.loc 1 308 28 view .LVU79
+ 224 0062 012A     		cmp	r2, #1
+ 225 0064 02D9     		bls	.L15
+ 309:common/src/tx_mutex_put.c ****                         {
+ 310:common/src/tx_mutex_put.c **** 
+ 311:common/src/tx_mutex_put.c ****                             /* Is priority inheritance in effect?  */
+ 312:common/src/tx_mutex_put.c ****                             if (mutex_ptr -> tx_mutex_inherit == TX_TRUE)
+ 226              		.loc 1 312 29 is_stmt 1 view .LVU80
+ 227              		.loc 1 312 43 is_stmt 0 view .LVU81
+ 228 0066 2269     		ldr	r2, [r4, #16]
+ 229              		.loc 1 312 32 view .LVU82
+ 230 0068 012A     		cmp	r2, #1
+ 231 006a 6BD0     		beq	.L34
+ 232              	.LVL18:
+ 233              	.L15:
+ 313:common/src/tx_mutex_put.c ****                             {
+ 314:common/src/tx_mutex_put.c **** 
+ 315:common/src/tx_mutex_put.c ****                                 /* Yes, this code is simply to ensure the highest priority thread i
+ 316:common/src/tx_mutex_put.c ****                                    at the front of the suspension list.  */
+ 317:common/src/tx_mutex_put.c **** 
+ 318:common/src/tx_mutex_put.c **** #ifndef TX_NOT_INTERRUPTABLE
+ 319:common/src/tx_mutex_put.c **** 
+ 320:common/src/tx_mutex_put.c ****                                 /* Temporarily disable preemption.  */
+ 321:common/src/tx_mutex_put.c ****                                 _tx_thread_preempt_disable++;
+ARM GAS  /tmp/ccMG45nK.s 			page 21
+
+
+ 322:common/src/tx_mutex_put.c **** 
+ 323:common/src/tx_mutex_put.c ****                                 /* Restore interrupts.  */
+ 324:common/src/tx_mutex_put.c ****                                 TX_RESTORE
+ 325:common/src/tx_mutex_put.c **** #endif
+ 326:common/src/tx_mutex_put.c **** 
+ 327:common/src/tx_mutex_put.c ****                                 /* Call the mutex prioritize processing to ensure the
+ 328:common/src/tx_mutex_put.c ****                                    highest priority thread is resumed.  */
+ 329:common/src/tx_mutex_put.c **** #ifdef TX_MISRA_ENABLE
+ 330:common/src/tx_mutex_put.c ****                                 do
+ 331:common/src/tx_mutex_put.c ****                                 {
+ 332:common/src/tx_mutex_put.c ****                                     status =  _tx_mutex_prioritize(mutex_ptr);
+ 333:common/src/tx_mutex_put.c ****                                 } while (status != TX_SUCCESS);
+ 334:common/src/tx_mutex_put.c **** #else
+ 335:common/src/tx_mutex_put.c ****                                 _tx_mutex_prioritize(mutex_ptr);
+ 336:common/src/tx_mutex_put.c **** #endif
+ 337:common/src/tx_mutex_put.c **** 
+ 338:common/src/tx_mutex_put.c ****                                 /* At this point, the highest priority thread is at the
+ 339:common/src/tx_mutex_put.c ****                                    front of the suspension list.  */
+ 340:common/src/tx_mutex_put.c **** 
+ 341:common/src/tx_mutex_put.c ****                                 /* Optional processing extension.  */
+ 342:common/src/tx_mutex_put.c ****                                 TX_MUTEX_PUT_EXTENSION_1
+ 343:common/src/tx_mutex_put.c **** 
+ 344:common/src/tx_mutex_put.c **** #ifndef TX_NOT_INTERRUPTABLE
+ 345:common/src/tx_mutex_put.c **** 
+ 346:common/src/tx_mutex_put.c ****                                 /* Disable interrupts.  */
+ 347:common/src/tx_mutex_put.c ****                                 TX_DISABLE
+ 348:common/src/tx_mutex_put.c **** 
+ 349:common/src/tx_mutex_put.c ****                                 /* Back off the preemption disable.  */
+ 350:common/src/tx_mutex_put.c ****                                 _tx_thread_preempt_disable--;
+ 351:common/src/tx_mutex_put.c **** #endif
+ 352:common/src/tx_mutex_put.c ****                             }
+ 353:common/src/tx_mutex_put.c ****                         }
+ 354:common/src/tx_mutex_put.c **** 
+ 355:common/src/tx_mutex_put.c ****                         /* Now determine if there are any threads still waiting on the mutex.  */
+ 356:common/src/tx_mutex_put.c ****                         if (mutex_ptr -> tx_mutex_suspension_list == TX_NULL)
+ 234              		.loc 1 356 25 is_stmt 1 view .LVU83
+ 235              		.loc 1 356 39 is_stmt 0 view .LVU84
+ 236 006c A669     		ldr	r6, [r4, #24]
+ 237              		.loc 1 356 28 view .LVU85
+ 238 006e 002E     		cmp	r6, #0
+ 239 0070 78D0     		beq	.L35
+ 357:common/src/tx_mutex_put.c ****                         {
+ 358:common/src/tx_mutex_put.c **** 
+ 359:common/src/tx_mutex_put.c ****                             /* No, there are no longer any threads waiting on the mutex.  */
+ 360:common/src/tx_mutex_put.c **** 
+ 361:common/src/tx_mutex_put.c **** #ifndef TX_NOT_INTERRUPTABLE
+ 362:common/src/tx_mutex_put.c **** 
+ 363:common/src/tx_mutex_put.c ****                             /* Temporarily disable preemption.  */
+ 364:common/src/tx_mutex_put.c ****                             _tx_thread_preempt_disable++;
+ 365:common/src/tx_mutex_put.c **** 
+ 366:common/src/tx_mutex_put.c ****                             /* Restore interrupts.  */
+ 367:common/src/tx_mutex_put.c ****                             TX_RESTORE
+ 368:common/src/tx_mutex_put.c **** #endif
+ 369:common/src/tx_mutex_put.c **** 
+ 370:common/src/tx_mutex_put.c ****                             /* Mutex is not owned, but it is possible that a thread that
+ 371:common/src/tx_mutex_put.c ****                                caused a priority inheritance to occur is no longer waiting
+ 372:common/src/tx_mutex_put.c ****                                on the mutex.  */
+ARM GAS  /tmp/ccMG45nK.s 			page 22
+
+
+ 373:common/src/tx_mutex_put.c **** 
+ 374:common/src/tx_mutex_put.c ****                             /* Setup the highest priority waiting thread.  */
+ 375:common/src/tx_mutex_put.c ****                             mutex_ptr -> tx_mutex_highest_priority_waiting =  (UINT) TX_MAX_PRIORIT
+ 376:common/src/tx_mutex_put.c **** 
+ 377:common/src/tx_mutex_put.c ****                             /* Determine if we need to restore priority.  */
+ 378:common/src/tx_mutex_put.c ****                             if ((mutex_ptr -> tx_mutex_owner) -> tx_thread_priority != old_priority
+ 379:common/src/tx_mutex_put.c ****                             {
+ 380:common/src/tx_mutex_put.c **** 
+ 381:common/src/tx_mutex_put.c ****                                 /* Yes, restore the priority of thread.  */
+ 382:common/src/tx_mutex_put.c ****                                 _tx_mutex_priority_change(mutex_ptr -> tx_mutex_owner, old_priority
+ 383:common/src/tx_mutex_put.c ****                             }
+ 384:common/src/tx_mutex_put.c **** 
+ 385:common/src/tx_mutex_put.c **** #ifndef TX_NOT_INTERRUPTABLE
+ 386:common/src/tx_mutex_put.c **** 
+ 387:common/src/tx_mutex_put.c ****                             /* Disable interrupts again.  */
+ 388:common/src/tx_mutex_put.c ****                             TX_DISABLE
+ 389:common/src/tx_mutex_put.c **** 
+ 390:common/src/tx_mutex_put.c ****                             /* Back off the preemption disable.  */
+ 391:common/src/tx_mutex_put.c ****                             _tx_thread_preempt_disable--;
+ 392:common/src/tx_mutex_put.c **** #endif
+ 393:common/src/tx_mutex_put.c **** 
+ 394:common/src/tx_mutex_put.c ****                             /* Set the mutex owner to NULL.  */
+ 395:common/src/tx_mutex_put.c ****                             mutex_ptr -> tx_mutex_owner =  TX_NULL;
+ 396:common/src/tx_mutex_put.c **** 
+ 397:common/src/tx_mutex_put.c ****                             /* Restore interrupts.  */
+ 398:common/src/tx_mutex_put.c ****                             TX_RESTORE
+ 399:common/src/tx_mutex_put.c **** 
+ 400:common/src/tx_mutex_put.c ****                             /* Check for preemption.  */
+ 401:common/src/tx_mutex_put.c ****                             _tx_thread_system_preempt_check();
+ 402:common/src/tx_mutex_put.c **** 
+ 403:common/src/tx_mutex_put.c ****                             /* Set status to success.  */
+ 404:common/src/tx_mutex_put.c ****                             status =  TX_SUCCESS;
+ 405:common/src/tx_mutex_put.c ****                         }
+ 406:common/src/tx_mutex_put.c ****                         else
+ 407:common/src/tx_mutex_put.c ****                         {
+ 408:common/src/tx_mutex_put.c **** 
+ 409:common/src/tx_mutex_put.c ****                             /* Pickup the thread at the front of the suspension list.  */
+ 410:common/src/tx_mutex_put.c ****                             thread_ptr =  mutex_ptr -> tx_mutex_suspension_list;
+ 240              		.loc 1 410 29 is_stmt 1 view .LVU86
+ 241              	.LVL19:
+ 411:common/src/tx_mutex_put.c **** 
+ 412:common/src/tx_mutex_put.c ****                             /* Save the previous ownership information, if inheritance is
+ 413:common/src/tx_mutex_put.c ****                                in effect.  */
+ 414:common/src/tx_mutex_put.c ****                             if (mutex_ptr -> tx_mutex_inherit == TX_TRUE)
+ 242              		.loc 1 414 29 view .LVU87
+ 243              		.loc 1 414 43 is_stmt 0 view .LVU88
+ 244 0072 2269     		ldr	r2, [r4, #16]
+ 245              		.loc 1 414 32 view .LVU89
+ 246 0074 012A     		cmp	r2, #1
+ 247 0076 00F09380 		beq	.L36
+ 234:common/src/tx_mutex_put.c ****                         old_priority =   thread_ptr -> tx_thread_user_priority;
+ 248              		.loc 1 234 35 view .LVU90
+ 249 007a 4FF00008 		mov	r8, #0
+ 250              	.LVL20:
+ 251              	.L18:
+ 415:common/src/tx_mutex_put.c ****                             {
+ 416:common/src/tx_mutex_put.c **** 
+ARM GAS  /tmp/ccMG45nK.s 			page 23
+
+
+ 417:common/src/tx_mutex_put.c ****                                 /* Remember the old mutex owner.  */
+ 418:common/src/tx_mutex_put.c ****                                 old_owner =  mutex_ptr -> tx_mutex_owner;
+ 419:common/src/tx_mutex_put.c **** 
+ 420:common/src/tx_mutex_put.c ****                                 /* Setup owner thread priority information.  */
+ 421:common/src/tx_mutex_put.c ****                                 mutex_ptr -> tx_mutex_original_priority =   thread_ptr -> tx_thread
+ 422:common/src/tx_mutex_put.c **** 
+ 423:common/src/tx_mutex_put.c ****                                 /* Setup the highest priority waiting thread.  */
+ 424:common/src/tx_mutex_put.c ****                                 mutex_ptr -> tx_mutex_highest_priority_waiting =  (UINT) TX_MAX_PRI
+ 425:common/src/tx_mutex_put.c ****                             }
+ 426:common/src/tx_mutex_put.c **** 
+ 427:common/src/tx_mutex_put.c ****                             /* Determine how many mutexes are owned by this thread.  */
+ 428:common/src/tx_mutex_put.c ****                             owned_count =  thread_ptr -> tx_thread_owned_mutex_count;
+ 252              		.loc 1 428 29 is_stmt 1 view .LVU91
+ 253              		.loc 1 428 41 is_stmt 0 view .LVU92
+ 254 007e D6F8A020 		ldr	r2, [r6, #160]
+ 255              	.LVL21:
+ 429:common/src/tx_mutex_put.c **** 
+ 430:common/src/tx_mutex_put.c ****                             /* Determine if this thread owns any other mutexes that have priority i
+ 431:common/src/tx_mutex_put.c ****                             if (owned_count == ((UINT) 0))
+ 256              		.loc 1 431 29 is_stmt 1 view .LVU93
+ 257              		.loc 1 431 32 is_stmt 0 view .LVU94
+ 258 0082 002A     		cmp	r2, #0
+ 259 0084 40F09380 		bne	.L19
+ 432:common/src/tx_mutex_put.c ****                             {
+ 433:common/src/tx_mutex_put.c **** 
+ 434:common/src/tx_mutex_put.c ****                                 /* The owned mutex list is empty.  Add mutex to empty list.  */
+ 435:common/src/tx_mutex_put.c ****                                 thread_ptr -> tx_thread_owned_mutex_list =     mutex_ptr;
+ 260              		.loc 1 435 33 is_stmt 1 view .LVU95
+ 261              		.loc 1 435 74 is_stmt 0 view .LVU96
+ 262 0088 C6F8A440 		str	r4, [r6, #164]
+ 436:common/src/tx_mutex_put.c ****                                 mutex_ptr -> tx_mutex_owned_next =             mutex_ptr;
+ 263              		.loc 1 436 33 is_stmt 1 view .LVU97
+ 264              		.loc 1 436 66 is_stmt 0 view .LVU98
+ 265 008c E462     		str	r4, [r4, #44]
+ 437:common/src/tx_mutex_put.c ****                                 mutex_ptr -> tx_mutex_owned_previous =         mutex_ptr;
+ 266              		.loc 1 437 33 is_stmt 1 view .LVU99
+ 267              		.loc 1 437 70 is_stmt 0 view .LVU100
+ 268 008e 2463     		str	r4, [r4, #48]
+ 269              	.L20:
+ 438:common/src/tx_mutex_put.c ****                             }
+ 439:common/src/tx_mutex_put.c ****                             else
+ 440:common/src/tx_mutex_put.c ****                             {
+ 441:common/src/tx_mutex_put.c **** 
+ 442:common/src/tx_mutex_put.c ****                                 /* Non-empty list. Link up the mutex.  */
+ 443:common/src/tx_mutex_put.c **** 
+ 444:common/src/tx_mutex_put.c ****                                 /* Pickup tail pointer.  */
+ 445:common/src/tx_mutex_put.c ****                                 next_mutex =                            thread_ptr -> tx_thread_own
+ 446:common/src/tx_mutex_put.c ****                                 previous_mutex =                        next_mutex -> tx_mutex_owne
+ 447:common/src/tx_mutex_put.c **** 
+ 448:common/src/tx_mutex_put.c ****                                 /* Place the owned mutex in the list.  */
+ 449:common/src/tx_mutex_put.c ****                                 next_mutex -> tx_mutex_owned_previous =  mutex_ptr;
+ 450:common/src/tx_mutex_put.c ****                                 previous_mutex -> tx_mutex_owned_next =  mutex_ptr;
+ 451:common/src/tx_mutex_put.c **** 
+ 452:common/src/tx_mutex_put.c ****                                 /* Setup this mutex's next and previous created links.  */
+ 453:common/src/tx_mutex_put.c ****                                 mutex_ptr -> tx_mutex_owned_previous =   previous_mutex;
+ 454:common/src/tx_mutex_put.c ****                                 mutex_ptr -> tx_mutex_owned_next =       next_mutex;
+ 455:common/src/tx_mutex_put.c ****                             }
+ARM GAS  /tmp/ccMG45nK.s 			page 24
+
+
+ 456:common/src/tx_mutex_put.c **** 
+ 457:common/src/tx_mutex_put.c ****                             /* Increment the number of mutexes owned counter.  */
+ 458:common/src/tx_mutex_put.c ****                             thread_ptr -> tx_thread_owned_mutex_count =  owned_count + ((UINT) 1);
+ 270              		.loc 1 458 29 is_stmt 1 view .LVU101
+ 271              		.loc 1 458 86 is_stmt 0 view .LVU102
+ 272 0090 0132     		adds	r2, r2, #1
+ 273              	.LVL22:
+ 274              		.loc 1 458 71 view .LVU103
+ 275 0092 C6F8A020 		str	r2, [r6, #160]
+ 459:common/src/tx_mutex_put.c **** 
+ 460:common/src/tx_mutex_put.c ****                             /* Mark the Mutex as owned and fill in the corresponding information.  
+ 461:common/src/tx_mutex_put.c ****                             mutex_ptr -> tx_mutex_ownership_count =  (UINT) 1;
+ 276              		.loc 1 461 29 is_stmt 1 view .LVU104
+ 277              		.loc 1 461 67 is_stmt 0 view .LVU105
+ 278 0096 0122     		movs	r2, #1
+ 279              	.LVL23:
+ 280              		.loc 1 461 67 view .LVU106
+ 281 0098 A260     		str	r2, [r4, #8]
+ 282              	.LVL24:
+ 462:common/src/tx_mutex_put.c ****                             mutex_ptr -> tx_mutex_owner =            thread_ptr;
+ 283              		.loc 1 462 29 is_stmt 1 view .LVU107
+ 284              		.loc 1 462 57 is_stmt 0 view .LVU108
+ 285 009a E660     		str	r6, [r4, #12]
+ 463:common/src/tx_mutex_put.c **** 
+ 464:common/src/tx_mutex_put.c ****                             /* Remove the suspended thread from the list.  */
+ 465:common/src/tx_mutex_put.c **** 
+ 466:common/src/tx_mutex_put.c ****                             /* Decrement the suspension count.  */
+ 467:common/src/tx_mutex_put.c ****                             mutex_ptr -> tx_mutex_suspended_count--;
+ 286              		.loc 1 467 29 is_stmt 1 view .LVU109
+ 287              		.loc 1 467 39 is_stmt 0 view .LVU110
+ 288 009c E269     		ldr	r2, [r4, #28]
+ 289              		.loc 1 467 66 view .LVU111
+ 290 009e 013A     		subs	r2, r2, #1
+ 291 00a0 E261     		str	r2, [r4, #28]
+ 468:common/src/tx_mutex_put.c **** 
+ 469:common/src/tx_mutex_put.c ****                             /* Pickup the suspended count.  */
+ 470:common/src/tx_mutex_put.c ****                             suspended_count =  mutex_ptr -> tx_mutex_suspended_count;
+ 292              		.loc 1 470 29 is_stmt 1 view .LVU112
+ 293              	.LVL25:
+ 471:common/src/tx_mutex_put.c **** 
+ 472:common/src/tx_mutex_put.c ****                             /* See if this is the only suspended thread on the list.  */
+ 473:common/src/tx_mutex_put.c ****                             if (suspended_count == TX_NO_SUSPENSIONS)
+ 294              		.loc 1 473 29 view .LVU113
+ 295              		.loc 1 473 32 is_stmt 0 view .LVU114
+ 296 00a2 002A     		cmp	r2, #0
+ 297 00a4 40F08B80 		bne	.L21
+ 474:common/src/tx_mutex_put.c ****                             {
+ 475:common/src/tx_mutex_put.c **** 
+ 476:common/src/tx_mutex_put.c ****                                 /* Yes, the only suspended thread.  */
+ 477:common/src/tx_mutex_put.c **** 
+ 478:common/src/tx_mutex_put.c ****                                 /* Update the head pointer.  */
+ 479:common/src/tx_mutex_put.c ****                                 mutex_ptr -> tx_mutex_suspension_list =  TX_NULL;
+ 298              		.loc 1 479 33 is_stmt 1 view .LVU115
+ 299              		.loc 1 479 71 is_stmt 0 view .LVU116
+ 300 00a8 A261     		str	r2, [r4, #24]
+ 301              	.LVL26:
+ 302              	.L22:
+ARM GAS  /tmp/ccMG45nK.s 			page 25
+
+
+ 480:common/src/tx_mutex_put.c ****                             }
+ 481:common/src/tx_mutex_put.c ****                             else
+ 482:common/src/tx_mutex_put.c ****                             {
+ 483:common/src/tx_mutex_put.c **** 
+ 484:common/src/tx_mutex_put.c ****                                 /* At least one more thread is on the same expiration list.  */
+ 485:common/src/tx_mutex_put.c **** 
+ 486:common/src/tx_mutex_put.c ****                                 /* Update the list head pointer.  */
+ 487:common/src/tx_mutex_put.c ****                                 next_thread =                                  thread_ptr -> tx_thr
+ 488:common/src/tx_mutex_put.c ****                                 mutex_ptr -> tx_mutex_suspension_list =        next_thread;
+ 489:common/src/tx_mutex_put.c **** 
+ 490:common/src/tx_mutex_put.c ****                                 /* Update the links of the adjacent threads.  */
+ 491:common/src/tx_mutex_put.c ****                                 previous_thread =                              thread_ptr -> tx_thr
+ 492:common/src/tx_mutex_put.c ****                                 next_thread -> tx_thread_suspended_previous =  previous_thread;
+ 493:common/src/tx_mutex_put.c ****                                 previous_thread -> tx_thread_suspended_next =  next_thread;
+ 494:common/src/tx_mutex_put.c ****                             }
+ 495:common/src/tx_mutex_put.c **** 
+ 496:common/src/tx_mutex_put.c ****                             /* Prepare for resumption of the first thread.  */
+ 497:common/src/tx_mutex_put.c **** 
+ 498:common/src/tx_mutex_put.c ****                             /* Clear cleanup routine to avoid timeout.  */
+ 499:common/src/tx_mutex_put.c ****                             thread_ptr -> tx_thread_suspend_cleanup =  TX_NULL;
+ 303              		.loc 1 499 29 is_stmt 1 view .LVU117
+ 304              		.loc 1 499 69 is_stmt 0 view .LVU118
+ 305 00aa 0022     		movs	r2, #0
+ 306 00ac B266     		str	r2, [r6, #104]
+ 500:common/src/tx_mutex_put.c **** 
+ 501:common/src/tx_mutex_put.c ****                             /* Put return status into the thread control block.  */
+ 502:common/src/tx_mutex_put.c ****                             thread_ptr -> tx_thread_suspend_status =  TX_SUCCESS;
+ 307              		.loc 1 502 29 is_stmt 1 view .LVU119
+ 308              		.loc 1 502 68 is_stmt 0 view .LVU120
+ 309 00ae C6F88420 		str	r2, [r6, #132]
+ 503:common/src/tx_mutex_put.c **** 
+ 504:common/src/tx_mutex_put.c **** #ifdef TX_NOT_INTERRUPTABLE
+ 505:common/src/tx_mutex_put.c **** 
+ 506:common/src/tx_mutex_put.c ****                             /* Determine if priority inheritance is enabled for this mutex.  */
+ 507:common/src/tx_mutex_put.c ****                             if (mutex_ptr -> tx_mutex_inherit == TX_TRUE)
+ 508:common/src/tx_mutex_put.c ****                             {
+ 509:common/src/tx_mutex_put.c **** 
+ 510:common/src/tx_mutex_put.c ****                                 /* Yes, priority inheritance is requested.  */
+ 511:common/src/tx_mutex_put.c **** 
+ 512:common/src/tx_mutex_put.c ****                                 /* Determine if there are any more threads still suspended on the m
+ 513:common/src/tx_mutex_put.c ****                                 if (mutex_ptr -> tx_mutex_suspended_count != ((ULONG) 0))
+ 514:common/src/tx_mutex_put.c ****                                 {
+ 515:common/src/tx_mutex_put.c **** 
+ 516:common/src/tx_mutex_put.c ****                                     /* Determine if there are more than one thread suspended on the
+ 517:common/src/tx_mutex_put.c ****                                     if (mutex_ptr -> tx_mutex_suspended_count > ((ULONG) 1))
+ 518:common/src/tx_mutex_put.c ****                                     {
+ 519:common/src/tx_mutex_put.c **** 
+ 520:common/src/tx_mutex_put.c ****                                         /* If so, prioritize the list so the highest priority threa
+ 521:common/src/tx_mutex_put.c ****                                            front of the suspension list.  */
+ 522:common/src/tx_mutex_put.c **** #ifdef TX_MISRA_ENABLE
+ 523:common/src/tx_mutex_put.c ****                                         do
+ 524:common/src/tx_mutex_put.c ****                                         {
+ 525:common/src/tx_mutex_put.c ****                                             status =  _tx_mutex_prioritize(mutex_ptr);
+ 526:common/src/tx_mutex_put.c ****                                         } while (status != TX_SUCCESS);
+ 527:common/src/tx_mutex_put.c **** #else
+ 528:common/src/tx_mutex_put.c ****                                         _tx_mutex_prioritize(mutex_ptr);
+ 529:common/src/tx_mutex_put.c **** #endif
+ARM GAS  /tmp/ccMG45nK.s 			page 26
+
+
+ 530:common/src/tx_mutex_put.c ****                                     }
+ 531:common/src/tx_mutex_put.c **** 
+ 532:common/src/tx_mutex_put.c ****                                     /* Now, pickup the list head and set the priority.  */
+ 533:common/src/tx_mutex_put.c **** 
+ 534:common/src/tx_mutex_put.c ****                                     /* Determine if there still are threads suspended for this mute
+ 535:common/src/tx_mutex_put.c ****                                     suspended_thread =  mutex_ptr -> tx_mutex_suspension_list;
+ 536:common/src/tx_mutex_put.c ****                                     if (suspended_thread != TX_NULL)
+ 537:common/src/tx_mutex_put.c ****                                     {
+ 538:common/src/tx_mutex_put.c **** 
+ 539:common/src/tx_mutex_put.c ****                                         /* Setup the highest priority thread waiting on this mutex.
+ 540:common/src/tx_mutex_put.c ****                                         mutex_ptr -> tx_mutex_highest_priority_waiting =  suspended
+ 541:common/src/tx_mutex_put.c ****                                     }
+ 542:common/src/tx_mutex_put.c ****                                 }
+ 543:common/src/tx_mutex_put.c **** 
+ 544:common/src/tx_mutex_put.c ****                                 /* Restore previous priority needs to be restored after priority
+ 545:common/src/tx_mutex_put.c ****                                    inheritance.  */
+ 546:common/src/tx_mutex_put.c **** 
+ 547:common/src/tx_mutex_put.c ****                                 /* Determine if we need to restore priority.  */
+ 548:common/src/tx_mutex_put.c ****                                 if (old_owner -> tx_thread_priority != old_priority)
+ 549:common/src/tx_mutex_put.c ****                                 {
+ 550:common/src/tx_mutex_put.c **** 
+ 551:common/src/tx_mutex_put.c ****                                     /* Restore priority of thread.  */
+ 552:common/src/tx_mutex_put.c ****                                     _tx_mutex_priority_change(old_owner, old_priority);
+ 553:common/src/tx_mutex_put.c ****                                 }
+ 554:common/src/tx_mutex_put.c ****                             }
+ 555:common/src/tx_mutex_put.c **** 
+ 556:common/src/tx_mutex_put.c ****                             /* Resume the thread!  */
+ 557:common/src/tx_mutex_put.c ****                             _tx_thread_system_ni_resume(thread_ptr);
+ 558:common/src/tx_mutex_put.c **** 
+ 559:common/src/tx_mutex_put.c ****                             /* Restore interrupts.  */
+ 560:common/src/tx_mutex_put.c ****                             TX_RESTORE
+ 561:common/src/tx_mutex_put.c **** #else
+ 562:common/src/tx_mutex_put.c **** 
+ 563:common/src/tx_mutex_put.c ****                             /* Temporarily disable preemption.  */
+ 564:common/src/tx_mutex_put.c ****                             _tx_thread_preempt_disable++;
+ 310              		.loc 1 564 29 is_stmt 1 view .LVU121
+ 311              		.loc 1 564 55 is_stmt 0 view .LVU122
+ 312 00b2 5649     		ldr	r1, .L40+4
+ 313 00b4 0A68     		ldr	r2, [r1]
+ 314 00b6 0132     		adds	r2, r2, #1
+ 315 00b8 0A60     		str	r2, [r1]
+ 565:common/src/tx_mutex_put.c **** 
+ 566:common/src/tx_mutex_put.c ****                             /* Restore interrupts.  */
+ 567:common/src/tx_mutex_put.c ****                             TX_RESTORE
+ 316              		.loc 1 567 29 is_stmt 1 view .LVU123
+ 317              	.LVL27:
+ 318              	.LBB54:
+ 319              	.LBI54:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 320              		.loc 2 551 55 view .LVU124
+ 321              	.LBB55:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 322              		.loc 2 557 5 view .LVU125
+ 323              		.syntax unified
+ 324              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 325 00ba 83F31088 		MSR  PRIMASK,r3
+ 326              	@ 0 "" 2
+ARM GAS  /tmp/ccMG45nK.s 			page 27
+
+
+ 327              	.LVL28:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 328              		.loc 2 557 5 is_stmt 0 view .LVU126
+ 329              		.thumb
+ 330              		.syntax unified
+ 331              	.LBE55:
+ 332              	.LBE54:
+ 568:common/src/tx_mutex_put.c **** 
+ 569:common/src/tx_mutex_put.c ****                             /* Determine if priority inheritance is enabled for this mutex.  */
+ 570:common/src/tx_mutex_put.c ****                             if (mutex_ptr -> tx_mutex_inherit == TX_TRUE)
+ 333              		.loc 1 570 29 is_stmt 1 view .LVU127
+ 334              		.loc 1 570 43 is_stmt 0 view .LVU128
+ 335 00be 2369     		ldr	r3, [r4, #16]
+ 336              	.LVL29:
+ 337              		.loc 1 570 32 view .LVU129
+ 338 00c0 012B     		cmp	r3, #1
+ 339 00c2 00F08280 		beq	.L37
+ 340              	.LVL30:
+ 341              	.L23:
+ 571:common/src/tx_mutex_put.c ****                             {
+ 572:common/src/tx_mutex_put.c **** 
+ 573:common/src/tx_mutex_put.c ****                                 /* Yes, priority inheritance is requested.  */
+ 574:common/src/tx_mutex_put.c **** 
+ 575:common/src/tx_mutex_put.c ****                                 /* Determine if there are any more threads still suspended on the m
+ 576:common/src/tx_mutex_put.c ****                                 if (mutex_ptr -> tx_mutex_suspended_count != TX_NO_SUSPENSIONS)
+ 577:common/src/tx_mutex_put.c ****                                 {
+ 578:common/src/tx_mutex_put.c **** 
+ 579:common/src/tx_mutex_put.c ****                                     /* Prioritize the list so the highest priority thread is placed
+ 580:common/src/tx_mutex_put.c ****                                        front of the suspension list.  */
+ 581:common/src/tx_mutex_put.c **** #ifdef TX_MISRA_ENABLE
+ 582:common/src/tx_mutex_put.c ****                                     do
+ 583:common/src/tx_mutex_put.c ****                                     {
+ 584:common/src/tx_mutex_put.c ****                                         status =  _tx_mutex_prioritize(mutex_ptr);
+ 585:common/src/tx_mutex_put.c ****                                     } while (status != TX_SUCCESS);
+ 586:common/src/tx_mutex_put.c **** #else
+ 587:common/src/tx_mutex_put.c ****                                     _tx_mutex_prioritize(mutex_ptr);
+ 588:common/src/tx_mutex_put.c **** #endif
+ 589:common/src/tx_mutex_put.c **** 
+ 590:common/src/tx_mutex_put.c ****                                     /* Now, pickup the list head and set the priority.  */
+ 591:common/src/tx_mutex_put.c **** 
+ 592:common/src/tx_mutex_put.c ****                                     /* Optional processing extension.  */
+ 593:common/src/tx_mutex_put.c ****                                     TX_MUTEX_PUT_EXTENSION_2
+ 594:common/src/tx_mutex_put.c **** 
+ 595:common/src/tx_mutex_put.c ****                                     /* Disable interrupts.  */
+ 596:common/src/tx_mutex_put.c ****                                     TX_DISABLE
+ 597:common/src/tx_mutex_put.c **** 
+ 598:common/src/tx_mutex_put.c ****                                     /* Determine if there still are threads suspended for this mute
+ 599:common/src/tx_mutex_put.c ****                                     suspended_thread =  mutex_ptr -> tx_mutex_suspension_list;
+ 600:common/src/tx_mutex_put.c ****                                     if (suspended_thread != TX_NULL)
+ 601:common/src/tx_mutex_put.c ****                                     {
+ 602:common/src/tx_mutex_put.c **** 
+ 603:common/src/tx_mutex_put.c ****                                         /* Setup the highest priority thread waiting on this mutex.
+ 604:common/src/tx_mutex_put.c ****                                         mutex_ptr -> tx_mutex_highest_priority_waiting =  suspended
+ 605:common/src/tx_mutex_put.c ****                                     }
+ 606:common/src/tx_mutex_put.c **** 
+ 607:common/src/tx_mutex_put.c ****                                     /* Restore interrupts.  */
+ 608:common/src/tx_mutex_put.c ****                                     TX_RESTORE
+ARM GAS  /tmp/ccMG45nK.s 			page 28
+
+
+ 609:common/src/tx_mutex_put.c ****                                 }
+ 610:common/src/tx_mutex_put.c **** 
+ 611:common/src/tx_mutex_put.c ****                                 /* Restore previous priority needs to be restored after priority
+ 612:common/src/tx_mutex_put.c ****                                    inheritance.  */
+ 613:common/src/tx_mutex_put.c **** 
+ 614:common/src/tx_mutex_put.c ****                                 /* Is the priority different?  */
+ 615:common/src/tx_mutex_put.c ****                                 if (old_owner -> tx_thread_priority != old_priority)
+ 616:common/src/tx_mutex_put.c ****                                 {
+ 617:common/src/tx_mutex_put.c **** 
+ 618:common/src/tx_mutex_put.c ****                                     /* Restore the priority of thread.  */
+ 619:common/src/tx_mutex_put.c ****                                     _tx_mutex_priority_change(old_owner, old_priority);
+ 620:common/src/tx_mutex_put.c ****                                 }
+ 621:common/src/tx_mutex_put.c ****                             }
+ 622:common/src/tx_mutex_put.c **** 
+ 623:common/src/tx_mutex_put.c ****                             /* Resume thread.  */
+ 624:common/src/tx_mutex_put.c ****                             _tx_thread_system_resume(thread_ptr);
+ 342              		.loc 1 624 29 is_stmt 1 view .LVU130
+ 343 00c6 3046     		mov	r0, r6
+ 344 00c8 FFF7FEFF 		bl	_tx_thread_system_resume
+ 345              	.LVL31:
+ 625:common/src/tx_mutex_put.c **** #endif
+ 626:common/src/tx_mutex_put.c **** 
+ 627:common/src/tx_mutex_put.c ****                             /* Return a successful status.  */
+ 628:common/src/tx_mutex_put.c ****                             status =  TX_SUCCESS;
+ 346              		.loc 1 628 29 view .LVU131
+ 347              		.loc 1 628 29 is_stmt 0 view .LVU132
+ 348 00cc 99E0     		b	.L1
+ 349              	.LVL32:
+ 350              	.L31:
+ 168:common/src/tx_mutex_put.c **** 
+ 351              		.loc 1 168 21 is_stmt 1 view .LVU133
+ 352              	.LBB56:
+ 353              	.LBI56:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 354              		.loc 2 551 55 view .LVU134
+ 355              	.LBB57:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 356              		.loc 2 557 5 view .LVU135
+ 357              		.syntax unified
+ 358              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 359 00ce 83F31088 		MSR  PRIMASK,r3
+ 360              	@ 0 "" 2
+ 361              	.LVL33:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 362              		.loc 2 557 5 is_stmt 0 view .LVU136
+ 363              		.thumb
+ 364              		.syntax unified
+ 365              	.LBE57:
+ 366              	.LBE56:
+ 171:common/src/tx_mutex_put.c ****                 }
+ 367              		.loc 1 171 21 is_stmt 1 view .LVU137
+ 171:common/src/tx_mutex_put.c ****                 }
+ 368              		.loc 1 171 21 is_stmt 0 view .LVU138
+ 369 00d2 96E0     		b	.L1
+ 370              	.LVL34:
+ 371              	.L7:
+ 196:common/src/tx_mutex_put.c ****                         previous_mutex =                         mutex_ptr -> tx_mutex_owned_previo
+ARM GAS  /tmp/ccMG45nK.s 			page 29
+
+
+ 372              		.loc 1 196 25 is_stmt 1 view .LVU139
+ 196:common/src/tx_mutex_put.c ****                         previous_mutex =                         mutex_ptr -> tx_mutex_owned_previo
+ 373              		.loc 1 196 36 is_stmt 0 view .LVU140
+ 374 00d4 E16A     		ldr	r1, [r4, #44]
+ 375              	.LVL35:
+ 197:common/src/tx_mutex_put.c ****                         next_mutex -> tx_mutex_owned_previous =  previous_mutex;
+ 376              		.loc 1 197 25 is_stmt 1 view .LVU141
+ 197:common/src/tx_mutex_put.c ****                         next_mutex -> tx_mutex_owned_previous =  previous_mutex;
+ 377              		.loc 1 197 40 is_stmt 0 view .LVU142
+ 378 00d6 206B     		ldr	r0, [r4, #48]
+ 379              	.LVL36:
+ 198:common/src/tx_mutex_put.c ****                         previous_mutex -> tx_mutex_owned_next =  next_mutex;
+ 380              		.loc 1 198 25 is_stmt 1 view .LVU143
+ 198:common/src/tx_mutex_put.c ****                         previous_mutex -> tx_mutex_owned_next =  next_mutex;
+ 381              		.loc 1 198 63 is_stmt 0 view .LVU144
+ 382 00d8 0863     		str	r0, [r1, #48]
+ 199:common/src/tx_mutex_put.c **** 
+ 383              		.loc 1 199 25 is_stmt 1 view .LVU145
+ 199:common/src/tx_mutex_put.c **** 
+ 384              		.loc 1 199 63 is_stmt 0 view .LVU146
+ 385 00da C162     		str	r1, [r0, #44]
+ 202:common/src/tx_mutex_put.c ****                         {
+ 386              		.loc 1 202 25 is_stmt 1 view .LVU147
+ 202:common/src/tx_mutex_put.c ****                         {
+ 387              		.loc 1 202 40 is_stmt 0 view .LVU148
+ 388 00dc D2F8A400 		ldr	r0, [r2, #164]
+ 389              	.LVL37:
+ 202:common/src/tx_mutex_put.c ****                         {
+ 390              		.loc 1 202 28 view .LVU149
+ 391 00e0 A042     		cmp	r0, r4
+ 392 00e2 B5D1     		bne	.L8
+ 206:common/src/tx_mutex_put.c ****                         }
+ 393              		.loc 1 206 29 is_stmt 1 view .LVU150
+ 206:common/src/tx_mutex_put.c ****                         }
+ 394              		.loc 1 206 70 is_stmt 0 view .LVU151
+ 395 00e4 C2F8A410 		str	r1, [r2, #164]
+ 396 00e8 B2E7     		b	.L8
+ 397              	.LVL38:
+ 398              	.L32:
+ 215:common/src/tx_mutex_put.c ****                         {
+ 399              		.loc 1 215 25 is_stmt 1 view .LVU152
+ 215:common/src/tx_mutex_put.c ****                         {
+ 400              		.loc 1 215 39 is_stmt 0 view .LVU153
+ 401 00ea 2169     		ldr	r1, [r4, #16]
+ 215:common/src/tx_mutex_put.c ****                         {
+ 402              		.loc 1 215 28 view .LVU154
+ 403 00ec 0029     		cmp	r1, #0
+ 404 00ee B2D1     		bne	.L9
+ 219:common/src/tx_mutex_put.c **** 
+ 405              		.loc 1 219 29 is_stmt 1 view .LVU155
+ 219:common/src/tx_mutex_put.c **** 
+ 406              		.loc 1 219 57 is_stmt 0 view .LVU156
+ 407 00f0 0022     		movs	r2, #0
+ 408              	.LVL39:
+ 219:common/src/tx_mutex_put.c **** 
+ 409              		.loc 1 219 57 view .LVU157
+ 410 00f2 E260     		str	r2, [r4, #12]
+ARM GAS  /tmp/ccMG45nK.s 			page 30
+
+
+ 222:common/src/tx_mutex_put.c **** 
+ 411              		.loc 1 222 29 is_stmt 1 view .LVU158
+ 412              	.LVL40:
+ 413              	.LBB58:
+ 414              	.LBI58:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 415              		.loc 2 551 55 view .LVU159
+ 416              	.LBB59:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 417              		.loc 2 557 5 view .LVU160
+ 418              		.syntax unified
+ 419              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 420 00f4 83F31088 		MSR  PRIMASK,r3
+ 421              	@ 0 "" 2
+ 422              	.LVL41:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 423              		.loc 2 557 5 is_stmt 0 view .LVU161
+ 424              		.thumb
+ 425              		.syntax unified
+ 426              	.LBE59:
+ 427              	.LBE58:
+ 225:common/src/tx_mutex_put.c ****                         }
+ 428              		.loc 1 225 29 is_stmt 1 view .LVU162
+ 230:common/src/tx_mutex_put.c ****                     {
+ 429              		.loc 1 230 21 view .LVU163
+ 225:common/src/tx_mutex_put.c ****                         }
+ 430              		.loc 1 225 36 is_stmt 0 view .LVU164
+ 431 00f8 0D46     		mov	r5, r1
+ 432 00fa 82E0     		b	.L1
+ 433              	.LVL42:
+ 434              	.L33:
+ 244:common/src/tx_mutex_put.c **** 
+ 435              		.loc 1 244 29 is_stmt 1 view .LVU165
+ 244:common/src/tx_mutex_put.c **** 
+ 436              		.loc 1 244 55 is_stmt 0 view .LVU166
+ 437 00fc 4348     		ldr	r0, .L40+4
+ 438 00fe 0168     		ldr	r1, [r0]
+ 439 0100 0131     		adds	r1, r1, #1
+ 440 0102 0160     		str	r1, [r0]
+ 247:common/src/tx_mutex_put.c **** #endif
+ 441              		.loc 1 247 29 is_stmt 1 view .LVU167
+ 442              	.LVL43:
+ 443              	.LBB60:
+ 444              	.LBI60:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 445              		.loc 2 551 55 view .LVU168
+ 446              	.LBB61:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 447              		.loc 2 557 5 view .LVU169
+ 448              		.syntax unified
+ 449              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 450 0104 83F31088 		MSR  PRIMASK,r3
+ 451              	@ 0 "" 2
+ 452              	.LVL44:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 453              		.loc 2 557 5 is_stmt 0 view .LVU170
+ 454              		.thumb
+ARM GAS  /tmp/ccMG45nK.s 			page 31
+
+
+ 455              		.syntax unified
+ 456              	.LBE61:
+ 457              	.LBE60:
+ 251:common/src/tx_mutex_put.c **** 
+ 458              		.loc 1 251 29 is_stmt 1 view .LVU171
+ 255:common/src/tx_mutex_put.c ****                             while (next_mutex != TX_NULL)
+ 459              		.loc 1 255 29 view .LVU172
+ 255:common/src/tx_mutex_put.c ****                             while (next_mutex != TX_NULL)
+ 460              		.loc 1 255 40 is_stmt 0 view .LVU173
+ 461 0108 D2F8A400 		ldr	r0, [r2, #164]
+ 462              	.LVL45:
+ 256:common/src/tx_mutex_put.c ****                             {
+ 463              		.loc 1 256 29 is_stmt 1 view .LVU174
+ 255:common/src/tx_mutex_put.c ****                             while (next_mutex != TX_NULL)
+ 464              		.loc 1 255 40 is_stmt 0 view .LVU175
+ 465 010c 0346     		mov	r3, r0
+ 466              	.LVL46:
+ 251:common/src/tx_mutex_put.c **** 
+ 467              		.loc 1 251 50 view .LVU176
+ 468 010e 2026     		movs	r6, #32
+ 256:common/src/tx_mutex_put.c ****                             {
+ 469              		.loc 1 256 35 view .LVU177
+ 470 0110 02E0     		b	.L11
+ 471              	.LVL47:
+ 472              	.L12:
+ 274:common/src/tx_mutex_put.c **** 
+ 473              		.loc 1 274 33 is_stmt 1 view .LVU178
+ 274:common/src/tx_mutex_put.c **** 
+ 474              		.loc 1 274 44 is_stmt 0 view .LVU179
+ 475 0112 DB6A     		ldr	r3, [r3, #44]
+ 476              	.LVL48:
+ 277:common/src/tx_mutex_put.c ****                                 {
+ 477              		.loc 1 277 33 is_stmt 1 view .LVU180
+ 277:common/src/tx_mutex_put.c ****                                 {
+ 478              		.loc 1 277 36 is_stmt 0 view .LVU181
+ 479 0114 9842     		cmp	r0, r3
+ 480 0116 08D0     		beq	.L13
+ 481              	.LVL49:
+ 482              	.L11:
+ 256:common/src/tx_mutex_put.c ****                             {
+ 483              		.loc 1 256 47 is_stmt 1 view .LVU182
+ 484 0118 3BB1     		cbz	r3, .L13
+ 260:common/src/tx_mutex_put.c ****                                 {
+ 485              		.loc 1 260 33 view .LVU183
+ 260:common/src/tx_mutex_put.c ****                                 {
+ 486              		.loc 1 260 48 is_stmt 0 view .LVU184
+ 487 011a 1969     		ldr	r1, [r3, #16]
+ 260:common/src/tx_mutex_put.c ****                                 {
+ 488              		.loc 1 260 36 view .LVU185
+ 489 011c 0129     		cmp	r1, #1
+ 490 011e F8D1     		bne	.L12
+ 265:common/src/tx_mutex_put.c ****                                     {
+ 491              		.loc 1 265 37 is_stmt 1 view .LVU186
+ 265:common/src/tx_mutex_put.c ****                                     {
+ 492              		.loc 1 265 52 is_stmt 0 view .LVU187
+ 493 0120 996A     		ldr	r1, [r3, #40]
+ 265:common/src/tx_mutex_put.c ****                                     {
+ARM GAS  /tmp/ccMG45nK.s 			page 32
+
+
+ 494              		.loc 1 265 40 view .LVU188
+ 495 0122 B142     		cmp	r1, r6
+ 496 0124 F5D2     		bcs	.L12
+ 269:common/src/tx_mutex_put.c ****                                     }
+ 497              		.loc 1 269 62 view .LVU189
+ 498 0126 0E46     		mov	r6, r1
+ 499              	.LVL50:
+ 269:common/src/tx_mutex_put.c ****                                     }
+ 500              		.loc 1 269 62 view .LVU190
+ 501 0128 F3E7     		b	.L12
+ 502              	.LVL51:
+ 503              	.L13:
+ 288:common/src/tx_mutex_put.c **** 
+ 504              		.loc 1 288 29 is_stmt 1 view .LVU191
+ 505              	.LBB62:
+ 506              	.LBI62:
+ 561:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 507              		.loc 2 561 63 view .LVU192
+ 508              	.LBB63:
+ 563:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 509              		.loc 2 563 1 view .LVU193
+ 565:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 510              		.loc 2 565 5 view .LVU194
+ 511              	.LBB64:
+ 512              	.LBI64:
+ 528:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 513              		.loc 2 528 63 view .LVU195
+ 514              	.LBB65:
+ 530:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 515              		.loc 2 530 1 view .LVU196
+ 534:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 516              		.loc 2 534 5 view .LVU197
+ 517              		.syntax unified
+ 518              	@ 534 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 519 012a EFF31083 		MRS  r3, PRIMASK 
+ 520              	@ 0 "" 2
+ 521              	.LVL52:
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 522              		.loc 2 536 5 view .LVU198
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 523              		.loc 2 536 5 is_stmt 0 view .LVU199
+ 524              		.thumb
+ 525              		.syntax unified
+ 526              	.LBE65:
+ 527              	.LBE64:
+ 570:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 528              		.loc 2 570 5 is_stmt 1 view .LVU200
+ 529              		.syntax unified
+ 530              	@ 570 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 531 012e 72B6     		CPSID i
+ 532              	@ 0 "" 2
+ 533              		.loc 2 572 5 view .LVU201
+ 534              	.LVL53:
+ 535              		.loc 2 572 5 is_stmt 0 view .LVU202
+ 536              		.thumb
+ 537              		.syntax unified
+ 538              	.LBE63:
+ARM GAS  /tmp/ccMG45nK.s 			page 33
+
+
+ 539              	.LBE62:
+ 291:common/src/tx_mutex_put.c **** #endif
+ 540              		.loc 1 291 29 is_stmt 1 view .LVU203
+ 291:common/src/tx_mutex_put.c **** #endif
+ 541              		.loc 1 291 55 is_stmt 0 view .LVU204
+ 542 0130 3648     		ldr	r0, .L40+4
+ 543 0132 0168     		ldr	r1, [r0]
+ 544 0134 0139     		subs	r1, r1, #1
+ 545 0136 0160     		str	r1, [r0]
+ 295:common/src/tx_mutex_put.c **** 
+ 546              		.loc 1 295 29 is_stmt 1 view .LVU205
+ 295:common/src/tx_mutex_put.c **** 
+ 547              		.loc 1 295 70 is_stmt 0 view .LVU206
+ 548 0138 C2F89C60 		str	r6, [r2, #156]
+ 298:common/src/tx_mutex_put.c ****                             {
+ 549              		.loc 1 298 29 is_stmt 1 view .LVU207
+ 298:common/src/tx_mutex_put.c ****                             {
+ 550              		.loc 1 298 32 is_stmt 0 view .LVU208
+ 551 013c BE42     		cmp	r6, r7
+ 552 013e 8FD2     		bcs	.L10
+ 302:common/src/tx_mutex_put.c ****                             }
+ 553              		.loc 1 302 46 view .LVU209
+ 554 0140 3746     		mov	r7, r6
+ 555              	.LVL54:
+ 302:common/src/tx_mutex_put.c ****                             }
+ 556              		.loc 1 302 46 view .LVU210
+ 557 0142 8DE7     		b	.L10
+ 558              	.LVL55:
+ 559              	.L34:
+ 321:common/src/tx_mutex_put.c **** 
+ 560              		.loc 1 321 33 is_stmt 1 view .LVU211
+ 321:common/src/tx_mutex_put.c **** 
+ 561              		.loc 1 321 59 is_stmt 0 view .LVU212
+ 562 0144 314E     		ldr	r6, .L40+4
+ 563 0146 3268     		ldr	r2, [r6]
+ 564 0148 0132     		adds	r2, r2, #1
+ 565 014a 3260     		str	r2, [r6]
+ 324:common/src/tx_mutex_put.c **** #endif
+ 566              		.loc 1 324 33 is_stmt 1 view .LVU213
+ 567              	.LVL56:
+ 568              	.LBB66:
+ 569              	.LBI66:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 570              		.loc 2 551 55 view .LVU214
+ 571              	.LBB67:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 572              		.loc 2 557 5 view .LVU215
+ 573              		.syntax unified
+ 574              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 575 014c 83F31088 		MSR  PRIMASK,r3
+ 576              	@ 0 "" 2
+ 577              	.LVL57:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 578              		.loc 2 557 5 is_stmt 0 view .LVU216
+ 579              		.thumb
+ 580              		.syntax unified
+ 581              	.LBE67:
+ARM GAS  /tmp/ccMG45nK.s 			page 34
+
+
+ 582              	.LBE66:
+ 335:common/src/tx_mutex_put.c **** #endif
+ 583              		.loc 1 335 33 is_stmt 1 view .LVU217
+ 584 0150 2046     		mov	r0, r4
+ 585 0152 FFF7FEFF 		bl	_tx_mutex_prioritize
+ 586              	.LVL58:
+ 347:common/src/tx_mutex_put.c **** 
+ 587              		.loc 1 347 33 view .LVU218
+ 588              	.LBB68:
+ 589              	.LBI68:
+ 561:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 590              		.loc 2 561 63 view .LVU219
+ 591              	.LBB69:
+ 563:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 592              		.loc 2 563 1 view .LVU220
+ 565:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 593              		.loc 2 565 5 view .LVU221
+ 594              	.LBB70:
+ 595              	.LBI70:
+ 528:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 596              		.loc 2 528 63 view .LVU222
+ 597              	.LBB71:
+ 530:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 598              		.loc 2 530 1 view .LVU223
+ 534:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 599              		.loc 2 534 5 view .LVU224
+ 600              		.syntax unified
+ 601              	@ 534 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 602 0156 EFF31083 		MRS  r3, PRIMASK 
+ 603              	@ 0 "" 2
+ 604              	.LVL59:
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 605              		.loc 2 536 5 view .LVU225
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 606              		.loc 2 536 5 is_stmt 0 view .LVU226
+ 607              		.thumb
+ 608              		.syntax unified
+ 609              	.LBE71:
+ 610              	.LBE70:
+ 570:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 611              		.loc 2 570 5 is_stmt 1 view .LVU227
+ 612              		.syntax unified
+ 613              	@ 570 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 614 015a 72B6     		CPSID i
+ 615              	@ 0 "" 2
+ 616              		.loc 2 572 5 view .LVU228
+ 617              	.LVL60:
+ 618              		.loc 2 572 5 is_stmt 0 view .LVU229
+ 619              		.thumb
+ 620              		.syntax unified
+ 621              	.LBE69:
+ 622              	.LBE68:
+ 350:common/src/tx_mutex_put.c **** #endif
+ 623              		.loc 1 350 33 is_stmt 1 view .LVU230
+ 350:common/src/tx_mutex_put.c **** #endif
+ 624              		.loc 1 350 59 is_stmt 0 view .LVU231
+ 625 015c 3268     		ldr	r2, [r6]
+ARM GAS  /tmp/ccMG45nK.s 			page 35
+
+
+ 626 015e 013A     		subs	r2, r2, #1
+ 627 0160 3260     		str	r2, [r6]
+ 628 0162 83E7     		b	.L15
+ 629              	.LVL61:
+ 630              	.L35:
+ 364:common/src/tx_mutex_put.c **** 
+ 631              		.loc 1 364 29 is_stmt 1 view .LVU232
+ 364:common/src/tx_mutex_put.c **** 
+ 632              		.loc 1 364 55 is_stmt 0 view .LVU233
+ 633 0164 2949     		ldr	r1, .L40+4
+ 634 0166 0A68     		ldr	r2, [r1]
+ 635 0168 0132     		adds	r2, r2, #1
+ 636 016a 0A60     		str	r2, [r1]
+ 367:common/src/tx_mutex_put.c **** #endif
+ 637              		.loc 1 367 29 is_stmt 1 view .LVU234
+ 638              	.LVL62:
+ 639              	.LBB72:
+ 640              	.LBI72:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 641              		.loc 2 551 55 view .LVU235
+ 642              	.LBB73:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 643              		.loc 2 557 5 view .LVU236
+ 644              		.syntax unified
+ 645              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 646 016c 83F31088 		MSR  PRIMASK,r3
+ 647              	@ 0 "" 2
+ 648              	.LVL63:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 649              		.loc 2 557 5 is_stmt 0 view .LVU237
+ 650              		.thumb
+ 651              		.syntax unified
+ 652              	.LBE73:
+ 653              	.LBE72:
+ 375:common/src/tx_mutex_put.c **** 
+ 654              		.loc 1 375 29 is_stmt 1 view .LVU238
+ 375:common/src/tx_mutex_put.c **** 
+ 655              		.loc 1 375 76 is_stmt 0 view .LVU239
+ 656 0170 2023     		movs	r3, #32
+ 657              	.LVL64:
+ 375:common/src/tx_mutex_put.c **** 
+ 658              		.loc 1 375 76 view .LVU240
+ 659 0172 A362     		str	r3, [r4, #40]
+ 378:common/src/tx_mutex_put.c ****                             {
+ 660              		.loc 1 378 29 is_stmt 1 view .LVU241
+ 378:common/src/tx_mutex_put.c ****                             {
+ 661              		.loc 1 378 44 is_stmt 0 view .LVU242
+ 662 0174 E068     		ldr	r0, [r4, #12]
+ 378:common/src/tx_mutex_put.c ****                             {
+ 663              		.loc 1 378 63 view .LVU243
+ 664 0176 C36A     		ldr	r3, [r0, #44]
+ 378:common/src/tx_mutex_put.c ****                             {
+ 665              		.loc 1 378 32 view .LVU244
+ 666 0178 BB42     		cmp	r3, r7
+ 667 017a 0DD1     		bne	.L38
+ 668              	.L17:
+ 388:common/src/tx_mutex_put.c **** 
+ARM GAS  /tmp/ccMG45nK.s 			page 36
+
+
+ 669              		.loc 1 388 29 is_stmt 1 view .LVU245
+ 670              	.LBB74:
+ 671              	.LBI74:
+ 561:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 672              		.loc 2 561 63 view .LVU246
+ 673              	.LBB75:
+ 563:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 674              		.loc 2 563 1 view .LVU247
+ 565:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 675              		.loc 2 565 5 view .LVU248
+ 676              	.LBB76:
+ 677              	.LBI76:
+ 528:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 678              		.loc 2 528 63 view .LVU249
+ 679              	.LBB77:
+ 530:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 680              		.loc 2 530 1 view .LVU250
+ 534:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 681              		.loc 2 534 5 view .LVU251
+ 682              		.syntax unified
+ 683              	@ 534 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 684 017c EFF31081 		MRS  r1, PRIMASK 
+ 685              	@ 0 "" 2
+ 686              	.LVL65:
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 687              		.loc 2 536 5 view .LVU252
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 688              		.loc 2 536 5 is_stmt 0 view .LVU253
+ 689              		.thumb
+ 690              		.syntax unified
+ 691              	.LBE77:
+ 692              	.LBE76:
+ 570:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 693              		.loc 2 570 5 is_stmt 1 view .LVU254
+ 694              		.syntax unified
+ 695              	@ 570 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 696 0180 72B6     		CPSID i
+ 697              	@ 0 "" 2
+ 698              		.loc 2 572 5 view .LVU255
+ 699              	.LVL66:
+ 700              		.loc 2 572 5 is_stmt 0 view .LVU256
+ 701              		.thumb
+ 702              		.syntax unified
+ 703              	.LBE75:
+ 704              	.LBE74:
+ 391:common/src/tx_mutex_put.c **** #endif
+ 705              		.loc 1 391 29 is_stmt 1 view .LVU257
+ 391:common/src/tx_mutex_put.c **** #endif
+ 706              		.loc 1 391 55 is_stmt 0 view .LVU258
+ 707 0182 224A     		ldr	r2, .L40+4
+ 708 0184 1368     		ldr	r3, [r2]
+ 709 0186 013B     		subs	r3, r3, #1
+ 710 0188 1360     		str	r3, [r2]
+ 395:common/src/tx_mutex_put.c **** 
+ 711              		.loc 1 395 29 is_stmt 1 view .LVU259
+ 395:common/src/tx_mutex_put.c **** 
+ 712              		.loc 1 395 57 is_stmt 0 view .LVU260
+ARM GAS  /tmp/ccMG45nK.s 			page 37
+
+
+ 713 018a 0023     		movs	r3, #0
+ 714 018c E360     		str	r3, [r4, #12]
+ 398:common/src/tx_mutex_put.c **** 
+ 715              		.loc 1 398 29 is_stmt 1 view .LVU261
+ 716              	.LVL67:
+ 717              	.LBB78:
+ 718              	.LBI78:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 719              		.loc 2 551 55 view .LVU262
+ 720              	.LBB79:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 721              		.loc 2 557 5 view .LVU263
+ 722              		.syntax unified
+ 723              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 724 018e 81F31088 		MSR  PRIMASK,r1
+ 725              	@ 0 "" 2
+ 726              	.LVL68:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 727              		.loc 2 557 5 is_stmt 0 view .LVU264
+ 728              		.thumb
+ 729              		.syntax unified
+ 730              	.LBE79:
+ 731              	.LBE78:
+ 401:common/src/tx_mutex_put.c **** 
+ 732              		.loc 1 401 29 is_stmt 1 view .LVU265
+ 733 0192 FFF7FEFF 		bl	_tx_thread_system_preempt_check
+ 734              	.LVL69:
+ 404:common/src/tx_mutex_put.c ****                         }
+ 735              		.loc 1 404 29 view .LVU266
+ 404:common/src/tx_mutex_put.c ****                         }
+ 736              		.loc 1 404 29 is_stmt 0 view .LVU267
+ 737 0196 34E0     		b	.L1
+ 738              	.LVL70:
+ 739              	.L38:
+ 382:common/src/tx_mutex_put.c ****                             }
+ 740              		.loc 1 382 33 is_stmt 1 view .LVU268
+ 741 0198 3946     		mov	r1, r7
+ 742 019a FFF7FEFF 		bl	_tx_mutex_priority_change
+ 743              	.LVL71:
+ 744 019e EDE7     		b	.L17
+ 745              	.LVL72:
+ 746              	.L36:
+ 418:common/src/tx_mutex_put.c **** 
+ 747              		.loc 1 418 33 view .LVU269
+ 418:common/src/tx_mutex_put.c **** 
+ 748              		.loc 1 418 43 is_stmt 0 view .LVU270
+ 749 01a0 D4F80C80 		ldr	r8, [r4, #12]
+ 750              	.LVL73:
+ 421:common/src/tx_mutex_put.c **** 
+ 751              		.loc 1 421 33 is_stmt 1 view .LVU271
+ 421:common/src/tx_mutex_put.c **** 
+ 752              		.loc 1 421 88 is_stmt 0 view .LVU272
+ 753 01a4 F26A     		ldr	r2, [r6, #44]
+ 421:common/src/tx_mutex_put.c **** 
+ 754              		.loc 1 421 73 view .LVU273
+ 755 01a6 6261     		str	r2, [r4, #20]
+ 424:common/src/tx_mutex_put.c ****                             }
+ARM GAS  /tmp/ccMG45nK.s 			page 38
+
+
+ 756              		.loc 1 424 33 is_stmt 1 view .LVU274
+ 424:common/src/tx_mutex_put.c ****                             }
+ 757              		.loc 1 424 80 is_stmt 0 view .LVU275
+ 758 01a8 2022     		movs	r2, #32
+ 759 01aa A262     		str	r2, [r4, #40]
+ 760 01ac 67E7     		b	.L18
+ 761              	.LVL74:
+ 762              	.L19:
+ 445:common/src/tx_mutex_put.c ****                                 previous_mutex =                        next_mutex -> tx_mutex_owne
+ 763              		.loc 1 445 33 is_stmt 1 view .LVU276
+ 445:common/src/tx_mutex_put.c ****                                 previous_mutex =                        next_mutex -> tx_mutex_owne
+ 764              		.loc 1 445 44 is_stmt 0 view .LVU277
+ 765 01ae D6F8A410 		ldr	r1, [r6, #164]
+ 766              	.LVL75:
+ 446:common/src/tx_mutex_put.c **** 
+ 767              		.loc 1 446 33 is_stmt 1 view .LVU278
+ 446:common/src/tx_mutex_put.c **** 
+ 768              		.loc 1 446 48 is_stmt 0 view .LVU279
+ 769 01b2 086B     		ldr	r0, [r1, #48]
+ 770              	.LVL76:
+ 449:common/src/tx_mutex_put.c ****                                 previous_mutex -> tx_mutex_owned_next =  mutex_ptr;
+ 771              		.loc 1 449 33 is_stmt 1 view .LVU280
+ 449:common/src/tx_mutex_put.c ****                                 previous_mutex -> tx_mutex_owned_next =  mutex_ptr;
+ 772              		.loc 1 449 71 is_stmt 0 view .LVU281
+ 773 01b4 0C63     		str	r4, [r1, #48]
+ 450:common/src/tx_mutex_put.c **** 
+ 774              		.loc 1 450 33 is_stmt 1 view .LVU282
+ 450:common/src/tx_mutex_put.c **** 
+ 775              		.loc 1 450 71 is_stmt 0 view .LVU283
+ 776 01b6 C462     		str	r4, [r0, #44]
+ 453:common/src/tx_mutex_put.c ****                                 mutex_ptr -> tx_mutex_owned_next =       next_mutex;
+ 777              		.loc 1 453 33 is_stmt 1 view .LVU284
+ 453:common/src/tx_mutex_put.c ****                                 mutex_ptr -> tx_mutex_owned_next =       next_mutex;
+ 778              		.loc 1 453 70 is_stmt 0 view .LVU285
+ 779 01b8 2063     		str	r0, [r4, #48]
+ 454:common/src/tx_mutex_put.c ****                             }
+ 780              		.loc 1 454 33 is_stmt 1 view .LVU286
+ 454:common/src/tx_mutex_put.c ****                             }
+ 781              		.loc 1 454 66 is_stmt 0 view .LVU287
+ 782 01ba E162     		str	r1, [r4, #44]
+ 783 01bc 68E7     		b	.L20
+ 784              	.LVL77:
+ 785              	.L21:
+ 487:common/src/tx_mutex_put.c ****                                 mutex_ptr -> tx_mutex_suspension_list =        next_thread;
+ 786              		.loc 1 487 33 is_stmt 1 view .LVU288
+ 487:common/src/tx_mutex_put.c ****                                 mutex_ptr -> tx_mutex_suspension_list =        next_thread;
+ 787              		.loc 1 487 45 is_stmt 0 view .LVU289
+ 788 01be 326F     		ldr	r2, [r6, #112]
+ 789              	.LVL78:
+ 488:common/src/tx_mutex_put.c **** 
+ 790              		.loc 1 488 33 is_stmt 1 view .LVU290
+ 488:common/src/tx_mutex_put.c **** 
+ 791              		.loc 1 488 71 is_stmt 0 view .LVU291
+ 792 01c0 A261     		str	r2, [r4, #24]
+ 491:common/src/tx_mutex_put.c ****                                 next_thread -> tx_thread_suspended_previous =  previous_thread;
+ 793              		.loc 1 491 33 is_stmt 1 view .LVU292
+ 491:common/src/tx_mutex_put.c ****                                 next_thread -> tx_thread_suspended_previous =  previous_thread;
+ARM GAS  /tmp/ccMG45nK.s 			page 39
+
+
+ 794              		.loc 1 491 49 is_stmt 0 view .LVU293
+ 795 01c2 716F     		ldr	r1, [r6, #116]
+ 796              	.LVL79:
+ 492:common/src/tx_mutex_put.c ****                                 previous_thread -> tx_thread_suspended_next =  next_thread;
+ 797              		.loc 1 492 33 is_stmt 1 view .LVU294
+ 492:common/src/tx_mutex_put.c ****                                 previous_thread -> tx_thread_suspended_next =  next_thread;
+ 798              		.loc 1 492 77 is_stmt 0 view .LVU295
+ 799 01c4 5167     		str	r1, [r2, #116]
+ 800              	.LVL80:
+ 493:common/src/tx_mutex_put.c ****                             }
+ 801              		.loc 1 493 33 is_stmt 1 view .LVU296
+ 493:common/src/tx_mutex_put.c ****                             }
+ 802              		.loc 1 493 77 is_stmt 0 view .LVU297
+ 803 01c6 0A67     		str	r2, [r1, #112]
+ 804 01c8 6FE7     		b	.L22
+ 805              	.LVL81:
+ 806              	.L37:
+ 576:common/src/tx_mutex_put.c ****                                 {
+ 807              		.loc 1 576 33 is_stmt 1 view .LVU298
+ 576:common/src/tx_mutex_put.c ****                                 {
+ 808              		.loc 1 576 47 is_stmt 0 view .LVU299
+ 809 01ca E369     		ldr	r3, [r4, #28]
+ 576:common/src/tx_mutex_put.c ****                                 {
+ 810              		.loc 1 576 36 view .LVU300
+ 811 01cc 4BB9     		cbnz	r3, .L39
+ 812              	.LVL82:
+ 813              	.L24:
+ 615:common/src/tx_mutex_put.c ****                                 {
+ 814              		.loc 1 615 33 is_stmt 1 view .LVU301
+ 615:common/src/tx_mutex_put.c ****                                 {
+ 815              		.loc 1 615 47 is_stmt 0 view .LVU302
+ 816 01ce D8F82C30 		ldr	r3, [r8, #44]
+ 615:common/src/tx_mutex_put.c ****                                 {
+ 817              		.loc 1 615 36 view .LVU303
+ 818 01d2 BB42     		cmp	r3, r7
+ 819 01d4 3FF477AF 		beq	.L23
+ 619:common/src/tx_mutex_put.c ****                                 }
+ 820              		.loc 1 619 37 is_stmt 1 view .LVU304
+ 821 01d8 3946     		mov	r1, r7
+ 822 01da 4046     		mov	r0, r8
+ 823 01dc FFF7FEFF 		bl	_tx_mutex_priority_change
+ 824              	.LVL83:
+ 825 01e0 71E7     		b	.L23
+ 826              	.LVL84:
+ 827              	.L39:
+ 587:common/src/tx_mutex_put.c **** #endif
+ 828              		.loc 1 587 37 view .LVU305
+ 829 01e2 2046     		mov	r0, r4
+ 830 01e4 FFF7FEFF 		bl	_tx_mutex_prioritize
+ 831              	.LVL85:
+ 596:common/src/tx_mutex_put.c **** 
+ 832              		.loc 1 596 37 view .LVU306
+ 833              	.LBB80:
+ 834              	.LBI80:
+ 561:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 835              		.loc 2 561 63 view .LVU307
+ 836              	.LBB81:
+ARM GAS  /tmp/ccMG45nK.s 			page 40
+
+
+ 563:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 837              		.loc 2 563 1 view .LVU308
+ 565:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 838              		.loc 2 565 5 view .LVU309
+ 839              	.LBB82:
+ 840              	.LBI82:
+ 528:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 841              		.loc 2 528 63 view .LVU310
+ 842              	.LBB83:
+ 530:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 843              		.loc 2 530 1 view .LVU311
+ 534:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 844              		.loc 2 534 5 view .LVU312
+ 845              		.syntax unified
+ 846              	@ 534 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 847 01e8 EFF31082 		MRS  r2, PRIMASK 
+ 848              	@ 0 "" 2
+ 849              	.LVL86:
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 850              		.loc 2 536 5 view .LVU313
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 851              		.loc 2 536 5 is_stmt 0 view .LVU314
+ 852              		.thumb
+ 853              		.syntax unified
+ 854              	.LBE83:
+ 855              	.LBE82:
+ 570:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 856              		.loc 2 570 5 is_stmt 1 view .LVU315
+ 857              		.syntax unified
+ 858              	@ 570 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 859 01ec 72B6     		CPSID i
+ 860              	@ 0 "" 2
+ 861              		.loc 2 572 5 view .LVU316
+ 862              	.LVL87:
+ 863              		.loc 2 572 5 is_stmt 0 view .LVU317
+ 864              		.thumb
+ 865              		.syntax unified
+ 866              	.LBE81:
+ 867              	.LBE80:
+ 599:common/src/tx_mutex_put.c ****                                     if (suspended_thread != TX_NULL)
+ 868              		.loc 1 599 37 is_stmt 1 view .LVU318
+ 599:common/src/tx_mutex_put.c ****                                     if (suspended_thread != TX_NULL)
+ 869              		.loc 1 599 54 is_stmt 0 view .LVU319
+ 870 01ee A369     		ldr	r3, [r4, #24]
+ 871              	.LVL88:
+ 600:common/src/tx_mutex_put.c ****                                     {
+ 872              		.loc 1 600 37 is_stmt 1 view .LVU320
+ 600:common/src/tx_mutex_put.c ****                                     {
+ 873              		.loc 1 600 40 is_stmt 0 view .LVU321
+ 874 01f0 0BB1     		cbz	r3, .L25
+ 604:common/src/tx_mutex_put.c ****                                     }
+ 875              		.loc 1 604 41 is_stmt 1 view .LVU322
+ 604:common/src/tx_mutex_put.c ****                                     }
+ 876              		.loc 1 604 108 is_stmt 0 view .LVU323
+ 877 01f2 DB6A     		ldr	r3, [r3, #44]
+ 878              	.LVL89:
+ 604:common/src/tx_mutex_put.c ****                                     }
+ARM GAS  /tmp/ccMG45nK.s 			page 41
+
+
+ 879              		.loc 1 604 88 view .LVU324
+ 880 01f4 A362     		str	r3, [r4, #40]
+ 881              	.L25:
+ 608:common/src/tx_mutex_put.c ****                                 }
+ 882              		.loc 1 608 37 is_stmt 1 view .LVU325
+ 883              	.LVL90:
+ 884              	.LBB84:
+ 885              	.LBI84:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 886              		.loc 2 551 55 view .LVU326
+ 887              	.LBB85:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 888              		.loc 2 557 5 view .LVU327
+ 889              		.syntax unified
+ 890              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 891 01f6 82F31088 		MSR  PRIMASK,r2
+ 892              	@ 0 "" 2
+ 893              	.LVL91:
+ 559:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 894              		.loc 2 559 1 is_stmt 0 view .LVU328
+ 895              		.thumb
+ 896              		.syntax unified
+ 897 01fa E8E7     		b	.L24
+ 898              	.LVL92:
+ 899              	.L2:
+ 559:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 900              		.loc 2 559 1 view .LVU329
+ 901              	.LBE85:
+ 902              	.LBE84:
+ 629:common/src/tx_mutex_put.c ****                         }
+ 630:common/src/tx_mutex_put.c ****                     }
+ 631:common/src/tx_mutex_put.c ****                 }
+ 632:common/src/tx_mutex_put.c ****             }
+ 633:common/src/tx_mutex_put.c ****         }
+ 634:common/src/tx_mutex_put.c ****     }
+ 635:common/src/tx_mutex_put.c ****     else
+ 636:common/src/tx_mutex_put.c ****     {
+ 637:common/src/tx_mutex_put.c **** 
+ 638:common/src/tx_mutex_put.c ****         /* Restore interrupts.  */
+ 639:common/src/tx_mutex_put.c ****         TX_RESTORE
+ 903              		.loc 1 639 9 is_stmt 1 view .LVU330
+ 904              	.LBB86:
+ 905              	.LBI86:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 906              		.loc 2 551 55 view .LVU331
+ 907              	.LBB87:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 908              		.loc 2 557 5 view .LVU332
+ 909              		.syntax unified
+ 910              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 911 01fc 83F31088 		MSR  PRIMASK,r3
+ 912              	@ 0 "" 2
+ 913              	.LVL93:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 914              		.loc 2 557 5 is_stmt 0 view .LVU333
+ 915              		.thumb
+ 916              		.syntax unified
+ARM GAS  /tmp/ccMG45nK.s 			page 42
+
+
+ 917              	.LBE87:
+ 918              	.LBE86:
+ 640:common/src/tx_mutex_put.c **** 
+ 641:common/src/tx_mutex_put.c ****         /* Caller does not own the mutex.  */
+ 642:common/src/tx_mutex_put.c ****         status =  TX_NOT_OWNED;
+ 919              		.loc 1 642 9 is_stmt 1 view .LVU334
+ 920              		.loc 1 642 16 is_stmt 0 view .LVU335
+ 921 0200 1E25     		movs	r5, #30
+ 643:common/src/tx_mutex_put.c ****     }
+ 644:common/src/tx_mutex_put.c **** 
+ 645:common/src/tx_mutex_put.c ****     /* Return the completion status.  */
+ 646:common/src/tx_mutex_put.c ****     return(status);
+ 922              		.loc 1 646 5 is_stmt 1 view .LVU336
+ 923              	.LVL94:
+ 924              	.L1:
+ 647:common/src/tx_mutex_put.c **** }
+ 925              		.loc 1 647 1 is_stmt 0 view .LVU337
+ 926 0202 2846     		mov	r0, r5
+ 927 0204 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 928              	.L41:
+ 929              		.align	2
+ 930              	.L40:
+ 931 0208 00000000 		.word	_tx_thread_current_ptr
+ 932 020c 00000000 		.word	_tx_thread_preempt_disable
+ 933              		.cfi_endproc
+ 934              	.LFE8:
+ 936              		.text
+ 937              	.Letext0:
+ 938              		.file 3 "common/inc/tx_api.h"
+ 939              		.file 4 "common/inc/tx_thread.h"
+ 940              		.file 5 "common/inc/tx_mutex.h"
+ARM GAS  /tmp/ccMG45nK.s 			page 43
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tx_mutex_put.c
+     /tmp/ccMG45nK.s:21     .text._tx_mutex_put:00000000 $t
+     /tmp/ccMG45nK.s:27     .text._tx_mutex_put:00000000 _tx_mutex_put
+     /tmp/ccMG45nK.s:931    .text._tx_mutex_put:00000208 $d
+
+UNDEFINED SYMBOLS
+_tx_thread_system_resume
+_tx_mutex_prioritize
+_tx_thread_system_preempt_check
+_tx_mutex_priority_change
+_tx_thread_current_ptr
+_tx_thread_preempt_disable

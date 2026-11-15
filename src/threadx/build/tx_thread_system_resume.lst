@@ -1,0 +1,1900 @@
+ARM GAS  /tmp/cczE1yIx.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tx_thread_system_resume.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/tx_thread_system_resume.c"
+  20              		.section	.text._tx_thread_system_resume,"ax",%progbits
+  21              		.align	1
+  22              		.global	_tx_thread_system_resume
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_tx_thread_system_resume:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/tx_thread_system_resume.c **** /***************************************************************************
+   2:common/src/tx_thread_system_resume.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/tx_thread_system_resume.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/tx_thread_system_resume.c ****  *
+   5:common/src/tx_thread_system_resume.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/tx_thread_system_resume.c ****  * terms of the MIT License which is available at
+   7:common/src/tx_thread_system_resume.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/tx_thread_system_resume.c ****  *
+   9:common/src/tx_thread_system_resume.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/tx_thread_system_resume.c ****  **************************************************************************/
+  11:common/src/tx_thread_system_resume.c **** 
+  12:common/src/tx_thread_system_resume.c **** 
+  13:common/src/tx_thread_system_resume.c **** /**************************************************************************/
+  14:common/src/tx_thread_system_resume.c **** /**************************************************************************/
+  15:common/src/tx_thread_system_resume.c **** /**                                                                       */
+  16:common/src/tx_thread_system_resume.c **** /** ThreadX Component                                                     */
+  17:common/src/tx_thread_system_resume.c **** /**                                                                       */
+  18:common/src/tx_thread_system_resume.c **** /**   Thread                                                              */
+  19:common/src/tx_thread_system_resume.c **** /**                                                                       */
+  20:common/src/tx_thread_system_resume.c **** /**************************************************************************/
+  21:common/src/tx_thread_system_resume.c **** /**************************************************************************/
+  22:common/src/tx_thread_system_resume.c **** 
+  23:common/src/tx_thread_system_resume.c **** #define TX_SOURCE_CODE
+  24:common/src/tx_thread_system_resume.c **** 
+  25:common/src/tx_thread_system_resume.c **** /* Include necessary system files.  */
+  26:common/src/tx_thread_system_resume.c **** #include "tx_api.h"
+  27:common/src/tx_thread_system_resume.c **** #ifdef TX_THREAD_ENABLE_PERFORMANCE_INFO
+  28:common/src/tx_thread_system_resume.c **** #include "tx_initialize.h"
+  29:common/src/tx_thread_system_resume.c **** #endif
+ARM GAS  /tmp/cczE1yIx.s 			page 2
+
+
+  30:common/src/tx_thread_system_resume.c **** #include "tx_trace.h"
+  31:common/src/tx_thread_system_resume.c **** #include "tx_timer.h"
+  32:common/src/tx_thread_system_resume.c **** #include "tx_thread.h"
+  33:common/src/tx_thread_system_resume.c **** 
+  34:common/src/tx_thread_system_resume.c **** /**************************************************************************/
+  35:common/src/tx_thread_system_resume.c **** /*                                                                        */
+  36:common/src/tx_thread_system_resume.c **** /*  FUNCTION                                               RELEASE        */
+  37:common/src/tx_thread_system_resume.c **** /*                                                                        */
+  38:common/src/tx_thread_system_resume.c **** /*    _tx_thread_system_resume                            PORTABLE C      */
+  39:common/src/tx_thread_system_resume.c **** /*                                                           6.1          */
+  40:common/src/tx_thread_system_resume.c **** /*  AUTHOR                                                                */
+  41:common/src/tx_thread_system_resume.c **** /*                                                                        */
+  42:common/src/tx_thread_system_resume.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  43:common/src/tx_thread_system_resume.c **** /*                                                                        */
+  44:common/src/tx_thread_system_resume.c **** /*  DESCRIPTION                                                           */
+  45:common/src/tx_thread_system_resume.c **** /*                                                                        */
+  46:common/src/tx_thread_system_resume.c **** /*    This function places the specified thread on the list of ready      */
+  47:common/src/tx_thread_system_resume.c **** /*    threads at the thread's specific priority.                          */
+  48:common/src/tx_thread_system_resume.c **** /*                                                                        */
+  49:common/src/tx_thread_system_resume.c **** /*  INPUT                                                                 */
+  50:common/src/tx_thread_system_resume.c **** /*                                                                        */
+  51:common/src/tx_thread_system_resume.c **** /*    thread_ptr                            Pointer to thread to resume   */
+  52:common/src/tx_thread_system_resume.c **** /*                                                                        */
+  53:common/src/tx_thread_system_resume.c **** /*  OUTPUT                                                                */
+  54:common/src/tx_thread_system_resume.c **** /*                                                                        */
+  55:common/src/tx_thread_system_resume.c **** /*    None                                                                */
+  56:common/src/tx_thread_system_resume.c **** /*                                                                        */
+  57:common/src/tx_thread_system_resume.c **** /*  CALLS                                                                 */
+  58:common/src/tx_thread_system_resume.c **** /*                                                                        */
+  59:common/src/tx_thread_system_resume.c **** /*    _tx_thread_system_return              Return to the system          */
+  60:common/src/tx_thread_system_resume.c **** /*    _tx_thread_system_ni_resume           Noninterruptable thread resume*/
+  61:common/src/tx_thread_system_resume.c **** /*    _tx_timer_system_deactivate           Timer deactivate              */
+  62:common/src/tx_thread_system_resume.c **** /*                                                                        */
+  63:common/src/tx_thread_system_resume.c **** /*  CALLED BY                                                             */
+  64:common/src/tx_thread_system_resume.c **** /*                                                                        */
+  65:common/src/tx_thread_system_resume.c **** /*    _tx_thread_create                     Thread create function        */
+  66:common/src/tx_thread_system_resume.c **** /*    _tx_thread_priority_change            Thread priority change        */
+  67:common/src/tx_thread_system_resume.c **** /*    _tx_thread_resume                     Application resume service    */
+  68:common/src/tx_thread_system_resume.c **** /*    _tx_thread_timeout                    Thread timeout                */
+  69:common/src/tx_thread_system_resume.c **** /*    _tx_thread_wait_abort                 Thread wait abort             */
+  70:common/src/tx_thread_system_resume.c **** /*    Other ThreadX Components                                            */
+  71:common/src/tx_thread_system_resume.c **** /*                                                                        */
+  72:common/src/tx_thread_system_resume.c **** /**************************************************************************/
+  73:common/src/tx_thread_system_resume.c **** VOID  _tx_thread_system_resume(TX_THREAD *thread_ptr)
+  74:common/src/tx_thread_system_resume.c **** #ifndef TX_NOT_INTERRUPTABLE
+  75:common/src/tx_thread_system_resume.c **** {
+  30              		.loc 1 75 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		.loc 1 75 1 is_stmt 0 view .LVU1
+  35 0000 38B5     		push	{r3, r4, r5, lr}
+  36              		.cfi_def_cfa_offset 16
+  37              		.cfi_offset 3, -16
+  38              		.cfi_offset 4, -12
+  39              		.cfi_offset 5, -8
+  40              		.cfi_offset 14, -4
+ARM GAS  /tmp/cczE1yIx.s 			page 3
+
+
+  41 0002 0446     		mov	r4, r0
+  76:common/src/tx_thread_system_resume.c **** 
+  77:common/src/tx_thread_system_resume.c **** TX_INTERRUPT_SAVE_AREA
+  42              		.loc 1 77 1 is_stmt 1 view .LVU2
+  78:common/src/tx_thread_system_resume.c **** 
+  79:common/src/tx_thread_system_resume.c **** UINT            priority;
+  43              		.loc 1 79 1 view .LVU3
+  80:common/src/tx_thread_system_resume.c **** ULONG           priority_bit;
+  44              		.loc 1 80 1 view .LVU4
+  81:common/src/tx_thread_system_resume.c **** TX_THREAD       *head_ptr;
+  45              		.loc 1 81 1 view .LVU5
+  82:common/src/tx_thread_system_resume.c **** TX_THREAD       *tail_ptr;
+  46              		.loc 1 82 1 view .LVU6
+  83:common/src/tx_thread_system_resume.c **** TX_THREAD       *execute_ptr;
+  47              		.loc 1 83 1 view .LVU7
+  84:common/src/tx_thread_system_resume.c **** TX_THREAD       *current_thread;
+  48              		.loc 1 84 1 view .LVU8
+  85:common/src/tx_thread_system_resume.c **** ULONG           combined_flags;
+  49              		.loc 1 85 1 view .LVU9
+  86:common/src/tx_thread_system_resume.c **** 
+  87:common/src/tx_thread_system_resume.c **** #ifdef TX_ENABLE_EVENT_TRACE
+  88:common/src/tx_thread_system_resume.c **** TX_TRACE_BUFFER_ENTRY       *entry_ptr;
+  89:common/src/tx_thread_system_resume.c **** ULONG                       time_stamp =  ((ULONG) 0);
+  90:common/src/tx_thread_system_resume.c **** #endif
+  91:common/src/tx_thread_system_resume.c **** 
+  92:common/src/tx_thread_system_resume.c **** #if TX_MAX_PRIORITIES > 32
+  93:common/src/tx_thread_system_resume.c **** UINT            map_index;
+  94:common/src/tx_thread_system_resume.c **** #endif
+  95:common/src/tx_thread_system_resume.c **** 
+  96:common/src/tx_thread_system_resume.c **** 
+  97:common/src/tx_thread_system_resume.c **** #ifdef TX_ENABLE_STACK_CHECKING
+  98:common/src/tx_thread_system_resume.c **** 
+  99:common/src/tx_thread_system_resume.c ****     /* Check this thread's stack.  */
+ 100:common/src/tx_thread_system_resume.c ****     TX_THREAD_STACK_CHECK(thread_ptr)
+ 101:common/src/tx_thread_system_resume.c **** #endif
+ 102:common/src/tx_thread_system_resume.c **** 
+ 103:common/src/tx_thread_system_resume.c ****     /* Lockout interrupts while the thread is being resumed.  */
+ 104:common/src/tx_thread_system_resume.c ****     TX_DISABLE
+  50              		.loc 1 104 5 view .LVU10
+  51              	.LBB40:
+  52              	.LBI40:
+  53              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+   1:ports/cortex_m4/gnu/inc/tx_port.h **** /***************************************************************************
+   2:ports/cortex_m4/gnu/inc/tx_port.h ****  * Copyright (c) 2024 Microsoft Corporation
+   3:ports/cortex_m4/gnu/inc/tx_port.h ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:ports/cortex_m4/gnu/inc/tx_port.h ****  *
+   5:ports/cortex_m4/gnu/inc/tx_port.h ****  * This program and the accompanying materials are made available under the
+   6:ports/cortex_m4/gnu/inc/tx_port.h ****  * terms of the MIT License which is available at
+   7:ports/cortex_m4/gnu/inc/tx_port.h ****  * https://opensource.org/licenses/MIT.
+   8:ports/cortex_m4/gnu/inc/tx_port.h ****  *
+   9:ports/cortex_m4/gnu/inc/tx_port.h ****  * SPDX-License-Identifier: MIT
+  10:ports/cortex_m4/gnu/inc/tx_port.h ****  **************************************************************************/
+  11:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  12:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  13:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  14:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  15:ports/cortex_m4/gnu/inc/tx_port.h **** /**                                                                       */
+ARM GAS  /tmp/cczE1yIx.s 			page 4
+
+
+  16:ports/cortex_m4/gnu/inc/tx_port.h **** /** ThreadX Component                                                     */
+  17:ports/cortex_m4/gnu/inc/tx_port.h **** /**                                                                       */
+  18:ports/cortex_m4/gnu/inc/tx_port.h **** /**   Port Specific                                                       */
+  19:ports/cortex_m4/gnu/inc/tx_port.h **** /**                                                                       */
+  20:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  21:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  22:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  23:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  24:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  25:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  26:ports/cortex_m4/gnu/inc/tx_port.h **** /*  PORT SPECIFIC C INFORMATION                            RELEASE        */
+  27:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  28:ports/cortex_m4/gnu/inc/tx_port.h **** /*    tx_port.h                                         Cortex-M4/GNU     */
+  29:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                           6.1.12       */
+  30:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  31:ports/cortex_m4/gnu/inc/tx_port.h **** /*  AUTHOR                                                                */
+  32:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  33:ports/cortex_m4/gnu/inc/tx_port.h **** /*    Scott Larson, Microsoft Corporation                                 */
+  34:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  35:ports/cortex_m4/gnu/inc/tx_port.h **** /*  DESCRIPTION                                                           */
+  36:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  37:ports/cortex_m4/gnu/inc/tx_port.h **** /*    This file contains data type definitions that make the ThreadX      */
+  38:ports/cortex_m4/gnu/inc/tx_port.h **** /*    real-time kernel function identically on a variety of different     */
+  39:ports/cortex_m4/gnu/inc/tx_port.h **** /*    processor architectures.  For example, the size or number of bits   */
+  40:ports/cortex_m4/gnu/inc/tx_port.h **** /*    in an "int" data type vary between microprocessor architectures and */
+  41:ports/cortex_m4/gnu/inc/tx_port.h **** /*    even C compilers for the same microprocessor.  ThreadX does not     */
+  42:ports/cortex_m4/gnu/inc/tx_port.h **** /*    directly use native C data types.  Instead, ThreadX creates its     */
+  43:ports/cortex_m4/gnu/inc/tx_port.h **** /*    own special types that can be mapped to actual data types by this   */
+  44:ports/cortex_m4/gnu/inc/tx_port.h **** /*    file to guarantee consistency in the interface and functionality.   */
+  45:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  46:ports/cortex_m4/gnu/inc/tx_port.h **** /*    This file replaces the previous Cortex-M3/M4/M7 files. It unifies   */
+  47:ports/cortex_m4/gnu/inc/tx_port.h **** /*    the ARMv7-M architecture and compilers into one common file.        */
+  48:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  49:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  50:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  51:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_PORT_H
+  52:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_H
+  53:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  54:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  55:ports/cortex_m4/gnu/inc/tx_port.h **** /* Determine if the optional ThreadX user define file should be used.  */
+  56:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  57:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_INCLUDE_USER_DEFINE_FILE
+  58:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  59:ports/cortex_m4/gnu/inc/tx_port.h **** /* Yes, include the user defines in tx_user.h. The defines in this file may
+  60:ports/cortex_m4/gnu/inc/tx_port.h ****    alternately be defined on the command line.  */
+  61:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  62:ports/cortex_m4/gnu/inc/tx_port.h **** #include "tx_user.h"
+  63:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  64:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  65:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  66:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define compiler library include files.  */
+  67:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  68:ports/cortex_m4/gnu/inc/tx_port.h **** #include <stdlib.h>
+  69:ports/cortex_m4/gnu/inc/tx_port.h **** #include <string.h>
+  70:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  71:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __ICCARM__
+  72:ports/cortex_m4/gnu/inc/tx_port.h **** #include <intrinsics.h>                     /* IAR Intrinsics */
+ARM GAS  /tmp/cczE1yIx.s 			page 5
+
+
+  73:ports/cortex_m4/gnu/inc/tx_port.h **** #define __asm__ __asm                       /* Define to make all inline asm look similar */
+  74:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef  TX_ENABLE_IAR_LIBRARY_SUPPORT
+  75:ports/cortex_m4/gnu/inc/tx_port.h **** #include <yvals.h>
+  76:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  77:ports/cortex_m4/gnu/inc/tx_port.h **** #endif /* __ICCARM__ */
+  78:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  79:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __ghs__
+  80:ports/cortex_m4/gnu/inc/tx_port.h **** #include <arm_ghs.h>
+  81:ports/cortex_m4/gnu/inc/tx_port.h **** #include "tx_ghs.h"
+  82:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* __ghs__ */
+  83:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  84:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  85:ports/cortex_m4/gnu/inc/tx_port.h **** #if !defined(__GNUC__) && !defined(__CC_ARM)
+  86:ports/cortex_m4/gnu/inc/tx_port.h **** #define __get_control_value __get_CONTROL
+  87:ports/cortex_m4/gnu/inc/tx_port.h **** #define __set_control_value __set_CONTROL
+  88:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  89:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  90:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef __GNUC__
+  91:ports/cortex_m4/gnu/inc/tx_port.h **** #define __get_ipsr_value __get_IPSR
+  92:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  93:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  94:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define ThreadX basic types for this port.  */
+  95:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  96:ports/cortex_m4/gnu/inc/tx_port.h **** #define VOID                                    void
+  97:ports/cortex_m4/gnu/inc/tx_port.h **** typedef char                                    CHAR;
+  98:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned char                           UCHAR;
+  99:ports/cortex_m4/gnu/inc/tx_port.h **** typedef int                                     INT;
+ 100:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned int                            UINT;
+ 101:ports/cortex_m4/gnu/inc/tx_port.h **** typedef long                                    LONG;
+ 102:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned long                           ULONG;
+ 103:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned long long                      ULONG64;
+ 104:ports/cortex_m4/gnu/inc/tx_port.h **** typedef short                                   SHORT;
+ 105:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned short                          USHORT;
+ 106:ports/cortex_m4/gnu/inc/tx_port.h **** #define ULONG64_DEFINED
+ 107:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 108:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the priority levels for ThreadX.  Legal values range
+ 109:ports/cortex_m4/gnu/inc/tx_port.h ****    from 32 to 1024 and MUST be evenly divisible by 32.  */
+ 110:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 111:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MAX_PRIORITIES
+ 112:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MAX_PRIORITIES                       32
+ 113:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 114:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 115:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 116:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the minimum stack for a ThreadX thread on this processor. If the size supplied during
+ 117:ports/cortex_m4/gnu/inc/tx_port.h ****    thread creation is less than this value, the thread create call will return an error.  */
+ 118:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 119:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MINIMUM_STACK
+ 120:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MINIMUM_STACK                        200         /* Minimum stack size for this port  */
+ 121:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 122:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 123:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 124:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the system timer thread's default stack size and priority.  These are only applicable
+ 125:ports/cortex_m4/gnu/inc/tx_port.h ****    if TX_TIMER_PROCESS_IN_ISR is not defined.  */
+ 126:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 127:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_TIMER_THREAD_STACK_SIZE
+ 128:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_THREAD_STACK_SIZE              1024        /* Default timer thread stack size  */
+ 129:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ARM GAS  /tmp/cczE1yIx.s 			page 6
+
+
+ 130:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 131:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_TIMER_THREAD_PRIORITY
+ 132:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_THREAD_PRIORITY                0           /* Default timer thread priority    */
+ 133:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 134:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 135:ports/cortex_m4/gnu/inc/tx_port.h **** /* By default, ThreadX for Cortex-M uses the PRIMASK register to enable/disable interrupts.
+ 136:ports/cortex_m4/gnu/inc/tx_port.h **** If using BASEPRI is desired, define the following two symbols for both c and assembly files:
+ 137:ports/cortex_m4/gnu/inc/tx_port.h **** TX_PORT_USE_BASEPRI - This tells ThreadX to use BASEPRI instead of PRIMASK.
+ 138:ports/cortex_m4/gnu/inc/tx_port.h **** TX_PORT_BASEPRI = (priority_mask << (8 - number_priority_bits)) - this defines the maximum priority
+ 139:ports/cortex_m4/gnu/inc/tx_port.h **** Any interrupt with a higher priority than priority_mask will not be masked, thus the interrupt will
+ 140:ports/cortex_m4/gnu/inc/tx_port.h **** */
+ 141:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 142:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define various constants for the ThreadX Cortex-M port.  */
+ 143:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 144:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_INT_DISABLE                          1           /* Disable interrupts               */
+ 145:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_INT_ENABLE                           0           /* Enable interrupts                */
+ 146:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 147:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 148:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the clock source for trace event entry time stamp. The following two item are port specif
+ 149:ports/cortex_m4/gnu/inc/tx_port.h ****    For example, if the time source is at the address 0x0a800024 and is 16-bits in size, the clock
+ 150:ports/cortex_m4/gnu/inc/tx_port.h ****    source constants would be:
+ 151:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 152:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_SOURCE                    *((volatile ULONG *) 0x0a800024)
+ 153:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_MASK                      0x0000FFFFUL
+ 154:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 155:ports/cortex_m4/gnu/inc/tx_port.h **** */
+ 156:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 157:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 158:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_TRACE_TIME_SOURCE
+ 159:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_SOURCE                    *((volatile ULONG *) 0xE0001004)
+ 160:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 161:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 162:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG   _tx_misra_time_stamp_get(VOID);
+ 163:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_SOURCE                    _tx_misra_time_stamp_get()
+ 164:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 165:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 166:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_TRACE_TIME_MASK
+ 167:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_MASK                      0xFFFFFFFFUL
+ 168:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 169:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 170:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __ghs__
+ 171:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define constants for Green Hills EventAnalyzer.  */
+ 172:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 173:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the number of ticks per second. This informs the EventAnalyzer what the timestamps
+ 174:ports/cortex_m4/gnu/inc/tx_port.h ****    represent.  By default, this is set to 1,000,000 i.e., one tick every microsecond. */
+ 175:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 176:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_EL_TICKS_PER_SECOND                  1000000
+ 177:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 178:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the method of how to get the upper and lower 32-bits of the time stamp. By default, simpl
+ 179:ports/cortex_m4/gnu/inc/tx_port.h ****    simulate the time-stamp source with a counter.  */
+ 180:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 181:ports/cortex_m4/gnu/inc/tx_port.h **** #define read_tbu()                              _tx_el_time_base_upper
+ 182:ports/cortex_m4/gnu/inc/tx_port.h **** #define read_tbl()                              ++_tx_el_time_base_lower
+ 183:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* __ghs__ */
+ 184:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 185:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the port specific options for the _tx_build_options variable. This variable indicates
+ 186:ports/cortex_m4/gnu/inc/tx_port.h ****    how the ThreadX library was built.  */
+ARM GAS  /tmp/cczE1yIx.s 			page 7
+
+
+ 187:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 188:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_SPECIFIC_BUILD_OPTIONS          (0)
+ 189:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 190:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 191:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the in-line initialization constant so that modules with in-line
+ 192:ports/cortex_m4/gnu/inc/tx_port.h ****    initialization capabilities can prevent their initialization from being
+ 193:ports/cortex_m4/gnu/inc/tx_port.h ****    a function call.  */
+ 194:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 195:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_MISRA_ENABLE
+ 196:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_DISABLE_INLINE
+ 197:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 198:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_INLINE_INITIALIZATION
+ 199:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 200:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 201:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 202:ports/cortex_m4/gnu/inc/tx_port.h **** /* Determine whether or not stack checking is enabled. By default, ThreadX stack checking is
+ 203:ports/cortex_m4/gnu/inc/tx_port.h ****    disabled. When the following is defined, ThreadX thread stack checking is enabled.  If stack
+ 204:ports/cortex_m4/gnu/inc/tx_port.h ****    checking is enabled (TX_ENABLE_STACK_CHECKING is defined), the TX_DISABLE_STACK_FILLING
+ 205:ports/cortex_m4/gnu/inc/tx_port.h ****    define is negated, thereby forcing the stack fill which is necessary for the stack checking
+ 206:ports/cortex_m4/gnu/inc/tx_port.h ****    logic.  */
+ 207:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 208:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 209:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_ENABLE_STACK_CHECKING
+ 210:ports/cortex_m4/gnu/inc/tx_port.h **** #undef TX_DISABLE_STACK_FILLING
+ 211:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 212:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 213:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 214:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 215:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the TX_THREAD control block extensions for this port. The main reason
+ 216:ports/cortex_m4/gnu/inc/tx_port.h ****    for the multiple macros is so that backward compatibility can be maintained with
+ 217:ports/cortex_m4/gnu/inc/tx_port.h ****    existing ThreadX kernel awareness modules.  */
+ 218:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 219:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_0
+ 220:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_1
+ 221:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef  TX_ENABLE_IAR_LIBRARY_SUPPORT
+ 222:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_2           VOID    *tx_thread_iar_tls_pointer;
+ 223:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__ghs__)
+ 224:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_2           VOID *  tx_thread_eh_globals;                           \
+ 225:ports/cortex_m4/gnu/inc/tx_port.h ****                                         int     Errno;             /* errno.  */                \
+ 226:ports/cortex_m4/gnu/inc/tx_port.h ****                                         char *  strtok_saved_pos;  /* strtok() position.  */
+ 227:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 228:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_2
+ 229:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 230:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 231:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 232:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_3
+ 233:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 234:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 235:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 236:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the port extensions of the remaining ThreadX objects.  */
+ 237:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 238:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BLOCK_POOL_EXTENSION
+ 239:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BYTE_POOL_EXTENSION
+ 240:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_EVENT_FLAGS_GROUP_EXTENSION
+ 241:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MUTEX_EXTENSION
+ 242:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_QUEUE_EXTENSION
+ 243:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_SEMAPHORE_EXTENSION
+ARM GAS  /tmp/cczE1yIx.s 			page 8
+
+
+ 244:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_EXTENSION
+ 245:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 246:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 247:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the user extension field of the thread control block.  Nothing
+ 248:ports/cortex_m4/gnu/inc/tx_port.h ****    additional is needed for this port so it is defined as white space.  */
+ 249:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 250:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_THREAD_USER_EXTENSION
+ 251:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_USER_EXTENSION
+ 252:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 253:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 254:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 255:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the macros for processing extensions in tx_thread_create, tx_thread_delete,
+ 256:ports/cortex_m4/gnu/inc/tx_port.h ****    tx_thread_shell_entry, and tx_thread_terminate.  */
+ 257:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 258:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 259:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef  TX_ENABLE_IAR_LIBRARY_SUPPORT
+ 260:ports/cortex_m4/gnu/inc/tx_port.h **** #if (__VER__ < 8000000)
+ 261:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_CREATE_EXTENSION(thread_ptr)                      thread_ptr -> tx_thread_iar_tls
+ 262:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_DELETE_EXTENSION(thread_ptr)                      __iar_dlib_perthread_deallocate
+ 263:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     thread_ptr -> tx_thread_iar_tls
+ 264:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_SPECIFIC_PRE_SCHEDULER_INITIALIZATION               __iar_dlib_perthread_access(0);
+ 265:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 266:ports/cortex_m4/gnu/inc/tx_port.h **** void    *_tx_iar_create_per_thread_tls_area(void);
+ 267:ports/cortex_m4/gnu/inc/tx_port.h **** void    _tx_iar_destroy_per_thread_tls_area(void *tls_ptr);
+ 268:ports/cortex_m4/gnu/inc/tx_port.h **** void    __iar_Initlocks(void);
+ 269:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 270:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_CREATE_EXTENSION(thread_ptr)                      thread_ptr -> tx_thread_iar_tls
+ 271:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_DELETE_EXTENSION(thread_ptr)                      do {_tx_iar_destroy_per_thread_
+ 272:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                         thread_ptr -> tx_thread_iar
+ 273:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_SPECIFIC_PRE_SCHEDULER_INITIALIZATION               do {__iar_Initlocks();} while(0
+ 274:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 275:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 276:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_CREATE_EXTENSION(thread_ptr)
+ 277:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_DELETE_EXTENSION(thread_ptr)
+ 278:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 279:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 280:ports/cortex_m4/gnu/inc/tx_port.h **** #if defined(__ARMVFP__) || defined(__ARM_PCS_VFP) || defined(__ARM_FP) || defined(__TARGET_FPU_VFP)
+ 281:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 282:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_MISRA_ENABLE
+ 283:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 284:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG  _tx_misra_control_get(void);
+ 285:ports/cortex_m4/gnu/inc/tx_port.h **** void   _tx_misra_control_set(ULONG value);
+ 286:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG  _tx_misra_fpccr_get(void);
+ 287:ports/cortex_m4/gnu/inc/tx_port.h **** void   _tx_misra_vfp_touch(void);
+ 288:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 289:ports/cortex_m4/gnu/inc/tx_port.h **** #else   /* TX_MISRA_ENABLE not defined */
+ 290:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 291:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define some helper functions (these are intrinsics in some compilers). */
+ 292:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __GNUC__ /* GCC and ARM Compiler 6 */
+ 293:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 294:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline ULONG __get_control_value(void)
+ 295:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 296:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG  control_value;
+ 297:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 298:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile (" MRS  %0,CONTROL ": "=r" (control_value) );
+ 299:ports/cortex_m4/gnu/inc/tx_port.h ****     return(control_value);
+ 300:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ARM GAS  /tmp/cczE1yIx.s 			page 9
+
+
+ 301:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 302:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline void __set_control_value(ULONG control_value)
+ 303:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 304:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile (" MSR  CONTROL,%0": : "r" (control_value): "memory" );
+ 305:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 306:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 307:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_VFP_TOUCH()  __asm__ volatile ("VMOV.F32 s0, s0");
+ 308:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 309:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__CC_ARM) /* ARM Compiler 5 */
+ 310:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 311:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) ULONG __get_control_value(void)
+ 312:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 313:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG  control_value;
+ 314:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 315:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm volatile ("MRS control_value,CONTROL");
+ 316:ports/cortex_m4/gnu/inc/tx_port.h ****     return(control_value);
+ 317:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 318:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 319:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) void __set_control_value(ULONG control_value)
+ 320:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 321:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MSR CONTROL,control_value");
+ 322:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 323:ports/cortex_m4/gnu/inc/tx_port.h **** /* Can't access VFP registers with inline asm, so define this in tx_thread_schedule.  */
+ 324:ports/cortex_m4/gnu/inc/tx_port.h **** void _tx_vfp_access(void);
+ 325:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_VFP_TOUCH()  _tx_vfp_access();
+ 326:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 327:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__ICCARM__)  /* IAR */
+ 328:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_VFP_TOUCH()  __asm__ volatile ("VMOV.F32 s0, s0");
+ 329:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* Helper functions for different compilers */
+ 330:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 331:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* TX_MISRA_ENABLE */
+ 332:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 333:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 334:ports/cortex_m4/gnu/inc/tx_port.h **** /* A completed thread falls into _thread_shell_entry and we can simply deactivate the FPU via CONTR
+ 335:ports/cortex_m4/gnu/inc/tx_port.h ****    in order to ensure no lazy stacking will occur. */
+ 336:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 337:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 338:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 339:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_COMPLETED_EXTENSION(thread_ptr)   {                                              
+ 340:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     ULONG  _tx_vfp_state;                          
+ 341:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_vfp_state =  __get_control_value();    
+ 342:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_vfp_state =  _tx_vfp_state & ~((ULONG) 
+ 343:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         __set_control_value(_tx_vfp_state);        
+ 344:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     }
+ 345:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 346:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 347:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_COMPLETED_EXTENSION(thread_ptr)   {                                              
+ 348:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     ULONG  _tx_vfp_state;                          
+ 349:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_vfp_state =  _tx_misra_control_get();  
+ 350:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_vfp_state =  _tx_vfp_state & ~((ULONG) 
+ 351:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_misra_control_set(_tx_vfp_state);      
+ 352:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     }
+ 353:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 354:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 355:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 356:ports/cortex_m4/gnu/inc/tx_port.h **** /* A thread can be terminated by another thread, so we first check if it's self-terminating and not
+ 357:ports/cortex_m4/gnu/inc/tx_port.h ****    If so, deactivate the FPU via CONTROL.FPCA. Otherwise we are in an interrupt or another thread i
+ARM GAS  /tmp/cczE1yIx.s 			page 10
+
+
+ 358:ports/cortex_m4/gnu/inc/tx_port.h ****    this one, so if the FPCCR.LSPACT bit is set, we need to save the CONTROL.FPCA state, touch the F
+ 359:ports/cortex_m4/gnu/inc/tx_port.h ****    the lazy FPU save, then restore the CONTROL.FPCA state. */
+ 360:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 361:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 362:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 363:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_TERMINATED_EXTENSION(thread_ptr)  {                                              
+ 364:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     ULONG  _tx_system_state;                       
+ 365:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_system_state =  TX_THREAD_GET_SYSTEM_ST
+ 366:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         if ((_tx_system_state == ((ULONG) 0)) && ((
+ 367:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         {                                          
+ 368:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         ULONG  _tx_vfp_state;                      
+ 369:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_vfp_state =  __get_control_value();
+ 370:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_vfp_state =  _tx_vfp_state & ~((ULO
+ 371:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             __set_control_value(_tx_vfp_state);    
+ 372:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         }                                          
+ 373:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         else                                       
+ 374:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         {                                          
+ 375:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         ULONG  _tx_fpccr;                          
+ 376:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_fpccr =  *((volatile ULONG *) 0xE00
+ 377:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_fpccr =  _tx_fpccr & ((ULONG) 0x01)
+ 378:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             if (_tx_fpccr == ((ULONG) 0x01))       
+ 379:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             {                                      
+ 380:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             ULONG _tx_vfp_state;                   
+ 381:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_vfp_state = __get_control_value
+ 382:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_vfp_state =  _tx_vfp_state & ((
+ 383:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 TX_VFP_TOUCH();                    
+ 384:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 if (_tx_vfp_state == ((ULONG) 0))  
+ 385:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 {                                  
+ 386:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_vfp_state =  __get_control_
+ 387:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_vfp_state =  _tx_vfp_state 
+ 388:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     __set_control_value(_tx_vfp_sta
+ 389:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 }                                  
+ 390:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             }                                      
+ 391:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         }                                          
+ 392:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     }
+ 393:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 394:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 395:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_TERMINATED_EXTENSION(thread_ptr)  {                                              
+ 396:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     ULONG  _tx_system_state;                       
+ 397:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_system_state =  TX_THREAD_GET_SYSTEM_ST
+ 398:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         if ((_tx_system_state == ((ULONG) 0)) && ((
+ 399:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         {                                          
+ 400:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         ULONG  _tx_vfp_state;                      
+ 401:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_vfp_state =  _tx_misra_control_get(
+ 402:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_vfp_state =  _tx_vfp_state & ~((ULO
+ 403:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_misra_control_set(_tx_vfp_state);  
+ 404:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         }                                          
+ 405:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         else                                       
+ 406:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         {                                          
+ 407:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         ULONG  _tx_fpccr;                          
+ 408:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_fpccr =  _tx_misra_fpccr_get();    
+ 409:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_fpccr =  _tx_fpccr & ((ULONG) 0x01)
+ 410:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             if (_tx_fpccr == ((ULONG) 0x01))       
+ 411:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             {                                      
+ 412:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             ULONG _tx_vfp_state;                   
+ 413:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_vfp_state = _tx_misra_control_g
+ 414:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_vfp_state =  _tx_vfp_state & ((
+ARM GAS  /tmp/cczE1yIx.s 			page 11
+
+
+ 415:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_misra_vfp_touch();             
+ 416:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 if (_tx_vfp_state == ((ULONG) 0))  
+ 417:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 {                                  
+ 418:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_vfp_state =  _tx_misra_cont
+ 419:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_vfp_state =  _tx_vfp_state 
+ 420:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_misra_control_set(_tx_vfp_s
+ 421:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 }                                  
+ 422:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             }                                      
+ 423:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         }                                          
+ 424:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     }
+ 425:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 426:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 427:ports/cortex_m4/gnu/inc/tx_port.h **** #else   /* No VFP in use */
+ 428:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 429:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_COMPLETED_EXTENSION(thread_ptr)
+ 430:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_TERMINATED_EXTENSION(thread_ptr)
+ 431:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 432:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* defined(__ARMVFP__) || defined(__ARM_PCS_VFP) || defined(__ARM_FP) || defined(__TARGET_F
+ 433:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 434:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 435:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the ThreadX object creation extensions for the remaining objects.  */
+ 436:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 437:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BLOCK_POOL_CREATE_EXTENSION(pool_ptr)
+ 438:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BYTE_POOL_CREATE_EXTENSION(pool_ptr)
+ 439:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_EVENT_FLAGS_GROUP_CREATE_EXTENSION(group_ptr)
+ 440:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MUTEX_CREATE_EXTENSION(mutex_ptr)
+ 441:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_QUEUE_CREATE_EXTENSION(queue_ptr)
+ 442:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_SEMAPHORE_CREATE_EXTENSION(semaphore_ptr)
+ 443:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_CREATE_EXTENSION(timer_ptr)
+ 444:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 445:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 446:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the ThreadX object deletion extensions for the remaining objects.  */
+ 447:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 448:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BLOCK_POOL_DELETE_EXTENSION(pool_ptr)
+ 449:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BYTE_POOL_DELETE_EXTENSION(pool_ptr)
+ 450:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_EVENT_FLAGS_GROUP_DELETE_EXTENSION(group_ptr)
+ 451:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MUTEX_DELETE_EXTENSION(mutex_ptr)
+ 452:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_QUEUE_DELETE_EXTENSION(queue_ptr)
+ 453:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_SEMAPHORE_DELETE_EXTENSION(semaphore_ptr)
+ 454:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_DELETE_EXTENSION(timer_ptr)
+ 455:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 456:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 457:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the get system state macro.  */
+ 458:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 459:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_THREAD_GET_SYSTEM_STATE
+ 460:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 461:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 462:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __CC_ARM /* ARM Compiler 5 */
+ 463:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 464:ports/cortex_m4/gnu/inc/tx_port.h **** register unsigned int _ipsr __asm("ipsr");
+ 465:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_GET_SYSTEM_STATE()        (_tx_thread_system_state | _ipsr)
+ 466:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 467:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__GNUC__) /* GCC and ARM Compiler 6 */
+ 468:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 469:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline unsigned int __get_ipsr_value(void)
+ 470:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 471:ports/cortex_m4/gnu/inc/tx_port.h **** unsigned int  ipsr_value;
+ARM GAS  /tmp/cczE1yIx.s 			page 12
+
+
+ 472:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile (" MRS  %0,IPSR ": "=r" (ipsr_value) );
+ 473:ports/cortex_m4/gnu/inc/tx_port.h ****     return(ipsr_value);
+ 474:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 475:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 476:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_GET_SYSTEM_STATE()        (_tx_thread_system_state | __get_ipsr_value())
+ 477:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 478:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__ICCARM__)   /* IAR */
+ 479:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 480:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_GET_SYSTEM_STATE()        (_tx_thread_system_state | __get_IPSR())
+ 481:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 482:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* TX_THREAD_GET_SYSTEM_STATE for different compilers */
+ 483:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 484:ports/cortex_m4/gnu/inc/tx_port.h **** #else   /* TX_MISRA_ENABLE is defined, use MISRA function. */
+ 485:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG   _tx_misra_ipsr_get(VOID);
+ 486:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_GET_SYSTEM_STATE()        (_tx_thread_system_state | _tx_misra_ipsr_get())
+ 487:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* TX_MISRA_ENABLE */
+ 488:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* TX_THREAD_GET_SYSTEM_STATE */
+ 489:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 490:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 491:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the check for whether or not to call the _tx_thread_system_return function.  A non-zero v
+ 492:ports/cortex_m4/gnu/inc/tx_port.h ****    indicates that _tx_thread_system_return should not be called. This overrides the definition in t
+ 493:ports/cortex_m4/gnu/inc/tx_port.h ****    for Cortex-M since so we don't waste time checking the _tx_thread_system_state variable that is 
+ 494:ports/cortex_m4/gnu/inc/tx_port.h ****    zero after initialization for Cortex-M ports. */
+ 495:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 496:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_THREAD_SYSTEM_RETURN_CHECK
+ 497:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_SYSTEM_RETURN_CHECK(c)    (c) = ((ULONG) _tx_thread_preempt_disable);
+ 498:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 499:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 500:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the macro to ensure _tx_thread_preempt_disable is set early in initialization in order to
+ 501:ports/cortex_m4/gnu/inc/tx_port.h ****    prevent early scheduling on Cortex-M parts.  */
+ 502:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 503:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_SPECIFIC_POST_INITIALIZATION    _tx_thread_preempt_disable++;
+ 504:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 505:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 506:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 507:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 508:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_DISABLE_INLINE
+ 509:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 510:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the TX_LOWEST_SET_BIT_CALCULATE macro for each compiler. */
+ 511:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __ICCARM__       /* IAR Compiler */
+ 512:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_LOWEST_SET_BIT_CALCULATE(m, b)       (b) = (UINT) __CLZ(__RBIT((m)));
+ 513:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__CC_ARM) /* AC5 Compiler */
+ 514:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_LOWEST_SET_BIT_CALCULATE(m, b)       (b) = (UINT) __clz(__rbit((m)));
+ 515:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__GNUC__) /* GCC and AC6 Compiler */
+ 516:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_LOWEST_SET_BIT_CALCULATE(m, b)       __asm__ volatile (" RBIT %0,%1 ": "=r" (m) : "r" (m
+ 517:ports/cortex_m4/gnu/inc/tx_port.h ****                                                 __asm__ volatile (" CLZ  %0,%1 ": "=r" (b) : "r" (m
+ 518:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 519:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 520:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 521:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 522:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the interrupt disable/restore macros for each compiler. */
+ 523:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 524:ports/cortex_m4/gnu/inc/tx_port.h **** #if defined(__GNUC__) || defined(__ICCARM__)
+ 525:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 526:ports/cortex_m4/gnu/inc/tx_port.h **** /*** GCC/AC6 and IAR ***/
+ 527:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 528:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline unsigned int __get_interrupt_posture(void)
+ARM GAS  /tmp/cczE1yIx.s 			page 13
+
+
+ 529:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 530:ports/cortex_m4/gnu/inc/tx_port.h **** unsigned int posture;
+ 531:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 532:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MRS  %0, BASEPRI ": "=r" (posture));
+ 533:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 534:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MRS  %0, PRIMASK ": "=r" (posture));
+ 535:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 536:ports/cortex_m4/gnu/inc/tx_port.h ****     return(posture);
+ 537:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 538:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 539:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 540:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline void __set_basepri_value(unsigned int basepri_valu
+ 541:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 542:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MSR  BASEPRI,%0 ": : "r" (basepri_value));
+ 543:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 544:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 545:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline void __enable_interrupts(void)
+ 546:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 547:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("CPSIE  i": : : "memory");
+ 548:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 549:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 550:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline void __restore_interrupt(unsigned int int_posture)
+ 552:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 553:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 554:ports/cortex_m4/gnu/inc/tx_port.h ****     __set_basepri_value(int_posture);
+ 555:ports/cortex_m4/gnu/inc/tx_port.h ****     //__asm__ volatile ("MSR  BASEPRI,%0": : "r" (int_posture): "memory");
+ 556:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 557:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MSR  PRIMASK,%0": : "r" (int_posture): "memory");
+ 558:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 559:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 560:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 561:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline unsigned int __disable_interrupts(void)
+  54              		.loc 2 561 63 view .LVU11
+  55              	.LBB41:
+ 562:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 563:ports/cortex_m4/gnu/inc/tx_port.h **** unsigned int int_posture;
+  56              		.loc 2 563 1 view .LVU12
+ 564:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 565:ports/cortex_m4/gnu/inc/tx_port.h ****     int_posture = __get_interrupt_posture();
+  57              		.loc 2 565 5 view .LVU13
+  58              	.LBB42:
+  59              	.LBI42:
+ 528:ports/cortex_m4/gnu/inc/tx_port.h **** {
+  60              		.loc 2 528 63 view .LVU14
+  61              	.LBB43:
+ 530:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+  62              		.loc 2 530 1 view .LVU15
+ 534:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  63              		.loc 2 534 5 view .LVU16
+  64              		.syntax unified
+  65              	@ 534 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+  66 0004 EFF31085 		MRS  r5, PRIMASK 
+  67              	@ 0 "" 2
+  68              	.LVL1:
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+  69              		.loc 2 536 5 view .LVU17
+ARM GAS  /tmp/cczE1yIx.s 			page 14
+
+
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+  70              		.loc 2 536 5 is_stmt 0 view .LVU18
+  71              		.thumb
+  72              		.syntax unified
+  73              	.LBE43:
+  74              	.LBE42:
+ 566:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 567:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 568:ports/cortex_m4/gnu/inc/tx_port.h ****     __set_basepri_value(TX_PORT_BASEPRI);
+ 569:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 570:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("CPSID i" : : : "memory");
+  75              		.loc 2 570 5 is_stmt 1 view .LVU19
+  76              		.syntax unified
+  77              	@ 570 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+  78 0008 72B6     		CPSID i
+  79              	@ 0 "" 2
+ 571:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 572:ports/cortex_m4/gnu/inc/tx_port.h ****     return(int_posture);
+  80              		.loc 2 572 5 view .LVU20
+  81              	.LVL2:
+  82              		.loc 2 572 5 is_stmt 0 view .LVU21
+  83              		.thumb
+  84              		.syntax unified
+  85              	.LBE41:
+  86              	.LBE40:
+ 105:common/src/tx_thread_system_resume.c **** 
+ 106:common/src/tx_thread_system_resume.c **** #ifndef TX_NO_TIMER
+ 107:common/src/tx_thread_system_resume.c **** 
+ 108:common/src/tx_thread_system_resume.c ****     /* Deactivate the timeout timer if necessary.  */
+ 109:common/src/tx_thread_system_resume.c ****     if (thread_ptr -> tx_thread_timer.tx_timer_internal_list_head != TX_NULL)
+  87              		.loc 1 109 5 is_stmt 1 view .LVU22
+  88              		.loc 1 109 38 is_stmt 0 view .LVU23
+  89 000a 436E     		ldr	r3, [r0, #100]
+  90              		.loc 1 109 8 view .LVU24
+  91 000c DBB1     		cbz	r3, .L2
+ 110:common/src/tx_thread_system_resume.c ****     {
+ 111:common/src/tx_thread_system_resume.c **** 
+ 112:common/src/tx_thread_system_resume.c ****         /* Deactivate the thread's timeout timer.  */
+ 113:common/src/tx_thread_system_resume.c ****         _tx_timer_system_deactivate(&(thread_ptr -> tx_thread_timer));
+  92              		.loc 1 113 9 is_stmt 1 view .LVU25
+  93 000e 4C30     		adds	r0, r0, #76
+  94              	.LVL3:
+  95              		.loc 1 113 9 is_stmt 0 view .LVU26
+  96 0010 FFF7FEFF 		bl	_tx_timer_system_deactivate
+  97              	.LVL4:
+  98              	.L3:
+ 114:common/src/tx_thread_system_resume.c ****     }
+ 115:common/src/tx_thread_system_resume.c ****     else
+ 116:common/src/tx_thread_system_resume.c ****     {
+ 117:common/src/tx_thread_system_resume.c **** 
+ 118:common/src/tx_thread_system_resume.c ****         /* Clear the remaining time to ensure timer doesn't get activated.  */
+ 119:common/src/tx_thread_system_resume.c ****         thread_ptr -> tx_thread_timer.tx_timer_internal_remaining_ticks =  ((ULONG) 0);
+ 120:common/src/tx_thread_system_resume.c ****     }
+ 121:common/src/tx_thread_system_resume.c **** #endif
+ 122:common/src/tx_thread_system_resume.c **** 
+ 123:common/src/tx_thread_system_resume.c **** #ifdef TX_ENABLE_EVENT_TRACE
+ 124:common/src/tx_thread_system_resume.c **** 
+ARM GAS  /tmp/cczE1yIx.s 			page 15
+
+
+ 125:common/src/tx_thread_system_resume.c ****     /* If trace is enabled, save the current event pointer.  */
+ 126:common/src/tx_thread_system_resume.c ****     entry_ptr =  _tx_trace_buffer_current_ptr;
+ 127:common/src/tx_thread_system_resume.c **** #endif
+ 128:common/src/tx_thread_system_resume.c **** 
+ 129:common/src/tx_thread_system_resume.c ****     /* Log the thread status change.  */
+ 130:common/src/tx_thread_system_resume.c ****     TX_TRACE_IN_LINE_INSERT(TX_TRACE_THREAD_RESUME, thread_ptr, thread_ptr -> tx_thread_state, TX_P
+ 131:common/src/tx_thread_system_resume.c **** 
+ 132:common/src/tx_thread_system_resume.c **** #ifdef TX_ENABLE_EVENT_TRACE
+ 133:common/src/tx_thread_system_resume.c **** 
+ 134:common/src/tx_thread_system_resume.c ****     /* Save the time stamp for later comparison to verify that
+ 135:common/src/tx_thread_system_resume.c ****        the event hasn't been overwritten by the time we have
+ 136:common/src/tx_thread_system_resume.c ****        computed the next thread to execute.  */
+ 137:common/src/tx_thread_system_resume.c ****     if (entry_ptr != TX_NULL)
+ 138:common/src/tx_thread_system_resume.c ****     {
+ 139:common/src/tx_thread_system_resume.c **** 
+ 140:common/src/tx_thread_system_resume.c ****         /* Save time stamp.  */
+ 141:common/src/tx_thread_system_resume.c ****         time_stamp =  entry_ptr -> tx_trace_buffer_entry_time_stamp;
+ 142:common/src/tx_thread_system_resume.c ****     }
+ 143:common/src/tx_thread_system_resume.c **** #endif
+ 144:common/src/tx_thread_system_resume.c **** 
+ 145:common/src/tx_thread_system_resume.c ****     /* Decrease the preempt disabled count.  */
+ 146:common/src/tx_thread_system_resume.c ****     _tx_thread_preempt_disable--;
+  99              		.loc 1 146 5 is_stmt 1 view .LVU27
+ 100              		.loc 1 146 31 is_stmt 0 view .LVU28
+ 101 0014 404A     		ldr	r2, .L16
+ 102 0016 1368     		ldr	r3, [r2]
+ 103 0018 013B     		subs	r3, r3, #1
+ 104 001a 1360     		str	r3, [r2]
+ 147:common/src/tx_thread_system_resume.c **** 
+ 148:common/src/tx_thread_system_resume.c ****     /* Determine if the thread is in the process of suspending.  If so, the thread
+ 149:common/src/tx_thread_system_resume.c ****        control block is already on the linked list so nothing needs to be done.  */
+ 150:common/src/tx_thread_system_resume.c ****     if (thread_ptr -> tx_thread_suspending == TX_FALSE)
+ 105              		.loc 1 150 5 is_stmt 1 view .LVU29
+ 106              		.loc 1 150 20 is_stmt 0 view .LVU30
+ 107 001c A36B     		ldr	r3, [r4, #56]
+ 108              		.loc 1 150 8 view .LVU31
+ 109 001e 002B     		cmp	r3, #0
+ 110 0020 6BD1     		bne	.L4
+ 151:common/src/tx_thread_system_resume.c ****     {
+ 152:common/src/tx_thread_system_resume.c **** 
+ 153:common/src/tx_thread_system_resume.c ****         /* Thread is not in the process of suspending. Now check to make sure the thread
+ 154:common/src/tx_thread_system_resume.c ****            has not already been resumed.  */
+ 155:common/src/tx_thread_system_resume.c ****         if (thread_ptr -> tx_thread_state != TX_READY)
+ 111              		.loc 1 155 9 is_stmt 1 view .LVU32
+ 112              		.loc 1 155 24 is_stmt 0 view .LVU33
+ 113 0022 236B     		ldr	r3, [r4, #48]
+ 114              		.loc 1 155 12 view .LVU34
+ 115 0024 002B     		cmp	r3, #0
+ 116 0026 4ED0     		beq	.L5
+ 156:common/src/tx_thread_system_resume.c ****         {
+ 157:common/src/tx_thread_system_resume.c **** 
+ 158:common/src/tx_thread_system_resume.c ****             /* No, now check to see if the delayed suspension flag is set.  */
+ 159:common/src/tx_thread_system_resume.c ****             if (thread_ptr -> tx_thread_delayed_suspend == TX_FALSE)
+ 117              		.loc 1 159 13 is_stmt 1 view .LVU35
+ 118              		.loc 1 159 28 is_stmt 0 view .LVU36
+ 119 0028 636B     		ldr	r3, [r4, #52]
+ 120              		.loc 1 159 16 view .LVU37
+ARM GAS  /tmp/cczE1yIx.s 			page 16
+
+
+ 121 002a 002B     		cmp	r3, #0
+ 122 002c 47D1     		bne	.L6
+ 160:common/src/tx_thread_system_resume.c ****             {
+ 161:common/src/tx_thread_system_resume.c **** 
+ 162:common/src/tx_thread_system_resume.c ****                 /* Resume the thread!  */
+ 163:common/src/tx_thread_system_resume.c **** 
+ 164:common/src/tx_thread_system_resume.c ****                 /* Make this thread ready.  */
+ 165:common/src/tx_thread_system_resume.c **** 
+ 166:common/src/tx_thread_system_resume.c ****                 /* Change the state to ready.  */
+ 167:common/src/tx_thread_system_resume.c ****                 thread_ptr -> tx_thread_state =  TX_READY;
+ 123              		.loc 1 167 17 is_stmt 1 view .LVU38
+ 124              		.loc 1 167 47 is_stmt 0 view .LVU39
+ 125 002e 2363     		str	r3, [r4, #48]
+ 168:common/src/tx_thread_system_resume.c **** 
+ 169:common/src/tx_thread_system_resume.c ****                 /* Pickup priority of thread.  */
+ 170:common/src/tx_thread_system_resume.c ****                 priority =  thread_ptr -> tx_thread_priority;
+ 126              		.loc 1 170 17 is_stmt 1 view .LVU40
+ 127              		.loc 1 170 26 is_stmt 0 view .LVU41
+ 128 0030 E26A     		ldr	r2, [r4, #44]
+ 129              	.LVL5:
+ 171:common/src/tx_thread_system_resume.c **** 
+ 172:common/src/tx_thread_system_resume.c ****                 /* Thread state change.  */
+ 173:common/src/tx_thread_system_resume.c ****                 TX_THREAD_STATE_CHANGE(thread_ptr, TX_READY)
+ 174:common/src/tx_thread_system_resume.c **** 
+ 175:common/src/tx_thread_system_resume.c ****                 /* Log the thread status change.  */
+ 176:common/src/tx_thread_system_resume.c ****                 TX_EL_THREAD_STATUS_CHANGE_INSERT(thread_ptr, TX_READY)
+ 177:common/src/tx_thread_system_resume.c **** 
+ 178:common/src/tx_thread_system_resume.c **** #ifdef TX_THREAD_ENABLE_PERFORMANCE_INFO
+ 179:common/src/tx_thread_system_resume.c **** 
+ 180:common/src/tx_thread_system_resume.c ****                 /* Increment the total number of thread resumptions.  */
+ 181:common/src/tx_thread_system_resume.c ****                 _tx_thread_performance_resume_count++;
+ 182:common/src/tx_thread_system_resume.c **** 
+ 183:common/src/tx_thread_system_resume.c ****                 /* Increment this thread's resume count.  */
+ 184:common/src/tx_thread_system_resume.c ****                 thread_ptr -> tx_thread_performance_resume_count++;
+ 185:common/src/tx_thread_system_resume.c **** #endif
+ 186:common/src/tx_thread_system_resume.c **** 
+ 187:common/src/tx_thread_system_resume.c ****                 /* Determine if there are other threads at this priority that are
+ 188:common/src/tx_thread_system_resume.c ****                    ready.  */
+ 189:common/src/tx_thread_system_resume.c ****                 head_ptr =  _tx_thread_priority_list[priority];
+ 130              		.loc 1 189 17 is_stmt 1 view .LVU42
+ 131              		.loc 1 189 26 is_stmt 0 view .LVU43
+ 132 0032 3A4B     		ldr	r3, .L16+4
+ 133 0034 53F82230 		ldr	r3, [r3, r2, lsl #2]
+ 134              	.LVL6:
+ 190:common/src/tx_thread_system_resume.c ****                 if (head_ptr == TX_NULL)
+ 135              		.loc 1 190 17 is_stmt 1 view .LVU44
+ 136              		.loc 1 190 20 is_stmt 0 view .LVU45
+ 137 0038 43B1     		cbz	r3, .L14
+ 191:common/src/tx_thread_system_resume.c ****                 {
+ 192:common/src/tx_thread_system_resume.c **** 
+ 193:common/src/tx_thread_system_resume.c ****                     /* First thread at this priority ready.  Add to the front of the list.  */
+ 194:common/src/tx_thread_system_resume.c ****                     _tx_thread_priority_list[priority] =       thread_ptr;
+ 195:common/src/tx_thread_system_resume.c ****                     thread_ptr -> tx_thread_ready_next =       thread_ptr;
+ 196:common/src/tx_thread_system_resume.c ****                     thread_ptr -> tx_thread_ready_previous =   thread_ptr;
+ 197:common/src/tx_thread_system_resume.c **** 
+ 198:common/src/tx_thread_system_resume.c **** #if TX_MAX_PRIORITIES > 32
+ 199:common/src/tx_thread_system_resume.c **** 
+ARM GAS  /tmp/cczE1yIx.s 			page 17
+
+
+ 200:common/src/tx_thread_system_resume.c ****                     /* Calculate the index into the bit map array.  */
+ 201:common/src/tx_thread_system_resume.c ****                     map_index =  priority/((UINT) 32);
+ 202:common/src/tx_thread_system_resume.c **** 
+ 203:common/src/tx_thread_system_resume.c ****                     /* Set the active bit to remember that the priority map has something set.  */
+ 204:common/src/tx_thread_system_resume.c ****                     TX_DIV32_BIT_SET(priority, priority_bit)
+ 205:common/src/tx_thread_system_resume.c ****                     _tx_thread_priority_map_active =  _tx_thread_priority_map_active | priority_bit
+ 206:common/src/tx_thread_system_resume.c **** #endif
+ 207:common/src/tx_thread_system_resume.c **** 
+ 208:common/src/tx_thread_system_resume.c ****                     /* Or in the thread's priority bit.  */
+ 209:common/src/tx_thread_system_resume.c ****                     TX_MOD32_BIT_SET(priority, priority_bit)
+ 210:common/src/tx_thread_system_resume.c ****                     _tx_thread_priority_maps[MAP_INDEX] =  _tx_thread_priority_maps[MAP_INDEX] | pr
+ 211:common/src/tx_thread_system_resume.c **** 
+ 212:common/src/tx_thread_system_resume.c ****                     /* Determine if this newly ready thread is the highest priority.  */
+ 213:common/src/tx_thread_system_resume.c ****                     if (priority < _tx_thread_highest_priority)
+ 214:common/src/tx_thread_system_resume.c ****                     {
+ 215:common/src/tx_thread_system_resume.c **** 
+ 216:common/src/tx_thread_system_resume.c ****                         /* A new highest priority thread is present. */
+ 217:common/src/tx_thread_system_resume.c **** 
+ 218:common/src/tx_thread_system_resume.c ****                         /* Update the highest priority variable.  */
+ 219:common/src/tx_thread_system_resume.c ****                         _tx_thread_highest_priority =  priority;
+ 220:common/src/tx_thread_system_resume.c **** 
+ 221:common/src/tx_thread_system_resume.c ****                         /* Pickup the execute pointer. Since it is going to be referenced multiple
+ 222:common/src/tx_thread_system_resume.c ****                            times, it is placed in a local variable.  */
+ 223:common/src/tx_thread_system_resume.c ****                         execute_ptr =  _tx_thread_execute_ptr;
+ 224:common/src/tx_thread_system_resume.c **** 
+ 225:common/src/tx_thread_system_resume.c ****                         /* Determine if no thread is currently executing.  */
+ 226:common/src/tx_thread_system_resume.c ****                         if (execute_ptr == TX_NULL)
+ 227:common/src/tx_thread_system_resume.c ****                         {
+ 228:common/src/tx_thread_system_resume.c **** 
+ 229:common/src/tx_thread_system_resume.c ****                             /* Simply setup the execute pointer.  */
+ 230:common/src/tx_thread_system_resume.c ****                             _tx_thread_execute_ptr =  thread_ptr;
+ 231:common/src/tx_thread_system_resume.c ****                         }
+ 232:common/src/tx_thread_system_resume.c ****                         else
+ 233:common/src/tx_thread_system_resume.c ****                         {
+ 234:common/src/tx_thread_system_resume.c **** 
+ 235:common/src/tx_thread_system_resume.c ****                             /* Another thread has been scheduled for execution.  */
+ 236:common/src/tx_thread_system_resume.c **** 
+ 237:common/src/tx_thread_system_resume.c ****                             /* Check to see if this is a higher priority thread and determine if pr
+ 238:common/src/tx_thread_system_resume.c ****                             if (priority < execute_ptr -> tx_thread_preempt_threshold)
+ 239:common/src/tx_thread_system_resume.c ****                             {
+ 240:common/src/tx_thread_system_resume.c **** 
+ 241:common/src/tx_thread_system_resume.c **** #ifndef TX_DISABLE_PREEMPTION_THRESHOLD
+ 242:common/src/tx_thread_system_resume.c **** 
+ 243:common/src/tx_thread_system_resume.c ****                                 /* Determine if the preempted thread had preemption-threshold set. 
+ 244:common/src/tx_thread_system_resume.c ****                                 if (execute_ptr -> tx_thread_preempt_threshold != execute_ptr -> tx
+ 245:common/src/tx_thread_system_resume.c ****                                 {
+ 246:common/src/tx_thread_system_resume.c **** 
+ 247:common/src/tx_thread_system_resume.c **** #if TX_MAX_PRIORITIES > 32
+ 248:common/src/tx_thread_system_resume.c **** 
+ 249:common/src/tx_thread_system_resume.c ****                                     /* Calculate the index into the bit map array.  */
+ 250:common/src/tx_thread_system_resume.c ****                                     map_index =  (execute_ptr -> tx_thread_priority)/((UINT) 32);
+ 251:common/src/tx_thread_system_resume.c **** 
+ 252:common/src/tx_thread_system_resume.c ****                                     /* Set the active bit to remember that the preempt map has some
+ 253:common/src/tx_thread_system_resume.c ****                                     TX_DIV32_BIT_SET(execute_ptr -> tx_thread_priority, priority_bi
+ 254:common/src/tx_thread_system_resume.c ****                                     _tx_thread_preempted_map_active =  _tx_thread_preempted_map_act
+ 255:common/src/tx_thread_system_resume.c **** #endif
+ 256:common/src/tx_thread_system_resume.c **** 
+ARM GAS  /tmp/cczE1yIx.s 			page 18
+
+
+ 257:common/src/tx_thread_system_resume.c ****                                     /* Remember that this thread was preempted by a thread above th
+ 258:common/src/tx_thread_system_resume.c ****                                     TX_MOD32_BIT_SET(execute_ptr -> tx_thread_priority, priority_bi
+ 259:common/src/tx_thread_system_resume.c ****                                     _tx_thread_preempted_maps[MAP_INDEX] =  _tx_thread_preempted_ma
+ 260:common/src/tx_thread_system_resume.c ****                                 }
+ 261:common/src/tx_thread_system_resume.c **** #endif
+ 262:common/src/tx_thread_system_resume.c **** 
+ 263:common/src/tx_thread_system_resume.c **** #ifdef TX_THREAD_ENABLE_PERFORMANCE_INFO
+ 264:common/src/tx_thread_system_resume.c **** 
+ 265:common/src/tx_thread_system_resume.c ****                                 /* Determine if the caller is an interrupt or from a thread.  */
+ 266:common/src/tx_thread_system_resume.c ****                                 if (TX_THREAD_GET_SYSTEM_STATE() == ((ULONG) 0))
+ 267:common/src/tx_thread_system_resume.c ****                                 {
+ 268:common/src/tx_thread_system_resume.c **** 
+ 269:common/src/tx_thread_system_resume.c ****                                     /* Caller is a thread, so this is a solicited preemption.  */
+ 270:common/src/tx_thread_system_resume.c ****                                     _tx_thread_performance_solicited_preemption_count++;
+ 271:common/src/tx_thread_system_resume.c **** 
+ 272:common/src/tx_thread_system_resume.c ****                                     /* Increment the thread's solicited preemption counter.  */
+ 273:common/src/tx_thread_system_resume.c ****                                     execute_ptr -> tx_thread_performance_solicited_preemption_count
+ 274:common/src/tx_thread_system_resume.c ****                                 }
+ 275:common/src/tx_thread_system_resume.c ****                                 else
+ 276:common/src/tx_thread_system_resume.c ****                                 {
+ 277:common/src/tx_thread_system_resume.c **** 
+ 278:common/src/tx_thread_system_resume.c ****                                     if (TX_THREAD_GET_SYSTEM_STATE() < TX_INITIALIZE_IN_PROGRESS)
+ 279:common/src/tx_thread_system_resume.c ****                                     {
+ 280:common/src/tx_thread_system_resume.c **** 
+ 281:common/src/tx_thread_system_resume.c ****                                         /* Caller is an interrupt, so this is an interrupt preempti
+ 282:common/src/tx_thread_system_resume.c ****                                         _tx_thread_performance_interrupt_preemption_count++;
+ 283:common/src/tx_thread_system_resume.c **** 
+ 284:common/src/tx_thread_system_resume.c ****                                         /* Increment the thread's interrupt preemption counter.  */
+ 285:common/src/tx_thread_system_resume.c ****                                         execute_ptr -> tx_thread_performance_interrupt_preemption_c
+ 286:common/src/tx_thread_system_resume.c ****                                     }
+ 287:common/src/tx_thread_system_resume.c ****                                 }
+ 288:common/src/tx_thread_system_resume.c **** 
+ 289:common/src/tx_thread_system_resume.c ****                                 /* Remember the thread that preempted this thread.  */
+ 290:common/src/tx_thread_system_resume.c ****                                 execute_ptr -> tx_thread_performance_last_preempting_thread =  thre
+ 291:common/src/tx_thread_system_resume.c **** 
+ 292:common/src/tx_thread_system_resume.c **** #endif
+ 293:common/src/tx_thread_system_resume.c **** 
+ 294:common/src/tx_thread_system_resume.c ****                                 /* Yes, modify the execute thread pointer.  */
+ 295:common/src/tx_thread_system_resume.c ****                                 _tx_thread_execute_ptr =  thread_ptr;
+ 296:common/src/tx_thread_system_resume.c **** 
+ 297:common/src/tx_thread_system_resume.c **** #ifndef TX_MISRA_ENABLE
+ 298:common/src/tx_thread_system_resume.c **** 
+ 299:common/src/tx_thread_system_resume.c ****                                 /* If MISRA is not-enabled, insert a preemption and return in-line 
+ 300:common/src/tx_thread_system_resume.c **** 
+ 301:common/src/tx_thread_system_resume.c **** #ifdef TX_THREAD_ENABLE_PERFORMANCE_INFO
+ 302:common/src/tx_thread_system_resume.c **** 
+ 303:common/src/tx_thread_system_resume.c ****                                 /* Is the execute pointer different?  */
+ 304:common/src/tx_thread_system_resume.c ****                                 if (_tx_thread_performance_execute_log[_tx_thread_performance__exec
+ 305:common/src/tx_thread_system_resume.c ****                                 {
+ 306:common/src/tx_thread_system_resume.c **** 
+ 307:common/src/tx_thread_system_resume.c ****                                     /* Move to next entry.  */
+ 308:common/src/tx_thread_system_resume.c ****                                     _tx_thread_performance__execute_log_index++;
+ 309:common/src/tx_thread_system_resume.c **** 
+ 310:common/src/tx_thread_system_resume.c ****                                     /* Check for wrap condition.  */
+ 311:common/src/tx_thread_system_resume.c ****                                     if (_tx_thread_performance__execute_log_index >= TX_THREAD_EXEC
+ 312:common/src/tx_thread_system_resume.c ****                                     {
+ 313:common/src/tx_thread_system_resume.c **** 
+ARM GAS  /tmp/cczE1yIx.s 			page 19
+
+
+ 314:common/src/tx_thread_system_resume.c ****                                         /* Set the index to the beginning.  */
+ 315:common/src/tx_thread_system_resume.c ****                                         _tx_thread_performance__execute_log_index =  ((UINT) 0);
+ 316:common/src/tx_thread_system_resume.c ****                                     }
+ 317:common/src/tx_thread_system_resume.c **** 
+ 318:common/src/tx_thread_system_resume.c ****                                     /* Log the new execute pointer.  */
+ 319:common/src/tx_thread_system_resume.c ****                                     _tx_thread_performance_execute_log[_tx_thread_performance__exec
+ 320:common/src/tx_thread_system_resume.c ****                                 }
+ 321:common/src/tx_thread_system_resume.c **** #endif
+ 322:common/src/tx_thread_system_resume.c **** 
+ 323:common/src/tx_thread_system_resume.c **** #ifdef TX_ENABLE_EVENT_TRACE
+ 324:common/src/tx_thread_system_resume.c **** 
+ 325:common/src/tx_thread_system_resume.c ****                                 /* Check that the event time stamp is unchanged.  A different
+ 326:common/src/tx_thread_system_resume.c ****                                    timestamp means that a later event wrote over the thread
+ 327:common/src/tx_thread_system_resume.c ****                                    resume event. In that case, do nothing here.  */
+ 328:common/src/tx_thread_system_resume.c ****                                 if (entry_ptr != TX_NULL)
+ 329:common/src/tx_thread_system_resume.c ****                                 {
+ 330:common/src/tx_thread_system_resume.c **** 
+ 331:common/src/tx_thread_system_resume.c ****                                     /* Is the timestamp the same?  */
+ 332:common/src/tx_thread_system_resume.c ****                                     if (time_stamp == entry_ptr -> tx_trace_buffer_entry_time_stamp
+ 333:common/src/tx_thread_system_resume.c ****                                     {
+ 334:common/src/tx_thread_system_resume.c **** 
+ 335:common/src/tx_thread_system_resume.c ****                                         /* Timestamp is the same, set the "next thread pointer" to 
+ 336:common/src/tx_thread_system_resume.c ****                                            be used by the trace analysis tool to show idle system c
+ 337:common/src/tx_thread_system_resume.c ****                                         entry_ptr -> tx_trace_buffer_entry_information_field_4 =  T
+ 338:common/src/tx_thread_system_resume.c ****                                     }
+ 339:common/src/tx_thread_system_resume.c ****                                 }
+ 340:common/src/tx_thread_system_resume.c **** #endif
+ 341:common/src/tx_thread_system_resume.c **** 
+ 342:common/src/tx_thread_system_resume.c ****                                 /* Restore interrupts.  */
+ 343:common/src/tx_thread_system_resume.c ****                                 TX_RESTORE
+ 344:common/src/tx_thread_system_resume.c **** 
+ 345:common/src/tx_thread_system_resume.c **** #ifdef TX_ENABLE_STACK_CHECKING
+ 346:common/src/tx_thread_system_resume.c **** 
+ 347:common/src/tx_thread_system_resume.c ****                                 /* Pickup the next execute pointer.  */
+ 348:common/src/tx_thread_system_resume.c ****                                 thread_ptr =  _tx_thread_execute_ptr;
+ 349:common/src/tx_thread_system_resume.c **** 
+ 350:common/src/tx_thread_system_resume.c ****                                 /* Check this thread's stack.  */
+ 351:common/src/tx_thread_system_resume.c ****                                 TX_THREAD_STACK_CHECK(thread_ptr)
+ 352:common/src/tx_thread_system_resume.c **** #endif
+ 353:common/src/tx_thread_system_resume.c **** 
+ 354:common/src/tx_thread_system_resume.c ****                                 /* Now determine if preemption should take place. This is only poss
+ 355:common/src/tx_thread_system_resume.c ****                                    not the same as the execute thread pointer AND the system state 
+ 356:common/src/tx_thread_system_resume.c ****                                 TX_THREAD_SYSTEM_RETURN_CHECK(combined_flags)
+ 357:common/src/tx_thread_system_resume.c ****                                 if (combined_flags == ((ULONG) 0))
+ 358:common/src/tx_thread_system_resume.c ****                                 {
+ 359:common/src/tx_thread_system_resume.c **** 
+ 360:common/src/tx_thread_system_resume.c **** #ifdef TX_THREAD_ENABLE_PERFORMANCE_INFO
+ 361:common/src/tx_thread_system_resume.c **** 
+ 362:common/src/tx_thread_system_resume.c ****                                     /* There is another thread ready to run and will be scheduled u
+ 363:common/src/tx_thread_system_resume.c ****                                     _tx_thread_performance_non_idle_return_count++;
+ 364:common/src/tx_thread_system_resume.c **** #endif
+ 365:common/src/tx_thread_system_resume.c **** 
+ 366:common/src/tx_thread_system_resume.c ****                                     /* Preemption is needed - return to the system!  */
+ 367:common/src/tx_thread_system_resume.c ****                                     _tx_thread_system_return();
+ 368:common/src/tx_thread_system_resume.c ****                                 }
+ 369:common/src/tx_thread_system_resume.c **** 
+ 370:common/src/tx_thread_system_resume.c ****                                 /* Return in-line when MISRA is not enabled.  */
+ARM GAS  /tmp/cczE1yIx.s 			page 20
+
+
+ 371:common/src/tx_thread_system_resume.c ****                                 return;
+ 372:common/src/tx_thread_system_resume.c **** #endif
+ 373:common/src/tx_thread_system_resume.c ****                             }
+ 374:common/src/tx_thread_system_resume.c ****                         }
+ 375:common/src/tx_thread_system_resume.c ****                     }
+ 376:common/src/tx_thread_system_resume.c ****                 }
+ 377:common/src/tx_thread_system_resume.c ****                 else
+ 378:common/src/tx_thread_system_resume.c ****                 {
+ 379:common/src/tx_thread_system_resume.c **** 
+ 380:common/src/tx_thread_system_resume.c ****                     /* No, there are other threads at this priority already ready.  */
+ 381:common/src/tx_thread_system_resume.c **** 
+ 382:common/src/tx_thread_system_resume.c ****                     /* Just add this thread to the priority list.  */
+ 383:common/src/tx_thread_system_resume.c ****                     tail_ptr =                                 head_ptr -> tx_thread_ready_previous
+ 138              		.loc 1 383 21 is_stmt 1 view .LVU46
+ 139              		.loc 1 383 30 is_stmt 0 view .LVU47
+ 140 003a 5A6A     		ldr	r2, [r3, #36]
+ 141              	.LVL7:
+ 384:common/src/tx_thread_system_resume.c ****                     tail_ptr -> tx_thread_ready_next =         thread_ptr;
+ 142              		.loc 1 384 21 is_stmt 1 view .LVU48
+ 143              		.loc 1 384 54 is_stmt 0 view .LVU49
+ 144 003c 1462     		str	r4, [r2, #32]
+ 145              	.LVL8:
+ 385:common/src/tx_thread_system_resume.c ****                     head_ptr -> tx_thread_ready_previous =     thread_ptr;
+ 146              		.loc 1 385 21 is_stmt 1 view .LVU50
+ 147              		.loc 1 385 58 is_stmt 0 view .LVU51
+ 148 003e 5C62     		str	r4, [r3, #36]
+ 386:common/src/tx_thread_system_resume.c ****                     thread_ptr -> tx_thread_ready_previous =   tail_ptr;
+ 149              		.loc 1 386 21 is_stmt 1 view .LVU52
+ 150              		.loc 1 386 60 is_stmt 0 view .LVU53
+ 151 0040 6262     		str	r2, [r4, #36]
+ 387:common/src/tx_thread_system_resume.c ****                     thread_ptr -> tx_thread_ready_next =       head_ptr;
+ 152              		.loc 1 387 21 is_stmt 1 view .LVU54
+ 153              		.loc 1 387 56 is_stmt 0 view .LVU55
+ 154 0042 2362     		str	r3, [r4, #32]
+ 155 0044 3FE0     		b	.L5
+ 156              	.LVL9:
+ 157              	.L2:
+ 119:common/src/tx_thread_system_resume.c ****     }
+ 158              		.loc 1 119 9 is_stmt 1 view .LVU56
+ 119:common/src/tx_thread_system_resume.c ****     }
+ 159              		.loc 1 119 73 is_stmt 0 view .LVU57
+ 160 0046 0023     		movs	r3, #0
+ 161 0048 C364     		str	r3, [r0, #76]
+ 162 004a E3E7     		b	.L3
+ 163              	.LVL10:
+ 164              	.L14:
+ 194:common/src/tx_thread_system_resume.c ****                     thread_ptr -> tx_thread_ready_next =       thread_ptr;
+ 165              		.loc 1 194 21 is_stmt 1 view .LVU58
+ 194:common/src/tx_thread_system_resume.c ****                     thread_ptr -> tx_thread_ready_next =       thread_ptr;
+ 166              		.loc 1 194 56 is_stmt 0 view .LVU59
+ 167 004c 334B     		ldr	r3, .L16+4
+ 168              	.LVL11:
+ 194:common/src/tx_thread_system_resume.c ****                     thread_ptr -> tx_thread_ready_next =       thread_ptr;
+ 169              		.loc 1 194 56 view .LVU60
+ 170 004e 43F82240 		str	r4, [r3, r2, lsl #2]
+ 171              	.LVL12:
+ 195:common/src/tx_thread_system_resume.c ****                     thread_ptr -> tx_thread_ready_previous =   thread_ptr;
+ARM GAS  /tmp/cczE1yIx.s 			page 21
+
+
+ 172              		.loc 1 195 21 is_stmt 1 view .LVU61
+ 195:common/src/tx_thread_system_resume.c ****                     thread_ptr -> tx_thread_ready_previous =   thread_ptr;
+ 173              		.loc 1 195 56 is_stmt 0 view .LVU62
+ 174 0052 2462     		str	r4, [r4, #32]
+ 196:common/src/tx_thread_system_resume.c **** 
+ 175              		.loc 1 196 21 is_stmt 1 view .LVU63
+ 196:common/src/tx_thread_system_resume.c **** 
+ 176              		.loc 1 196 60 is_stmt 0 view .LVU64
+ 177 0054 6462     		str	r4, [r4, #36]
+ 209:common/src/tx_thread_system_resume.c ****                     _tx_thread_priority_maps[MAP_INDEX] =  _tx_thread_priority_maps[MAP_INDEX] | pr
+ 178              		.loc 1 209 21 is_stmt 1 view .LVU65
+ 179 0056 0121     		movs	r1, #1
+ 180 0058 9140     		lsls	r1, r1, r2
+ 181              	.LVL13:
+ 210:common/src/tx_thread_system_resume.c **** 
+ 182              		.loc 1 210 21 view .LVU66
+ 210:common/src/tx_thread_system_resume.c **** 
+ 183              		.loc 1 210 84 is_stmt 0 view .LVU67
+ 184 005a 3148     		ldr	r0, .L16+8
+ 185 005c 0368     		ldr	r3, [r0]
+ 210:common/src/tx_thread_system_resume.c **** 
+ 186              		.loc 1 210 96 view .LVU68
+ 187 005e 0B43     		orrs	r3, r3, r1
+ 210:common/src/tx_thread_system_resume.c **** 
+ 188              		.loc 1 210 57 view .LVU69
+ 189 0060 0360     		str	r3, [r0]
+ 213:common/src/tx_thread_system_resume.c ****                     {
+ 190              		.loc 1 213 21 is_stmt 1 view .LVU70
+ 213:common/src/tx_thread_system_resume.c ****                     {
+ 191              		.loc 1 213 34 is_stmt 0 view .LVU71
+ 192 0062 304B     		ldr	r3, .L16+12
+ 193 0064 1B68     		ldr	r3, [r3]
+ 213:common/src/tx_thread_system_resume.c ****                     {
+ 194              		.loc 1 213 24 view .LVU72
+ 195 0066 9342     		cmp	r3, r2
+ 196 0068 2DD9     		bls	.L5
+ 219:common/src/tx_thread_system_resume.c **** 
+ 197              		.loc 1 219 25 is_stmt 1 view .LVU73
+ 219:common/src/tx_thread_system_resume.c **** 
+ 198              		.loc 1 219 53 is_stmt 0 view .LVU74
+ 199 006a 2E4B     		ldr	r3, .L16+12
+ 200 006c 1A60     		str	r2, [r3]
+ 223:common/src/tx_thread_system_resume.c **** 
+ 201              		.loc 1 223 25 is_stmt 1 view .LVU75
+ 223:common/src/tx_thread_system_resume.c **** 
+ 202              		.loc 1 223 37 is_stmt 0 view .LVU76
+ 203 006e 2E4B     		ldr	r3, .L16+16
+ 204 0070 1B68     		ldr	r3, [r3]
+ 205              	.LVL14:
+ 226:common/src/tx_thread_system_resume.c ****                         {
+ 206              		.loc 1 226 25 is_stmt 1 view .LVU77
+ 226:common/src/tx_thread_system_resume.c ****                         {
+ 207              		.loc 1 226 28 is_stmt 0 view .LVU78
+ 208 0072 0BB3     		cbz	r3, .L15
+ 238:common/src/tx_thread_system_resume.c ****                             {
+ 209              		.loc 1 238 29 is_stmt 1 view .LVU79
+ 238:common/src/tx_thread_system_resume.c ****                             {
+ARM GAS  /tmp/cczE1yIx.s 			page 22
+
+
+ 210              		.loc 1 238 56 is_stmt 0 view .LVU80
+ 211 0074 D96B     		ldr	r1, [r3, #60]
+ 212              	.LVL15:
+ 238:common/src/tx_thread_system_resume.c ****                             {
+ 213              		.loc 1 238 32 view .LVU81
+ 214 0076 9142     		cmp	r1, r2
+ 215 0078 25D9     		bls	.L5
+ 244:common/src/tx_thread_system_resume.c ****                                 {
+ 216              		.loc 1 244 33 is_stmt 1 view .LVU82
+ 244:common/src/tx_thread_system_resume.c ****                                 {
+ 217              		.loc 1 244 95 is_stmt 0 view .LVU83
+ 218 007a DB6A     		ldr	r3, [r3, #44]
+ 219              	.LVL16:
+ 244:common/src/tx_thread_system_resume.c ****                                 {
+ 220              		.loc 1 244 36 view .LVU84
+ 221 007c 9942     		cmp	r1, r3
+ 222 007e 05D0     		beq	.L9
+ 258:common/src/tx_thread_system_resume.c ****                                     _tx_thread_preempted_maps[MAP_INDEX] =  _tx_thread_preempted_ma
+ 223              		.loc 1 258 37 is_stmt 1 view .LVU85
+ 224 0080 0122     		movs	r2, #1
+ 225              	.LVL17:
+ 258:common/src/tx_thread_system_resume.c ****                                     _tx_thread_preempted_maps[MAP_INDEX] =  _tx_thread_preempted_ma
+ 226              		.loc 1 258 37 is_stmt 0 view .LVU86
+ 227 0082 9A40     		lsls	r2, r2, r3
+ 228              	.LVL18:
+ 259:common/src/tx_thread_system_resume.c ****                                 }
+ 229              		.loc 1 259 37 is_stmt 1 view .LVU87
+ 259:common/src/tx_thread_system_resume.c ****                                 }
+ 230              		.loc 1 259 102 is_stmt 0 view .LVU88
+ 231 0084 2949     		ldr	r1, .L16+20
+ 232 0086 0B68     		ldr	r3, [r1]
+ 259:common/src/tx_thread_system_resume.c ****                                 }
+ 233              		.loc 1 259 114 view .LVU89
+ 234 0088 1343     		orrs	r3, r3, r2
+ 259:common/src/tx_thread_system_resume.c ****                                 }
+ 235              		.loc 1 259 74 view .LVU90
+ 236 008a 0B60     		str	r3, [r1]
+ 237              	.LVL19:
+ 238              	.L9:
+ 295:common/src/tx_thread_system_resume.c **** 
+ 239              		.loc 1 295 33 is_stmt 1 view .LVU91
+ 295:common/src/tx_thread_system_resume.c **** 
+ 240              		.loc 1 295 56 is_stmt 0 view .LVU92
+ 241 008c 264B     		ldr	r3, .L16+16
+ 242              	.LVL20:
+ 295:common/src/tx_thread_system_resume.c **** 
+ 243              		.loc 1 295 56 view .LVU93
+ 244 008e 1C60     		str	r4, [r3]
+ 245              	.LVL21:
+ 343:common/src/tx_thread_system_resume.c **** 
+ 246              		.loc 1 343 33 is_stmt 1 view .LVU94
+ 247              	.LBB44:
+ 248              	.LBI44:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 249              		.loc 2 551 55 view .LVU95
+ 250              	.LBB45:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ARM GAS  /tmp/cczE1yIx.s 			page 23
+
+
+ 251              		.loc 2 557 5 view .LVU96
+ 252              		.syntax unified
+ 253              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 254 0090 85F31088 		MSR  PRIMASK,r5
+ 255              	@ 0 "" 2
+ 256              	.LVL22:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 257              		.loc 2 557 5 is_stmt 0 view .LVU97
+ 258              		.thumb
+ 259              		.syntax unified
+ 260              	.LBE45:
+ 261              	.LBE44:
+ 356:common/src/tx_thread_system_resume.c ****                                 if (combined_flags == ((ULONG) 0))
+ 262              		.loc 1 356 33 is_stmt 1 view .LVU98
+ 263 0094 204B     		ldr	r3, .L16
+ 264 0096 1B68     		ldr	r3, [r3]
+ 265              	.LVL23:
+ 357:common/src/tx_thread_system_resume.c ****                                 {
+ 266              		.loc 1 357 33 view .LVU99
+ 357:common/src/tx_thread_system_resume.c ****                                 {
+ 267              		.loc 1 357 36 is_stmt 0 view .LVU100
+ 268 0098 73BB     		cbnz	r3, .L1
+ 367:common/src/tx_thread_system_resume.c ****                                 }
+ 269              		.loc 1 367 37 is_stmt 1 view .LVU101
+ 270              	.LBB46:
+ 271              	.LBI46:
+ 573:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 574:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 575:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline void _tx_thread_system_return_inline(void)
+ 272              		.loc 2 575 55 view .LVU102
+ 273              	.LBB47:
+ 576:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 577:ports/cortex_m4/gnu/inc/tx_port.h **** unsigned int interrupt_save;
+ 274              		.loc 2 577 1 view .LVU103
+ 578:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 579:ports/cortex_m4/gnu/inc/tx_port.h ****     /* Set PendSV to invoke ThreadX scheduler.  */
+ 580:ports/cortex_m4/gnu/inc/tx_port.h ****     *((volatile ULONG *) 0xE000ED04) = ((ULONG) 0x10000000);
+ 275              		.loc 2 580 5 view .LVU104
+ 276              		.loc 2 580 38 is_stmt 0 view .LVU105
+ 277 009a 4FF0E023 		mov	r3, #-536813568
+ 278              	.LVL24:
+ 279              		.loc 2 580 38 view .LVU106
+ 280 009e 4FF08052 		mov	r2, #268435456
+ 281 00a2 C3F8042D 		str	r2, [r3, #3332]
+ 282              	.LVL25:
+ 581:ports/cortex_m4/gnu/inc/tx_port.h ****     if (__get_ipsr_value() == 0)
+ 283              		.loc 2 581 5 is_stmt 1 view .LVU107
+ 284              	.LBB48:
+ 285              	.LBI48:
+ 469:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 286              		.loc 2 469 63 view .LVU108
+ 287              	.LBB49:
+ 471:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile (" MRS  %0,IPSR ": "=r" (ipsr_value) );
+ 288              		.loc 2 471 1 view .LVU109
+ 472:ports/cortex_m4/gnu/inc/tx_port.h ****     return(ipsr_value);
+ 289              		.loc 2 472 5 view .LVU110
+ 290              		.syntax unified
+ARM GAS  /tmp/cczE1yIx.s 			page 24
+
+
+ 291              	@ 472 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 292 00a6 EFF30583 		 MRS  r3,IPSR 
+ 293              	@ 0 "" 2
+ 294              	.LVL26:
+ 473:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 295              		.loc 2 473 5 view .LVU111
+ 473:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 296              		.loc 2 473 5 is_stmt 0 view .LVU112
+ 297              		.thumb
+ 298              		.syntax unified
+ 299              	.LBE49:
+ 300              	.LBE48:
+ 301              		.loc 2 581 8 discriminator 1 view .LVU113
+ 302 00aa 2BBB     		cbnz	r3, .L1
+ 582:ports/cortex_m4/gnu/inc/tx_port.h ****     {
+ 583:ports/cortex_m4/gnu/inc/tx_port.h ****         interrupt_save = __get_interrupt_posture();
+ 303              		.loc 2 583 9 is_stmt 1 view .LVU114
+ 304              	.LBB50:
+ 305              	.LBI50:
+ 528:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 306              		.loc 2 528 63 view .LVU115
+ 307              	.LBB51:
+ 530:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 308              		.loc 2 530 1 view .LVU116
+ 534:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 309              		.loc 2 534 5 view .LVU117
+ 310              		.syntax unified
+ 311              	@ 534 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 312 00ac EFF31083 		MRS  r3, PRIMASK 
+ 313              	@ 0 "" 2
+ 314              	.LVL27:
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 315              		.loc 2 536 5 view .LVU118
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 316              		.loc 2 536 5 is_stmt 0 view .LVU119
+ 317              		.thumb
+ 318              		.syntax unified
+ 319              	.LBE51:
+ 320              	.LBE50:
+ 584:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 585:ports/cortex_m4/gnu/inc/tx_port.h ****         __set_basepri_value(0);
+ 586:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 587:ports/cortex_m4/gnu/inc/tx_port.h ****         __enable_interrupts();
+ 321              		.loc 2 587 9 is_stmt 1 view .LVU120
+ 322              	.LBB52:
+ 323              	.LBI52:
+ 545:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 324              		.loc 2 545 55 view .LVU121
+ 325              	.LBB53:
+ 547:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 326              		.loc 2 547 5 view .LVU122
+ 327              		.syntax unified
+ 328              	@ 547 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 329 00b0 62B6     		CPSIE  i
+ 330              	@ 0 "" 2
+ 331              		.thumb
+ 332              		.syntax unified
+ARM GAS  /tmp/cczE1yIx.s 			page 25
+
+
+ 333              	.LBE53:
+ 334              	.LBE52:
+ 588:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 589:ports/cortex_m4/gnu/inc/tx_port.h ****         __restore_interrupt(interrupt_save);
+ 335              		.loc 2 589 9 view .LVU123
+ 336              	.LVL28:
+ 337              	.LBB54:
+ 338              	.LBI54:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 339              		.loc 2 551 55 view .LVU124
+ 340              	.LBB55:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 341              		.loc 2 557 5 view .LVU125
+ 342              		.syntax unified
+ 343              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 344 00b2 83F31088 		MSR  PRIMASK,r3
+ 345              	@ 0 "" 2
+ 346              	.LVL29:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 347              		.loc 2 557 5 is_stmt 0 view .LVU126
+ 348              		.thumb
+ 349              		.syntax unified
+ 350              	.LBE55:
+ 351              	.LBE54:
+ 352              	.LBE47:
+ 353              	.LBE46:
+ 371:common/src/tx_thread_system_resume.c **** #endif
+ 354              		.loc 1 371 33 is_stmt 1 view .LVU127
+ 355 00b6 1FE0     		b	.L1
+ 356              	.LVL30:
+ 357              	.L15:
+ 230:common/src/tx_thread_system_resume.c ****                         }
+ 358              		.loc 1 230 29 view .LVU128
+ 230:common/src/tx_thread_system_resume.c ****                         }
+ 359              		.loc 1 230 52 is_stmt 0 view .LVU129
+ 360 00b8 1B4B     		ldr	r3, .L16+16
+ 361              	.LVL31:
+ 230:common/src/tx_thread_system_resume.c ****                         }
+ 362              		.loc 1 230 52 view .LVU130
+ 363 00ba 1C60     		str	r4, [r3]
+ 364              	.LVL32:
+ 230:common/src/tx_thread_system_resume.c ****                         }
+ 365              		.loc 1 230 52 view .LVU131
+ 366 00bc 03E0     		b	.L5
+ 367              	.LVL33:
+ 368              	.L6:
+ 388:common/src/tx_thread_system_resume.c ****                 }
+ 389:common/src/tx_thread_system_resume.c ****             }
+ 390:common/src/tx_thread_system_resume.c **** 
+ 391:common/src/tx_thread_system_resume.c ****             /* Else, delayed suspend flag was set.  */
+ 392:common/src/tx_thread_system_resume.c ****             else
+ 393:common/src/tx_thread_system_resume.c ****             {
+ 394:common/src/tx_thread_system_resume.c **** 
+ 395:common/src/tx_thread_system_resume.c ****                 /* Clear the delayed suspend flag and change the state.  */
+ 396:common/src/tx_thread_system_resume.c ****                 thread_ptr -> tx_thread_delayed_suspend =  TX_FALSE;
+ 369              		.loc 1 396 17 is_stmt 1 view .LVU132
+ 370              		.loc 1 396 57 is_stmt 0 view .LVU133
+ARM GAS  /tmp/cczE1yIx.s 			page 26
+
+
+ 371 00be 0023     		movs	r3, #0
+ 372 00c0 6363     		str	r3, [r4, #52]
+ 397:common/src/tx_thread_system_resume.c ****                 thread_ptr -> tx_thread_state =            TX_SUSPENDED;
+ 373              		.loc 1 397 17 is_stmt 1 view .LVU134
+ 374              		.loc 1 397 47 is_stmt 0 view .LVU135
+ 375 00c2 0323     		movs	r3, #3
+ 376 00c4 2363     		str	r3, [r4, #48]
+ 377              	.L5:
+ 398:common/src/tx_thread_system_resume.c ****             }
+ 399:common/src/tx_thread_system_resume.c ****         }
+ 400:common/src/tx_thread_system_resume.c ****     }
+ 401:common/src/tx_thread_system_resume.c ****     else
+ 402:common/src/tx_thread_system_resume.c ****     {
+ 403:common/src/tx_thread_system_resume.c **** 
+ 404:common/src/tx_thread_system_resume.c ****         /* A resumption occurred in the middle of a previous thread suspension.  */
+ 405:common/src/tx_thread_system_resume.c **** 
+ 406:common/src/tx_thread_system_resume.c ****         /* Make sure the type of suspension under way is not a terminate or
+ 407:common/src/tx_thread_system_resume.c ****            thread completion.  In either of these cases, do not void the
+ 408:common/src/tx_thread_system_resume.c ****            interrupted suspension processing.  */
+ 409:common/src/tx_thread_system_resume.c ****         if (thread_ptr -> tx_thread_state != TX_COMPLETED)
+ 410:common/src/tx_thread_system_resume.c ****         {
+ 411:common/src/tx_thread_system_resume.c **** 
+ 412:common/src/tx_thread_system_resume.c ****             /* Make sure the thread isn't terminated.  */
+ 413:common/src/tx_thread_system_resume.c ****             if (thread_ptr -> tx_thread_state != TX_TERMINATED)
+ 414:common/src/tx_thread_system_resume.c ****             {
+ 415:common/src/tx_thread_system_resume.c **** 
+ 416:common/src/tx_thread_system_resume.c ****                 /* No, now check to see if the delayed suspension flag is set.  */
+ 417:common/src/tx_thread_system_resume.c ****                 if (thread_ptr -> tx_thread_delayed_suspend == TX_FALSE)
+ 418:common/src/tx_thread_system_resume.c ****                 {
+ 419:common/src/tx_thread_system_resume.c **** 
+ 420:common/src/tx_thread_system_resume.c ****                     /* Clear the suspending flag.  */
+ 421:common/src/tx_thread_system_resume.c ****                     thread_ptr -> tx_thread_suspending =   TX_FALSE;
+ 422:common/src/tx_thread_system_resume.c **** 
+ 423:common/src/tx_thread_system_resume.c ****                     /* Restore the state to ready.  */
+ 424:common/src/tx_thread_system_resume.c ****                     thread_ptr -> tx_thread_state =        TX_READY;
+ 425:common/src/tx_thread_system_resume.c **** 
+ 426:common/src/tx_thread_system_resume.c ****                     /* Thread state change.  */
+ 427:common/src/tx_thread_system_resume.c ****                     TX_THREAD_STATE_CHANGE(thread_ptr, TX_READY)
+ 428:common/src/tx_thread_system_resume.c **** 
+ 429:common/src/tx_thread_system_resume.c ****                     /* Log the thread status change.  */
+ 430:common/src/tx_thread_system_resume.c ****                     TX_EL_THREAD_STATUS_CHANGE_INSERT(thread_ptr, TX_READY)
+ 431:common/src/tx_thread_system_resume.c ****                 }
+ 432:common/src/tx_thread_system_resume.c ****                 else
+ 433:common/src/tx_thread_system_resume.c ****                 {
+ 434:common/src/tx_thread_system_resume.c **** 
+ 435:common/src/tx_thread_system_resume.c ****                     /* Clear the delayed suspend flag and change the state.  */
+ 436:common/src/tx_thread_system_resume.c ****                     thread_ptr -> tx_thread_delayed_suspend =  TX_FALSE;
+ 437:common/src/tx_thread_system_resume.c ****                     thread_ptr -> tx_thread_state =            TX_SUSPENDED;
+ 438:common/src/tx_thread_system_resume.c ****                 }
+ 439:common/src/tx_thread_system_resume.c **** 
+ 440:common/src/tx_thread_system_resume.c **** #ifdef TX_THREAD_ENABLE_PERFORMANCE_INFO
+ 441:common/src/tx_thread_system_resume.c **** 
+ 442:common/src/tx_thread_system_resume.c ****                 /* Increment the total number of thread resumptions.  */
+ 443:common/src/tx_thread_system_resume.c ****                 _tx_thread_performance_resume_count++;
+ 444:common/src/tx_thread_system_resume.c **** 
+ 445:common/src/tx_thread_system_resume.c ****                 /* Increment this thread's resume count.  */
+ 446:common/src/tx_thread_system_resume.c ****                 thread_ptr -> tx_thread_performance_resume_count++;
+ARM GAS  /tmp/cczE1yIx.s 			page 27
+
+
+ 447:common/src/tx_thread_system_resume.c **** #endif
+ 448:common/src/tx_thread_system_resume.c ****             }
+ 449:common/src/tx_thread_system_resume.c ****         }
+ 450:common/src/tx_thread_system_resume.c ****     }
+ 451:common/src/tx_thread_system_resume.c **** 
+ 452:common/src/tx_thread_system_resume.c **** #ifdef TX_THREAD_ENABLE_PERFORMANCE_INFO
+ 453:common/src/tx_thread_system_resume.c **** 
+ 454:common/src/tx_thread_system_resume.c ****     /* Is the execute pointer different?  */
+ 455:common/src/tx_thread_system_resume.c ****     if (_tx_thread_performance_execute_log[_tx_thread_performance__execute_log_index] != _tx_thread
+ 456:common/src/tx_thread_system_resume.c ****     {
+ 457:common/src/tx_thread_system_resume.c **** 
+ 458:common/src/tx_thread_system_resume.c ****         /* Move to next entry.  */
+ 459:common/src/tx_thread_system_resume.c ****         _tx_thread_performance__execute_log_index++;
+ 460:common/src/tx_thread_system_resume.c **** 
+ 461:common/src/tx_thread_system_resume.c ****         /* Check for wrap condition.  */
+ 462:common/src/tx_thread_system_resume.c ****         if (_tx_thread_performance__execute_log_index >= TX_THREAD_EXECUTE_LOG_SIZE)
+ 463:common/src/tx_thread_system_resume.c ****         {
+ 464:common/src/tx_thread_system_resume.c **** 
+ 465:common/src/tx_thread_system_resume.c ****             /* Set the index to the beginning.  */
+ 466:common/src/tx_thread_system_resume.c ****             _tx_thread_performance__execute_log_index =  ((UINT) 0);
+ 467:common/src/tx_thread_system_resume.c ****         }
+ 468:common/src/tx_thread_system_resume.c **** 
+ 469:common/src/tx_thread_system_resume.c ****         /* Log the new execute pointer.  */
+ 470:common/src/tx_thread_system_resume.c ****         _tx_thread_performance_execute_log[_tx_thread_performance__execute_log_index] =  _tx_thread
+ 471:common/src/tx_thread_system_resume.c ****     }
+ 472:common/src/tx_thread_system_resume.c **** #endif
+ 473:common/src/tx_thread_system_resume.c **** 
+ 474:common/src/tx_thread_system_resume.c **** #ifdef TX_ENABLE_EVENT_TRACE
+ 475:common/src/tx_thread_system_resume.c **** 
+ 476:common/src/tx_thread_system_resume.c ****     /* Check that the event time stamp is unchanged.  A different
+ 477:common/src/tx_thread_system_resume.c ****        timestamp means that a later event wrote over the thread
+ 478:common/src/tx_thread_system_resume.c ****        resume event. In that case, do nothing here.  */
+ 479:common/src/tx_thread_system_resume.c ****     if (entry_ptr != TX_NULL)
+ 480:common/src/tx_thread_system_resume.c ****     {
+ 481:common/src/tx_thread_system_resume.c **** 
+ 482:common/src/tx_thread_system_resume.c ****         /* Is the timestamp the same?  */
+ 483:common/src/tx_thread_system_resume.c ****         if (time_stamp == entry_ptr -> tx_trace_buffer_entry_time_stamp)
+ 484:common/src/tx_thread_system_resume.c ****         {
+ 485:common/src/tx_thread_system_resume.c **** 
+ 486:common/src/tx_thread_system_resume.c ****             /* Timestamp is the same, set the "next thread pointer" to NULL. This can
+ 487:common/src/tx_thread_system_resume.c ****                be used by the trace analysis tool to show idle system conditions.  */
+ 488:common/src/tx_thread_system_resume.c **** #ifdef TX_MISRA_ENABLE
+ 489:common/src/tx_thread_system_resume.c ****             entry_ptr -> tx_trace_buffer_entry_info_4 =  TX_POINTER_TO_ULONG_CONVERT(_tx_thread_exe
+ 490:common/src/tx_thread_system_resume.c **** #else
+ 491:common/src/tx_thread_system_resume.c ****             entry_ptr -> tx_trace_buffer_entry_information_field_4 =  TX_POINTER_TO_ULONG_CONVERT(_
+ 492:common/src/tx_thread_system_resume.c **** #endif
+ 493:common/src/tx_thread_system_resume.c ****         }
+ 494:common/src/tx_thread_system_resume.c ****     }
+ 495:common/src/tx_thread_system_resume.c **** #endif
+ 496:common/src/tx_thread_system_resume.c **** 
+ 497:common/src/tx_thread_system_resume.c ****     /* Pickup thread pointer.  */
+ 498:common/src/tx_thread_system_resume.c ****     TX_THREAD_GET_CURRENT(current_thread)
+ 378              		.loc 1 498 5 is_stmt 1 view .LVU136
+ 379 00c6 1A4B     		ldr	r3, .L16+24
+ 380 00c8 1B68     		ldr	r3, [r3]
+ 381              	.LVL34:
+ 499:common/src/tx_thread_system_resume.c **** 
+ARM GAS  /tmp/cczE1yIx.s 			page 28
+
+
+ 500:common/src/tx_thread_system_resume.c ****     /* Restore interrupts.  */
+ 501:common/src/tx_thread_system_resume.c ****     TX_RESTORE
+ 382              		.loc 1 501 5 view .LVU137
+ 383              	.LBB56:
+ 384              	.LBI56:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 385              		.loc 2 551 55 view .LVU138
+ 386              	.LBB57:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 387              		.loc 2 557 5 view .LVU139
+ 388              		.syntax unified
+ 389              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 390 00ca 85F31088 		MSR  PRIMASK,r5
+ 391              	@ 0 "" 2
+ 392              	.LVL35:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 393              		.loc 2 557 5 is_stmt 0 view .LVU140
+ 394              		.thumb
+ 395              		.syntax unified
+ 396              	.LBE57:
+ 397              	.LBE56:
+ 502:common/src/tx_thread_system_resume.c **** 
+ 503:common/src/tx_thread_system_resume.c ****     /* Determine if a preemption condition is present.  */
+ 504:common/src/tx_thread_system_resume.c ****     if (current_thread != _tx_thread_execute_ptr)
+ 398              		.loc 1 504 5 is_stmt 1 view .LVU141
+ 399              		.loc 1 504 24 is_stmt 0 view .LVU142
+ 400 00ce 164A     		ldr	r2, .L16+16
+ 401 00d0 1268     		ldr	r2, [r2]
+ 402              		.loc 1 504 8 view .LVU143
+ 403 00d2 9A42     		cmp	r2, r3
+ 404 00d4 10D0     		beq	.L1
+ 505:common/src/tx_thread_system_resume.c ****     {
+ 506:common/src/tx_thread_system_resume.c **** 
+ 507:common/src/tx_thread_system_resume.c **** #ifdef TX_ENABLE_STACK_CHECKING
+ 508:common/src/tx_thread_system_resume.c **** 
+ 509:common/src/tx_thread_system_resume.c ****         /* Pickup the next execute pointer.  */
+ 510:common/src/tx_thread_system_resume.c ****         thread_ptr =  _tx_thread_execute_ptr;
+ 511:common/src/tx_thread_system_resume.c **** 
+ 512:common/src/tx_thread_system_resume.c ****         /* Check this thread's stack.  */
+ 513:common/src/tx_thread_system_resume.c ****         TX_THREAD_STACK_CHECK(thread_ptr)
+ 514:common/src/tx_thread_system_resume.c **** #endif
+ 515:common/src/tx_thread_system_resume.c **** 
+ 516:common/src/tx_thread_system_resume.c ****         /* Now determine if preemption should take place. This is only possible if the current thre
+ 517:common/src/tx_thread_system_resume.c ****            not the same as the execute thread pointer AND the system state and preempt disable flag
+ 518:common/src/tx_thread_system_resume.c ****         TX_THREAD_SYSTEM_RETURN_CHECK(combined_flags)
+ 405              		.loc 1 518 9 is_stmt 1 view .LVU144
+ 406 00d6 104B     		ldr	r3, .L16
+ 407              	.LVL36:
+ 408              		.loc 1 518 9 is_stmt 0 view .LVU145
+ 409 00d8 1B68     		ldr	r3, [r3]
+ 410              	.LVL37:
+ 519:common/src/tx_thread_system_resume.c ****         if (combined_flags == ((ULONG) 0))
+ 411              		.loc 1 519 9 is_stmt 1 view .LVU146
+ 412              		.loc 1 519 12 is_stmt 0 view .LVU147
+ 413 00da 6BB9     		cbnz	r3, .L1
+ 520:common/src/tx_thread_system_resume.c ****         {
+ 521:common/src/tx_thread_system_resume.c **** 
+ARM GAS  /tmp/cczE1yIx.s 			page 29
+
+
+ 522:common/src/tx_thread_system_resume.c **** #ifdef TX_THREAD_ENABLE_PERFORMANCE_INFO
+ 523:common/src/tx_thread_system_resume.c **** 
+ 524:common/src/tx_thread_system_resume.c ****             /* There is another thread ready to run and will be scheduled upon return.  */
+ 525:common/src/tx_thread_system_resume.c ****             _tx_thread_performance_non_idle_return_count++;
+ 526:common/src/tx_thread_system_resume.c **** #endif
+ 527:common/src/tx_thread_system_resume.c **** 
+ 528:common/src/tx_thread_system_resume.c ****             /* Preemption is needed - return to the system!  */
+ 529:common/src/tx_thread_system_resume.c ****             _tx_thread_system_return();
+ 414              		.loc 1 529 13 is_stmt 1 view .LVU148
+ 415              	.LBB58:
+ 416              	.LBI58:
+ 575:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 417              		.loc 2 575 55 view .LVU149
+ 418              	.LBB59:
+ 577:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 419              		.loc 2 577 1 view .LVU150
+ 580:ports/cortex_m4/gnu/inc/tx_port.h ****     if (__get_ipsr_value() == 0)
+ 420              		.loc 2 580 5 view .LVU151
+ 580:ports/cortex_m4/gnu/inc/tx_port.h ****     if (__get_ipsr_value() == 0)
+ 421              		.loc 2 580 38 is_stmt 0 view .LVU152
+ 422 00dc 4FF0E023 		mov	r3, #-536813568
+ 423              	.LVL38:
+ 580:ports/cortex_m4/gnu/inc/tx_port.h ****     if (__get_ipsr_value() == 0)
+ 424              		.loc 2 580 38 view .LVU153
+ 425 00e0 4FF08052 		mov	r2, #268435456
+ 426 00e4 C3F8042D 		str	r2, [r3, #3332]
+ 427              	.LVL39:
+ 581:ports/cortex_m4/gnu/inc/tx_port.h ****     {
+ 428              		.loc 2 581 5 is_stmt 1 view .LVU154
+ 429              	.LBB60:
+ 430              	.LBI60:
+ 469:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 431              		.loc 2 469 63 view .LVU155
+ 432              	.LBB61:
+ 471:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile (" MRS  %0,IPSR ": "=r" (ipsr_value) );
+ 433              		.loc 2 471 1 view .LVU156
+ 472:ports/cortex_m4/gnu/inc/tx_port.h ****     return(ipsr_value);
+ 434              		.loc 2 472 5 view .LVU157
+ 435              		.syntax unified
+ 436              	@ 472 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 437 00e8 EFF30583 		 MRS  r3,IPSR 
+ 438              	@ 0 "" 2
+ 439              	.LVL40:
+ 473:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 440              		.loc 2 473 5 view .LVU158
+ 473:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 441              		.loc 2 473 5 is_stmt 0 view .LVU159
+ 442              		.thumb
+ 443              		.syntax unified
+ 444              	.LBE61:
+ 445              	.LBE60:
+ 581:ports/cortex_m4/gnu/inc/tx_port.h ****     {
+ 446              		.loc 2 581 8 discriminator 1 view .LVU160
+ 447 00ec 23B9     		cbnz	r3, .L1
+ 583:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 448              		.loc 2 583 9 is_stmt 1 view .LVU161
+ 449              	.LBB62:
+ARM GAS  /tmp/cczE1yIx.s 			page 30
+
+
+ 450              	.LBI62:
+ 528:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 451              		.loc 2 528 63 view .LVU162
+ 452              	.LBB63:
+ 530:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 453              		.loc 2 530 1 view .LVU163
+ 534:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 454              		.loc 2 534 5 view .LVU164
+ 455              		.syntax unified
+ 456              	@ 534 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 457 00ee EFF31083 		MRS  r3, PRIMASK 
+ 458              	@ 0 "" 2
+ 459              	.LVL41:
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 460              		.loc 2 536 5 view .LVU165
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 461              		.loc 2 536 5 is_stmt 0 view .LVU166
+ 462              		.thumb
+ 463              		.syntax unified
+ 464              	.LBE63:
+ 465              	.LBE62:
+ 587:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 466              		.loc 2 587 9 is_stmt 1 view .LVU167
+ 467              	.LBB64:
+ 468              	.LBI64:
+ 545:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 469              		.loc 2 545 55 view .LVU168
+ 470              	.LBB65:
+ 547:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 471              		.loc 2 547 5 view .LVU169
+ 472              		.syntax unified
+ 473              	@ 547 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 474 00f2 62B6     		CPSIE  i
+ 475              	@ 0 "" 2
+ 476              		.thumb
+ 477              		.syntax unified
+ 478              	.LBE65:
+ 479              	.LBE64:
+ 480              		.loc 2 589 9 view .LVU170
+ 481              	.LVL42:
+ 482              	.LBB66:
+ 483              	.LBI66:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 484              		.loc 2 551 55 view .LVU171
+ 485              	.LBB67:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 486              		.loc 2 557 5 view .LVU172
+ 487              		.syntax unified
+ 488              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 489 00f4 83F31088 		MSR  PRIMASK,r3
+ 490              	@ 0 "" 2
+ 491              	.LVL43:
+ 492              		.thumb
+ 493              		.syntax unified
+ 494              	.L1:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 495              		.loc 2 557 5 is_stmt 0 view .LVU173
+ARM GAS  /tmp/cczE1yIx.s 			page 31
+
+
+ 496              	.LBE67:
+ 497              	.LBE66:
+ 498              	.LBE59:
+ 499              	.LBE58:
+ 530:common/src/tx_thread_system_resume.c ****         }
+ 531:common/src/tx_thread_system_resume.c ****     }
+ 532:common/src/tx_thread_system_resume.c **** }
+ 500              		.loc 1 532 1 view .LVU174
+ 501 00f8 38BD     		pop	{r3, r4, r5, pc}
+ 502              	.LVL44:
+ 503              	.L4:
+ 409:common/src/tx_thread_system_resume.c ****         {
+ 504              		.loc 1 409 9 is_stmt 1 view .LVU175
+ 409:common/src/tx_thread_system_resume.c ****         {
+ 505              		.loc 1 409 24 is_stmt 0 view .LVU176
+ 506 00fa 236B     		ldr	r3, [r4, #48]
+ 409:common/src/tx_thread_system_resume.c ****         {
+ 507              		.loc 1 409 12 view .LVU177
+ 508 00fc 012B     		cmp	r3, #1
+ 509 00fe E2D0     		beq	.L5
+ 413:common/src/tx_thread_system_resume.c ****             {
+ 510              		.loc 1 413 13 is_stmt 1 view .LVU178
+ 413:common/src/tx_thread_system_resume.c ****             {
+ 511              		.loc 1 413 16 is_stmt 0 view .LVU179
+ 512 0100 022B     		cmp	r3, #2
+ 513 0102 E0D0     		beq	.L5
+ 417:common/src/tx_thread_system_resume.c ****                 {
+ 514              		.loc 1 417 17 is_stmt 1 view .LVU180
+ 417:common/src/tx_thread_system_resume.c ****                 {
+ 515              		.loc 1 417 32 is_stmt 0 view .LVU181
+ 516 0104 636B     		ldr	r3, [r4, #52]
+ 417:common/src/tx_thread_system_resume.c ****                 {
+ 517              		.loc 1 417 20 view .LVU182
+ 518 0106 13B9     		cbnz	r3, .L12
+ 421:common/src/tx_thread_system_resume.c **** 
+ 519              		.loc 1 421 21 is_stmt 1 view .LVU183
+ 421:common/src/tx_thread_system_resume.c **** 
+ 520              		.loc 1 421 56 is_stmt 0 view .LVU184
+ 521 0108 A363     		str	r3, [r4, #56]
+ 424:common/src/tx_thread_system_resume.c **** 
+ 522              		.loc 1 424 21 is_stmt 1 view .LVU185
+ 424:common/src/tx_thread_system_resume.c **** 
+ 523              		.loc 1 424 51 is_stmt 0 view .LVU186
+ 524 010a 2363     		str	r3, [r4, #48]
+ 525 010c DBE7     		b	.L5
+ 526              	.L12:
+ 436:common/src/tx_thread_system_resume.c ****                     thread_ptr -> tx_thread_state =            TX_SUSPENDED;
+ 527              		.loc 1 436 21 is_stmt 1 view .LVU187
+ 436:common/src/tx_thread_system_resume.c ****                     thread_ptr -> tx_thread_state =            TX_SUSPENDED;
+ 528              		.loc 1 436 61 is_stmt 0 view .LVU188
+ 529 010e 0023     		movs	r3, #0
+ 530 0110 6363     		str	r3, [r4, #52]
+ 437:common/src/tx_thread_system_resume.c ****                 }
+ 531              		.loc 1 437 21 is_stmt 1 view .LVU189
+ 437:common/src/tx_thread_system_resume.c ****                 }
+ 532              		.loc 1 437 51 is_stmt 0 view .LVU190
+ 533 0112 0323     		movs	r3, #3
+ARM GAS  /tmp/cczE1yIx.s 			page 32
+
+
+ 534 0114 2363     		str	r3, [r4, #48]
+ 535 0116 D6E7     		b	.L5
+ 536              	.L17:
+ 537              		.align	2
+ 538              	.L16:
+ 539 0118 00000000 		.word	_tx_thread_preempt_disable
+ 540 011c 00000000 		.word	_tx_thread_priority_list
+ 541 0120 00000000 		.word	_tx_thread_priority_maps
+ 542 0124 00000000 		.word	_tx_thread_highest_priority
+ 543 0128 00000000 		.word	_tx_thread_execute_ptr
+ 544 012c 00000000 		.word	_tx_thread_preempted_maps
+ 545 0130 00000000 		.word	_tx_thread_current_ptr
+ 546              		.cfi_endproc
+ 547              	.LFE8:
+ 549              		.text
+ 550              	.Letext0:
+ 551              		.file 3 "common/inc/tx_api.h"
+ 552              		.file 4 "common/inc/tx_thread.h"
+ 553              		.file 5 "common/inc/tx_timer.h"
+ARM GAS  /tmp/cczE1yIx.s 			page 33
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tx_thread_system_resume.c
+     /tmp/cczE1yIx.s:21     .text._tx_thread_system_resume:00000000 $t
+     /tmp/cczE1yIx.s:27     .text._tx_thread_system_resume:00000000 _tx_thread_system_resume
+     /tmp/cczE1yIx.s:539    .text._tx_thread_system_resume:00000118 $d
+
+UNDEFINED SYMBOLS
+_tx_timer_system_deactivate
+_tx_thread_preempt_disable
+_tx_thread_priority_list
+_tx_thread_priority_maps
+_tx_thread_highest_priority
+_tx_thread_execute_ptr
+_tx_thread_preempted_maps
+_tx_thread_current_ptr

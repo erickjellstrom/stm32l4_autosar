@@ -1,0 +1,241 @@
+ARM GAS  /tmp/ccbogxoy.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"txe_thread_info_get.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/txe_thread_info_get.c"
+  20              		.section	.text._txe_thread_info_get,"ax",%progbits
+  21              		.align	1
+  22              		.global	_txe_thread_info_get
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_txe_thread_info_get:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/txe_thread_info_get.c **** /***************************************************************************
+   2:common/src/txe_thread_info_get.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/txe_thread_info_get.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/txe_thread_info_get.c ****  *
+   5:common/src/txe_thread_info_get.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/txe_thread_info_get.c ****  * terms of the MIT License which is available at
+   7:common/src/txe_thread_info_get.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/txe_thread_info_get.c ****  *
+   9:common/src/txe_thread_info_get.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/txe_thread_info_get.c ****  **************************************************************************/
+  11:common/src/txe_thread_info_get.c **** 
+  12:common/src/txe_thread_info_get.c **** 
+  13:common/src/txe_thread_info_get.c **** /**************************************************************************/
+  14:common/src/txe_thread_info_get.c **** /**************************************************************************/
+  15:common/src/txe_thread_info_get.c **** /**                                                                       */
+  16:common/src/txe_thread_info_get.c **** /** ThreadX Component                                                     */
+  17:common/src/txe_thread_info_get.c **** /**                                                                       */
+  18:common/src/txe_thread_info_get.c **** /**   Thread                                                              */
+  19:common/src/txe_thread_info_get.c **** /**                                                                       */
+  20:common/src/txe_thread_info_get.c **** /**************************************************************************/
+  21:common/src/txe_thread_info_get.c **** /**************************************************************************/
+  22:common/src/txe_thread_info_get.c **** 
+  23:common/src/txe_thread_info_get.c **** #define TX_SOURCE_CODE
+  24:common/src/txe_thread_info_get.c **** 
+  25:common/src/txe_thread_info_get.c **** 
+  26:common/src/txe_thread_info_get.c **** /* Include necessary system files.  */
+  27:common/src/txe_thread_info_get.c **** 
+  28:common/src/txe_thread_info_get.c **** #include "tx_api.h"
+  29:common/src/txe_thread_info_get.c **** #include "tx_thread.h"
+ARM GAS  /tmp/ccbogxoy.s 			page 2
+
+
+  30:common/src/txe_thread_info_get.c **** 
+  31:common/src/txe_thread_info_get.c **** 
+  32:common/src/txe_thread_info_get.c **** /**************************************************************************/
+  33:common/src/txe_thread_info_get.c **** /*                                                                        */
+  34:common/src/txe_thread_info_get.c **** /*  FUNCTION                                               RELEASE        */
+  35:common/src/txe_thread_info_get.c **** /*                                                                        */
+  36:common/src/txe_thread_info_get.c **** /*    _txe_thread_info_get                                PORTABLE C      */
+  37:common/src/txe_thread_info_get.c **** /*                                                           6.1          */
+  38:common/src/txe_thread_info_get.c **** /*  AUTHOR                                                                */
+  39:common/src/txe_thread_info_get.c **** /*                                                                        */
+  40:common/src/txe_thread_info_get.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  41:common/src/txe_thread_info_get.c **** /*                                                                        */
+  42:common/src/txe_thread_info_get.c **** /*  DESCRIPTION                                                           */
+  43:common/src/txe_thread_info_get.c **** /*                                                                        */
+  44:common/src/txe_thread_info_get.c **** /*    This function checks for errors in the thread information get       */
+  45:common/src/txe_thread_info_get.c **** /*    service.                                                            */
+  46:common/src/txe_thread_info_get.c **** /*                                                                        */
+  47:common/src/txe_thread_info_get.c **** /*  INPUT                                                                 */
+  48:common/src/txe_thread_info_get.c **** /*                                                                        */
+  49:common/src/txe_thread_info_get.c **** /*    thread_ptr                        Pointer to thread control block   */
+  50:common/src/txe_thread_info_get.c **** /*    name                              Destination for the thread name   */
+  51:common/src/txe_thread_info_get.c **** /*    state                             Destination for thread state      */
+  52:common/src/txe_thread_info_get.c **** /*    run_count                         Destination for thread run count  */
+  53:common/src/txe_thread_info_get.c **** /*    priority                          Destination for thread priority   */
+  54:common/src/txe_thread_info_get.c **** /*    preemption_threshold              Destination for thread preemption-*/
+  55:common/src/txe_thread_info_get.c **** /*                                        threshold                       */
+  56:common/src/txe_thread_info_get.c **** /*    time_slice                        Destination for thread time-slice */
+  57:common/src/txe_thread_info_get.c **** /*    next_thread                       Destination for next created      */
+  58:common/src/txe_thread_info_get.c **** /*                                        thread                          */
+  59:common/src/txe_thread_info_get.c **** /*    next_suspended_thread             Destination for next suspended    */
+  60:common/src/txe_thread_info_get.c **** /*                                        thread                          */
+  61:common/src/txe_thread_info_get.c **** /*                                                                        */
+  62:common/src/txe_thread_info_get.c **** /*  OUTPUT                                                                */
+  63:common/src/txe_thread_info_get.c **** /*                                                                        */
+  64:common/src/txe_thread_info_get.c **** /*    TX_THREAD_ERROR                   Invalid thread pointer            */
+  65:common/src/txe_thread_info_get.c **** /*    status                            Completion status                 */
+  66:common/src/txe_thread_info_get.c **** /*                                                                        */
+  67:common/src/txe_thread_info_get.c **** /*  CALLS                                                                 */
+  68:common/src/txe_thread_info_get.c **** /*                                                                        */
+  69:common/src/txe_thread_info_get.c **** /*    _tx_thread_info_get               Actual thread information get     */
+  70:common/src/txe_thread_info_get.c **** /*                                        service                         */
+  71:common/src/txe_thread_info_get.c **** /*                                                                        */
+  72:common/src/txe_thread_info_get.c **** /*  CALLED BY                                                             */
+  73:common/src/txe_thread_info_get.c **** /*                                                                        */
+  74:common/src/txe_thread_info_get.c **** /*    Application Code                                                    */
+  75:common/src/txe_thread_info_get.c **** /*                                                                        */
+  76:common/src/txe_thread_info_get.c **** /**************************************************************************/
+  77:common/src/txe_thread_info_get.c **** UINT  _txe_thread_info_get(TX_THREAD *thread_ptr, CHAR **name, UINT *state, ULONG *run_count,
+  78:common/src/txe_thread_info_get.c ****                 UINT *priority, UINT *preemption_threshold, ULONG *time_slice,
+  79:common/src/txe_thread_info_get.c ****                 TX_THREAD **next_thread, TX_THREAD **next_suspended_thread)
+  80:common/src/txe_thread_info_get.c **** {
+  30              		.loc 1 80 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 20, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  81:common/src/txe_thread_info_get.c **** 
+  82:common/src/txe_thread_info_get.c **** UINT    status;
+ARM GAS  /tmp/ccbogxoy.s 			page 3
+
+
+  34              		.loc 1 82 1 view .LVU1
+  83:common/src/txe_thread_info_get.c **** 
+  84:common/src/txe_thread_info_get.c **** 
+  85:common/src/txe_thread_info_get.c ****     /* Check for an invalid thread pointer.  */
+  86:common/src/txe_thread_info_get.c ****     if (thread_ptr == TX_NULL)
+  35              		.loc 1 86 5 view .LVU2
+  36              		.loc 1 86 8 is_stmt 0 view .LVU3
+  37 0000 C0B1     		cbz	r0, .L3
+  80:common/src/txe_thread_info_get.c **** 
+  38              		.loc 1 80 1 view .LVU4
+  39 0002 10B5     		push	{r4, lr}
+  40              		.cfi_def_cfa_offset 8
+  41              		.cfi_offset 4, -8
+  42              		.cfi_offset 14, -4
+  43 0004 86B0     		sub	sp, sp, #24
+  44              		.cfi_def_cfa_offset 32
+  45 0006 8446     		mov	ip, r0
+  87:common/src/txe_thread_info_get.c ****     {
+  88:common/src/txe_thread_info_get.c **** 
+  89:common/src/txe_thread_info_get.c ****         /* Thread pointer is invalid, return appropriate error code.  */
+  90:common/src/txe_thread_info_get.c ****         status =  TX_THREAD_ERROR;
+  91:common/src/txe_thread_info_get.c ****     }
+  92:common/src/txe_thread_info_get.c **** 
+  93:common/src/txe_thread_info_get.c ****     /* Now check for invalid thread ID.  */
+  94:common/src/txe_thread_info_get.c ****     else if (thread_ptr -> tx_thread_id != TX_THREAD_ID)
+  46              		.loc 1 94 10 is_stmt 1 view .LVU5
+  47              		.loc 1 94 13 is_stmt 0 view .LVU6
+  48 0008 0B48     		ldr	r0, .L10
+  49              	.LVL1:
+  50              		.loc 1 94 13 view .LVU7
+  51 000a DCF80040 		ldr	r4, [ip]
+  52 000e 8442     		cmp	r4, r0
+  53 0010 02D0     		beq	.L9
+  95:common/src/txe_thread_info_get.c ****     {
+  96:common/src/txe_thread_info_get.c **** 
+  97:common/src/txe_thread_info_get.c ****         /* Thread pointer is invalid, return appropriate error code.  */
+  98:common/src/txe_thread_info_get.c ****         status =  TX_THREAD_ERROR;
+  54              		.loc 1 98 16 view .LVU8
+  55 0012 0E20     		movs	r0, #14
+  56              	.LVL2:
+  99:common/src/txe_thread_info_get.c ****     }
+ 100:common/src/txe_thread_info_get.c ****     else
+ 101:common/src/txe_thread_info_get.c ****     {
+ 102:common/src/txe_thread_info_get.c **** 
+ 103:common/src/txe_thread_info_get.c ****         /* Call the actual thread information get service.  */
+ 104:common/src/txe_thread_info_get.c ****         status =  _tx_thread_info_get(thread_ptr, name, state, run_count, priority, preemption_thre
+ 105:common/src/txe_thread_info_get.c ****                             time_slice, next_thread, next_suspended_thread);
+ 106:common/src/txe_thread_info_get.c ****     }
+ 107:common/src/txe_thread_info_get.c **** 
+ 108:common/src/txe_thread_info_get.c ****     /* Return completion status.  */
+ 109:common/src/txe_thread_info_get.c ****     return(status);
+  57              		.loc 1 109 5 is_stmt 1 view .LVU9
+  58              	.L1:
+ 110:common/src/txe_thread_info_get.c **** }
+  59              		.loc 1 110 1 is_stmt 0 view .LVU10
+  60 0014 06B0     		add	sp, sp, #24
+  61              		.cfi_remember_state
+ARM GAS  /tmp/ccbogxoy.s 			page 4
+
+
+  62              		.cfi_def_cfa_offset 8
+  63              		@ sp needed
+  64 0016 10BD     		pop	{r4, pc}
+  65              	.LVL3:
+  66              	.L9:
+  67              		.cfi_restore_state
+ 104:common/src/txe_thread_info_get.c ****                             time_slice, next_thread, next_suspended_thread);
+  68              		.loc 1 104 9 is_stmt 1 view .LVU11
+ 104:common/src/txe_thread_info_get.c ****                             time_slice, next_thread, next_suspended_thread);
+  69              		.loc 1 104 19 is_stmt 0 view .LVU12
+  70 0018 0C98     		ldr	r0, [sp, #48]
+  71 001a 0490     		str	r0, [sp, #16]
+  72 001c 0B98     		ldr	r0, [sp, #44]
+  73 001e 0390     		str	r0, [sp, #12]
+  74 0020 0A98     		ldr	r0, [sp, #40]
+  75 0022 0290     		str	r0, [sp, #8]
+  76 0024 0998     		ldr	r0, [sp, #36]
+  77 0026 0190     		str	r0, [sp, #4]
+  78 0028 0898     		ldr	r0, [sp, #32]
+  79 002a 0090     		str	r0, [sp]
+  80 002c 6046     		mov	r0, ip
+  81 002e FFF7FEFF 		bl	_tx_thread_info_get
+  82              	.LVL4:
+ 104:common/src/txe_thread_info_get.c ****                             time_slice, next_thread, next_suspended_thread);
+  83              		.loc 1 104 19 view .LVU13
+  84 0032 EFE7     		b	.L1
+  85              	.LVL5:
+  86              	.L3:
+  87              		.cfi_def_cfa_offset 0
+  88              		.cfi_restore 4
+  89              		.cfi_restore 14
+  90:common/src/txe_thread_info_get.c ****     }
+  90              		.loc 1 90 16 view .LVU14
+  91 0034 0E20     		movs	r0, #14
+  92              	.LVL6:
+  93              		.loc 1 110 1 view .LVU15
+  94 0036 7047     		bx	lr
+  95              	.L11:
+  96              		.align	2
+  97              	.L10:
+  98 0038 44524854 		.word	1414025796
+  99              		.cfi_endproc
+ 100              	.LFE8:
+ 102              		.text
+ 103              	.Letext0:
+ 104              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+ 105              		.file 3 "common/inc/tx_api.h"
+ARM GAS  /tmp/ccbogxoy.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 txe_thread_info_get.c
+     /tmp/ccbogxoy.s:21     .text._txe_thread_info_get:00000000 $t
+     /tmp/ccbogxoy.s:27     .text._txe_thread_info_get:00000000 _txe_thread_info_get
+     /tmp/ccbogxoy.s:98     .text._txe_thread_info_get:00000038 $d
+
+UNDEFINED SYMBOLS
+_tx_thread_info_get

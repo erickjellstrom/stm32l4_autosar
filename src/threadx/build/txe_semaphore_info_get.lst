@@ -1,0 +1,231 @@
+ARM GAS  /tmp/ccHoRtiN.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"txe_semaphore_info_get.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/txe_semaphore_info_get.c"
+  20              		.section	.text._txe_semaphore_info_get,"ax",%progbits
+  21              		.align	1
+  22              		.global	_txe_semaphore_info_get
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_txe_semaphore_info_get:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/txe_semaphore_info_get.c **** /***************************************************************************
+   2:common/src/txe_semaphore_info_get.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/txe_semaphore_info_get.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/txe_semaphore_info_get.c ****  *
+   5:common/src/txe_semaphore_info_get.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/txe_semaphore_info_get.c ****  * terms of the MIT License which is available at
+   7:common/src/txe_semaphore_info_get.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/txe_semaphore_info_get.c ****  *
+   9:common/src/txe_semaphore_info_get.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/txe_semaphore_info_get.c ****  **************************************************************************/
+  11:common/src/txe_semaphore_info_get.c **** 
+  12:common/src/txe_semaphore_info_get.c **** 
+  13:common/src/txe_semaphore_info_get.c **** /**************************************************************************/
+  14:common/src/txe_semaphore_info_get.c **** /**************************************************************************/
+  15:common/src/txe_semaphore_info_get.c **** /**                                                                       */
+  16:common/src/txe_semaphore_info_get.c **** /** ThreadX Component                                                     */
+  17:common/src/txe_semaphore_info_get.c **** /**                                                                       */
+  18:common/src/txe_semaphore_info_get.c **** /**   Semaphore                                                           */
+  19:common/src/txe_semaphore_info_get.c **** /**                                                                       */
+  20:common/src/txe_semaphore_info_get.c **** /**************************************************************************/
+  21:common/src/txe_semaphore_info_get.c **** /**************************************************************************/
+  22:common/src/txe_semaphore_info_get.c **** 
+  23:common/src/txe_semaphore_info_get.c **** #define TX_SOURCE_CODE
+  24:common/src/txe_semaphore_info_get.c **** 
+  25:common/src/txe_semaphore_info_get.c **** 
+  26:common/src/txe_semaphore_info_get.c **** /* Include necessary system files.  */
+  27:common/src/txe_semaphore_info_get.c **** 
+  28:common/src/txe_semaphore_info_get.c **** #include "tx_api.h"
+  29:common/src/txe_semaphore_info_get.c **** #include "tx_semaphore.h"
+ARM GAS  /tmp/ccHoRtiN.s 			page 2
+
+
+  30:common/src/txe_semaphore_info_get.c **** 
+  31:common/src/txe_semaphore_info_get.c **** 
+  32:common/src/txe_semaphore_info_get.c **** /**************************************************************************/
+  33:common/src/txe_semaphore_info_get.c **** /*                                                                        */
+  34:common/src/txe_semaphore_info_get.c **** /*  FUNCTION                                               RELEASE        */
+  35:common/src/txe_semaphore_info_get.c **** /*                                                                        */
+  36:common/src/txe_semaphore_info_get.c **** /*    _txe_semaphore_info_get                             PORTABLE C      */
+  37:common/src/txe_semaphore_info_get.c **** /*                                                           6.1          */
+  38:common/src/txe_semaphore_info_get.c **** /*  AUTHOR                                                                */
+  39:common/src/txe_semaphore_info_get.c **** /*                                                                        */
+  40:common/src/txe_semaphore_info_get.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  41:common/src/txe_semaphore_info_get.c **** /*                                                                        */
+  42:common/src/txe_semaphore_info_get.c **** /*  DESCRIPTION                                                           */
+  43:common/src/txe_semaphore_info_get.c **** /*                                                                        */
+  44:common/src/txe_semaphore_info_get.c **** /*    This function checks for errors in the semaphore information get    */
+  45:common/src/txe_semaphore_info_get.c **** /*    service.                                                            */
+  46:common/src/txe_semaphore_info_get.c **** /*                                                                        */
+  47:common/src/txe_semaphore_info_get.c **** /*  INPUT                                                                 */
+  48:common/src/txe_semaphore_info_get.c **** /*                                                                        */
+  49:common/src/txe_semaphore_info_get.c **** /*    semaphore_ptr                     Pointer to semaphore control block*/
+  50:common/src/txe_semaphore_info_get.c **** /*    name                              Destination for the semaphore name*/
+  51:common/src/txe_semaphore_info_get.c **** /*    current_value                     Destination for current value of  */
+  52:common/src/txe_semaphore_info_get.c **** /*                                        the semaphore                   */
+  53:common/src/txe_semaphore_info_get.c **** /*    first_suspended                   Destination for pointer of first  */
+  54:common/src/txe_semaphore_info_get.c **** /*                                        thread suspended on semaphore   */
+  55:common/src/txe_semaphore_info_get.c **** /*    suspended_count                   Destination for suspended count   */
+  56:common/src/txe_semaphore_info_get.c **** /*    next_semaphore                    Destination for pointer to next   */
+  57:common/src/txe_semaphore_info_get.c **** /*                                        semaphore on the created list   */
+  58:common/src/txe_semaphore_info_get.c **** /*                                                                        */
+  59:common/src/txe_semaphore_info_get.c **** /*  OUTPUT                                                                */
+  60:common/src/txe_semaphore_info_get.c **** /*                                                                        */
+  61:common/src/txe_semaphore_info_get.c **** /*    TX_SEMAPHORE_ERROR                Invalid semaphore pointer         */
+  62:common/src/txe_semaphore_info_get.c **** /*    status                            Completion status                 */
+  63:common/src/txe_semaphore_info_get.c **** /*                                                                        */
+  64:common/src/txe_semaphore_info_get.c **** /*  CALLS                                                                 */
+  65:common/src/txe_semaphore_info_get.c **** /*                                                                        */
+  66:common/src/txe_semaphore_info_get.c **** /*    _tx_semaphore_info_get            Actual semaphore info get service */
+  67:common/src/txe_semaphore_info_get.c **** /*                                                                        */
+  68:common/src/txe_semaphore_info_get.c **** /*  CALLED BY                                                             */
+  69:common/src/txe_semaphore_info_get.c **** /*                                                                        */
+  70:common/src/txe_semaphore_info_get.c **** /*    Application Code                                                    */
+  71:common/src/txe_semaphore_info_get.c **** /*                                                                        */
+  72:common/src/txe_semaphore_info_get.c **** /**************************************************************************/
+  73:common/src/txe_semaphore_info_get.c **** UINT  _txe_semaphore_info_get(TX_SEMAPHORE *semaphore_ptr, CHAR **name, ULONG *current_value,
+  74:common/src/txe_semaphore_info_get.c ****                     TX_THREAD **first_suspended, ULONG *suspended_count,
+  75:common/src/txe_semaphore_info_get.c ****                     TX_SEMAPHORE **next_semaphore)
+  76:common/src/txe_semaphore_info_get.c **** {
+  30              		.loc 1 76 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 8, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  77:common/src/txe_semaphore_info_get.c **** 
+  78:common/src/txe_semaphore_info_get.c **** UINT        status;
+  34              		.loc 1 78 1 view .LVU1
+  79:common/src/txe_semaphore_info_get.c **** 
+  80:common/src/txe_semaphore_info_get.c **** 
+  81:common/src/txe_semaphore_info_get.c ****     /* Check for an invalid semaphore pointer.  */
+ARM GAS  /tmp/ccHoRtiN.s 			page 3
+
+
+  82:common/src/txe_semaphore_info_get.c ****     if (semaphore_ptr == TX_NULL)
+  35              		.loc 1 82 5 view .LVU2
+  36              		.loc 1 82 8 is_stmt 0 view .LVU3
+  37 0000 90B1     		cbz	r0, .L3
+  76:common/src/txe_semaphore_info_get.c **** 
+  38              		.loc 1 76 1 view .LVU4
+  39 0002 10B5     		push	{r4, lr}
+  40              		.cfi_def_cfa_offset 8
+  41              		.cfi_offset 4, -8
+  42              		.cfi_offset 14, -4
+  43 0004 82B0     		sub	sp, sp, #8
+  44              		.cfi_def_cfa_offset 16
+  45 0006 8446     		mov	ip, r0
+  83:common/src/txe_semaphore_info_get.c ****     {
+  84:common/src/txe_semaphore_info_get.c **** 
+  85:common/src/txe_semaphore_info_get.c ****         /* Semaphore pointer is invalid, return appropriate error code.  */
+  86:common/src/txe_semaphore_info_get.c ****         status =  TX_SEMAPHORE_ERROR;
+  87:common/src/txe_semaphore_info_get.c ****     }
+  88:common/src/txe_semaphore_info_get.c **** 
+  89:common/src/txe_semaphore_info_get.c ****     /* Now check for a valid semaphore ID.  */
+  90:common/src/txe_semaphore_info_get.c ****     else if (semaphore_ptr -> tx_semaphore_id != TX_SEMAPHORE_ID)
+  46              		.loc 1 90 10 is_stmt 1 view .LVU5
+  47              		.loc 1 90 13 is_stmt 0 view .LVU6
+  48 0008 0848     		ldr	r0, .L10
+  49              	.LVL1:
+  50              		.loc 1 90 13 view .LVU7
+  51 000a DCF80040 		ldr	r4, [ip]
+  52 000e 8442     		cmp	r4, r0
+  53 0010 02D0     		beq	.L9
+  91:common/src/txe_semaphore_info_get.c ****     {
+  92:common/src/txe_semaphore_info_get.c **** 
+  93:common/src/txe_semaphore_info_get.c ****         /* Semaphore pointer is invalid, return appropriate error code.  */
+  94:common/src/txe_semaphore_info_get.c ****         status =  TX_SEMAPHORE_ERROR;
+  54              		.loc 1 94 16 view .LVU8
+  55 0012 0C20     		movs	r0, #12
+  56              	.LVL2:
+  95:common/src/txe_semaphore_info_get.c ****     }
+  96:common/src/txe_semaphore_info_get.c ****     else
+  97:common/src/txe_semaphore_info_get.c ****     {
+  98:common/src/txe_semaphore_info_get.c **** 
+  99:common/src/txe_semaphore_info_get.c ****         /* Otherwise, call the actual semaphore information get service.  */
+ 100:common/src/txe_semaphore_info_get.c ****         status =  _tx_semaphore_info_get(semaphore_ptr, name, current_value, first_suspended,
+ 101:common/src/txe_semaphore_info_get.c ****                                                                 suspended_count, next_semaphore);
+ 102:common/src/txe_semaphore_info_get.c ****     }
+ 103:common/src/txe_semaphore_info_get.c **** 
+ 104:common/src/txe_semaphore_info_get.c ****     /* Return completion status.  */
+ 105:common/src/txe_semaphore_info_get.c ****     return(status);
+  57              		.loc 1 105 5 is_stmt 1 view .LVU9
+  58              	.L1:
+ 106:common/src/txe_semaphore_info_get.c **** }
+  59              		.loc 1 106 1 is_stmt 0 view .LVU10
+  60 0014 02B0     		add	sp, sp, #8
+  61              		.cfi_remember_state
+  62              		.cfi_def_cfa_offset 8
+  63              		@ sp needed
+  64 0016 10BD     		pop	{r4, pc}
+  65              	.LVL3:
+ARM GAS  /tmp/ccHoRtiN.s 			page 4
+
+
+  66              	.L9:
+  67              		.cfi_restore_state
+ 100:common/src/txe_semaphore_info_get.c ****                                                                 suspended_count, next_semaphore);
+  68              		.loc 1 100 9 is_stmt 1 view .LVU11
+ 100:common/src/txe_semaphore_info_get.c ****                                                                 suspended_count, next_semaphore);
+  69              		.loc 1 100 19 is_stmt 0 view .LVU12
+  70 0018 0598     		ldr	r0, [sp, #20]
+  71 001a 0190     		str	r0, [sp, #4]
+  72 001c 0498     		ldr	r0, [sp, #16]
+  73 001e 0090     		str	r0, [sp]
+  74 0020 6046     		mov	r0, ip
+  75 0022 FFF7FEFF 		bl	_tx_semaphore_info_get
+  76              	.LVL4:
+ 100:common/src/txe_semaphore_info_get.c ****                                                                 suspended_count, next_semaphore);
+  77              		.loc 1 100 19 view .LVU13
+  78 0026 F5E7     		b	.L1
+  79              	.LVL5:
+  80              	.L3:
+  81              		.cfi_def_cfa_offset 0
+  82              		.cfi_restore 4
+  83              		.cfi_restore 14
+  86:common/src/txe_semaphore_info_get.c ****     }
+  84              		.loc 1 86 16 view .LVU14
+  85 0028 0C20     		movs	r0, #12
+  86              	.LVL6:
+  87              		.loc 1 106 1 view .LVU15
+  88 002a 7047     		bx	lr
+  89              	.L11:
+  90              		.align	2
+  91              	.L10:
+  92 002c 414D4553 		.word	1397050689
+  93              		.cfi_endproc
+  94              	.LFE8:
+  96              		.text
+  97              	.Letext0:
+  98              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+  99              		.file 3 "common/inc/tx_api.h"
+ARM GAS  /tmp/ccHoRtiN.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 txe_semaphore_info_get.c
+     /tmp/ccHoRtiN.s:21     .text._txe_semaphore_info_get:00000000 $t
+     /tmp/ccHoRtiN.s:27     .text._txe_semaphore_info_get:00000000 _txe_semaphore_info_get
+     /tmp/ccHoRtiN.s:92     .text._txe_semaphore_info_get:0000002c $d
+
+UNDEFINED SYMBOLS
+_tx_semaphore_info_get

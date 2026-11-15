@@ -1,0 +1,274 @@
+ARM GAS  /tmp/ccvPPwzC.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tx_queue_performance_system_info_get.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/tx_queue_performance_system_info_get.c"
+  20              		.section	.text._tx_queue_performance_system_info_get,"ax",%progbits
+  21              		.align	1
+  22              		.global	_tx_queue_performance_system_info_get
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_tx_queue_performance_system_info_get:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/tx_queue_performance_system_info_get.c **** /***************************************************************************
+   2:common/src/tx_queue_performance_system_info_get.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/tx_queue_performance_system_info_get.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/tx_queue_performance_system_info_get.c ****  *
+   5:common/src/tx_queue_performance_system_info_get.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/tx_queue_performance_system_info_get.c ****  * terms of the MIT License which is available at
+   7:common/src/tx_queue_performance_system_info_get.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/tx_queue_performance_system_info_get.c ****  *
+   9:common/src/tx_queue_performance_system_info_get.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/tx_queue_performance_system_info_get.c ****  **************************************************************************/
+  11:common/src/tx_queue_performance_system_info_get.c **** 
+  12:common/src/tx_queue_performance_system_info_get.c **** 
+  13:common/src/tx_queue_performance_system_info_get.c **** /**************************************************************************/
+  14:common/src/tx_queue_performance_system_info_get.c **** /**************************************************************************/
+  15:common/src/tx_queue_performance_system_info_get.c **** /**                                                                       */
+  16:common/src/tx_queue_performance_system_info_get.c **** /** ThreadX Component                                                     */
+  17:common/src/tx_queue_performance_system_info_get.c **** /**                                                                       */
+  18:common/src/tx_queue_performance_system_info_get.c **** /**   Queue                                                               */
+  19:common/src/tx_queue_performance_system_info_get.c **** /**                                                                       */
+  20:common/src/tx_queue_performance_system_info_get.c **** /**************************************************************************/
+  21:common/src/tx_queue_performance_system_info_get.c **** /**************************************************************************/
+  22:common/src/tx_queue_performance_system_info_get.c **** 
+  23:common/src/tx_queue_performance_system_info_get.c **** #define TX_SOURCE_CODE
+  24:common/src/tx_queue_performance_system_info_get.c **** 
+  25:common/src/tx_queue_performance_system_info_get.c **** 
+  26:common/src/tx_queue_performance_system_info_get.c **** /* Include necessary system files.  */
+  27:common/src/tx_queue_performance_system_info_get.c **** 
+  28:common/src/tx_queue_performance_system_info_get.c **** #include "tx_api.h"
+  29:common/src/tx_queue_performance_system_info_get.c **** #include "tx_queue.h"
+ARM GAS  /tmp/ccvPPwzC.s 			page 2
+
+
+  30:common/src/tx_queue_performance_system_info_get.c **** #ifdef TX_QUEUE_ENABLE_PERFORMANCE_INFO
+  31:common/src/tx_queue_performance_system_info_get.c **** #include "tx_trace.h"
+  32:common/src/tx_queue_performance_system_info_get.c **** #endif
+  33:common/src/tx_queue_performance_system_info_get.c **** 
+  34:common/src/tx_queue_performance_system_info_get.c **** 
+  35:common/src/tx_queue_performance_system_info_get.c **** /**************************************************************************/
+  36:common/src/tx_queue_performance_system_info_get.c **** /*                                                                        */
+  37:common/src/tx_queue_performance_system_info_get.c **** /*  FUNCTION                                               RELEASE        */
+  38:common/src/tx_queue_performance_system_info_get.c **** /*                                                                        */
+  39:common/src/tx_queue_performance_system_info_get.c **** /*    _tx_queue_performance_system_info_get               PORTABLE C      */
+  40:common/src/tx_queue_performance_system_info_get.c **** /*                                                           6.1          */
+  41:common/src/tx_queue_performance_system_info_get.c **** /*  AUTHOR                                                                */
+  42:common/src/tx_queue_performance_system_info_get.c **** /*                                                                        */
+  43:common/src/tx_queue_performance_system_info_get.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  44:common/src/tx_queue_performance_system_info_get.c **** /*                                                                        */
+  45:common/src/tx_queue_performance_system_info_get.c **** /*  DESCRIPTION                                                           */
+  46:common/src/tx_queue_performance_system_info_get.c **** /*                                                                        */
+  47:common/src/tx_queue_performance_system_info_get.c **** /*    This function retrieves queue system performance information.       */
+  48:common/src/tx_queue_performance_system_info_get.c **** /*                                                                        */
+  49:common/src/tx_queue_performance_system_info_get.c **** /*  INPUT                                                                 */
+  50:common/src/tx_queue_performance_system_info_get.c **** /*                                                                        */
+  51:common/src/tx_queue_performance_system_info_get.c **** /*    messages_sent                     Destination for total messages    */
+  52:common/src/tx_queue_performance_system_info_get.c **** /*                                        sent                            */
+  53:common/src/tx_queue_performance_system_info_get.c **** /*    messages_received                 Destination for total messages    */
+  54:common/src/tx_queue_performance_system_info_get.c **** /*                                        received                        */
+  55:common/src/tx_queue_performance_system_info_get.c **** /*    empty_suspensions                 Destination for total empty       */
+  56:common/src/tx_queue_performance_system_info_get.c **** /*                                        queue suspensions               */
+  57:common/src/tx_queue_performance_system_info_get.c **** /*    full_suspensions                  Destination for total full        */
+  58:common/src/tx_queue_performance_system_info_get.c **** /*                                        queue suspensions               */
+  59:common/src/tx_queue_performance_system_info_get.c **** /*    full_errors                       Destination for total queue full  */
+  60:common/src/tx_queue_performance_system_info_get.c **** /*                                        errors returned - no suspension */
+  61:common/src/tx_queue_performance_system_info_get.c **** /*    timeouts                          Destination for total number of   */
+  62:common/src/tx_queue_performance_system_info_get.c **** /*                                        timeouts                        */
+  63:common/src/tx_queue_performance_system_info_get.c **** /*                                                                        */
+  64:common/src/tx_queue_performance_system_info_get.c **** /*  OUTPUT                                                                */
+  65:common/src/tx_queue_performance_system_info_get.c **** /*                                                                        */
+  66:common/src/tx_queue_performance_system_info_get.c **** /*    status                            Completion status                 */
+  67:common/src/tx_queue_performance_system_info_get.c **** /*                                                                        */
+  68:common/src/tx_queue_performance_system_info_get.c **** /*  CALLS                                                                 */
+  69:common/src/tx_queue_performance_system_info_get.c **** /*                                                                        */
+  70:common/src/tx_queue_performance_system_info_get.c **** /*    None                                                                */
+  71:common/src/tx_queue_performance_system_info_get.c **** /*                                                                        */
+  72:common/src/tx_queue_performance_system_info_get.c **** /*  CALLED BY                                                             */
+  73:common/src/tx_queue_performance_system_info_get.c **** /*                                                                        */
+  74:common/src/tx_queue_performance_system_info_get.c **** /*    Application Code                                                    */
+  75:common/src/tx_queue_performance_system_info_get.c **** /*                                                                        */
+  76:common/src/tx_queue_performance_system_info_get.c **** /**************************************************************************/
+  77:common/src/tx_queue_performance_system_info_get.c **** UINT  _tx_queue_performance_system_info_get(ULONG *messages_sent, ULONG *messages_received,
+  78:common/src/tx_queue_performance_system_info_get.c ****                     ULONG *empty_suspensions, ULONG *full_suspensions, ULONG *full_errors, ULONG *t
+  79:common/src/tx_queue_performance_system_info_get.c **** {
+  30              		.loc 1 79 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 8, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+  80:common/src/tx_queue_performance_system_info_get.c **** 
+  81:common/src/tx_queue_performance_system_info_get.c **** #ifdef TX_QUEUE_ENABLE_PERFORMANCE_INFO
+ARM GAS  /tmp/ccvPPwzC.s 			page 3
+
+
+  82:common/src/tx_queue_performance_system_info_get.c **** 
+  83:common/src/tx_queue_performance_system_info_get.c **** TX_INTERRUPT_SAVE_AREA
+  84:common/src/tx_queue_performance_system_info_get.c **** 
+  85:common/src/tx_queue_performance_system_info_get.c **** 
+  86:common/src/tx_queue_performance_system_info_get.c ****     /* Disable interrupts.  */
+  87:common/src/tx_queue_performance_system_info_get.c ****     TX_DISABLE
+  88:common/src/tx_queue_performance_system_info_get.c **** 
+  89:common/src/tx_queue_performance_system_info_get.c ****     /* If trace is enabled, insert this event into the trace buffer.  */
+  90:common/src/tx_queue_performance_system_info_get.c ****     TX_TRACE_IN_LINE_INSERT(TX_TRACE_QUEUE_PERFORMANCE_SYSTEM_INFO_GET, 0, 0, 0, 0, TX_TRACE_QUEUE_
+  91:common/src/tx_queue_performance_system_info_get.c **** 
+  92:common/src/tx_queue_performance_system_info_get.c ****     /* Log this kernel call.  */
+  93:common/src/tx_queue_performance_system_info_get.c ****     TX_EL_QUEUE_PERFORMANCE_SYSTEM_INFO_GET_INSERT
+  94:common/src/tx_queue_performance_system_info_get.c **** 
+  95:common/src/tx_queue_performance_system_info_get.c ****     /* Retrieve all the pertinent information and return it in the supplied
+  96:common/src/tx_queue_performance_system_info_get.c ****        destinations.  */
+  97:common/src/tx_queue_performance_system_info_get.c **** 
+  98:common/src/tx_queue_performance_system_info_get.c ****     /* Retrieve the total number of queue messages sent.  */
+  99:common/src/tx_queue_performance_system_info_get.c ****     if (messages_sent != TX_NULL)
+ 100:common/src/tx_queue_performance_system_info_get.c ****     {
+ 101:common/src/tx_queue_performance_system_info_get.c **** 
+ 102:common/src/tx_queue_performance_system_info_get.c ****         *messages_sent =  _tx_queue_performance_messages_sent_count;
+ 103:common/src/tx_queue_performance_system_info_get.c ****     }
+ 104:common/src/tx_queue_performance_system_info_get.c **** 
+ 105:common/src/tx_queue_performance_system_info_get.c ****     /* Retrieve the total number of queue messages received.  */
+ 106:common/src/tx_queue_performance_system_info_get.c ****     if (messages_received != TX_NULL)
+ 107:common/src/tx_queue_performance_system_info_get.c ****     {
+ 108:common/src/tx_queue_performance_system_info_get.c **** 
+ 109:common/src/tx_queue_performance_system_info_get.c ****         *messages_received =  _tx_queue_performance__messages_received_count;
+ 110:common/src/tx_queue_performance_system_info_get.c ****     }
+ 111:common/src/tx_queue_performance_system_info_get.c **** 
+ 112:common/src/tx_queue_performance_system_info_get.c ****     /* Retrieve the total number of empty queue suspensions.  */
+ 113:common/src/tx_queue_performance_system_info_get.c ****     if (empty_suspensions != TX_NULL)
+ 114:common/src/tx_queue_performance_system_info_get.c ****     {
+ 115:common/src/tx_queue_performance_system_info_get.c **** 
+ 116:common/src/tx_queue_performance_system_info_get.c ****         *empty_suspensions =  _tx_queue_performance_empty_suspension_count;
+ 117:common/src/tx_queue_performance_system_info_get.c ****     }
+ 118:common/src/tx_queue_performance_system_info_get.c **** 
+ 119:common/src/tx_queue_performance_system_info_get.c ****     /* Retrieve the total number of full queue suspensions.  */
+ 120:common/src/tx_queue_performance_system_info_get.c ****     if (full_suspensions != TX_NULL)
+ 121:common/src/tx_queue_performance_system_info_get.c ****     {
+ 122:common/src/tx_queue_performance_system_info_get.c **** 
+ 123:common/src/tx_queue_performance_system_info_get.c ****         *full_suspensions =  _tx_queue_performance_full_suspension_count;
+ 124:common/src/tx_queue_performance_system_info_get.c ****     }
+ 125:common/src/tx_queue_performance_system_info_get.c **** 
+ 126:common/src/tx_queue_performance_system_info_get.c ****     /* Retrieve the total number of full errors.  */
+ 127:common/src/tx_queue_performance_system_info_get.c ****     if (full_errors != TX_NULL)
+ 128:common/src/tx_queue_performance_system_info_get.c ****     {
+ 129:common/src/tx_queue_performance_system_info_get.c **** 
+ 130:common/src/tx_queue_performance_system_info_get.c ****         *full_errors =  _tx_queue_performance_full_error_count;
+ 131:common/src/tx_queue_performance_system_info_get.c ****     }
+ 132:common/src/tx_queue_performance_system_info_get.c **** 
+ 133:common/src/tx_queue_performance_system_info_get.c ****     /* Retrieve the total number of queue timeouts.  */
+ 134:common/src/tx_queue_performance_system_info_get.c ****     if (timeouts != TX_NULL)
+ 135:common/src/tx_queue_performance_system_info_get.c ****     {
+ 136:common/src/tx_queue_performance_system_info_get.c **** 
+ 137:common/src/tx_queue_performance_system_info_get.c ****         *timeouts =  _tx_queue_performance_timeout_count;
+ 138:common/src/tx_queue_performance_system_info_get.c ****     }
+ARM GAS  /tmp/ccvPPwzC.s 			page 4
+
+
+ 139:common/src/tx_queue_performance_system_info_get.c **** 
+ 140:common/src/tx_queue_performance_system_info_get.c ****     /* Restore interrupts.  */
+ 141:common/src/tx_queue_performance_system_info_get.c ****     TX_RESTORE
+ 142:common/src/tx_queue_performance_system_info_get.c **** 
+ 143:common/src/tx_queue_performance_system_info_get.c ****     /* Return completion status.  */
+ 144:common/src/tx_queue_performance_system_info_get.c ****     return(TX_SUCCESS);
+ 145:common/src/tx_queue_performance_system_info_get.c **** 
+ 146:common/src/tx_queue_performance_system_info_get.c **** #else
+ 147:common/src/tx_queue_performance_system_info_get.c **** 
+ 148:common/src/tx_queue_performance_system_info_get.c **** UINT        status;
+  35              		.loc 1 148 1 view .LVU1
+ 149:common/src/tx_queue_performance_system_info_get.c **** 
+ 150:common/src/tx_queue_performance_system_info_get.c **** 
+ 151:common/src/tx_queue_performance_system_info_get.c ****     /* Access input arguments just for the sake of lint, MISRA, etc.  */
+ 152:common/src/tx_queue_performance_system_info_get.c ****     if (messages_sent != TX_NULL)
+  36              		.loc 1 152 5 view .LVU2
+ 153:common/src/tx_queue_performance_system_info_get.c ****     {
+ 154:common/src/tx_queue_performance_system_info_get.c **** 
+ 155:common/src/tx_queue_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 156:common/src/tx_queue_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 157:common/src/tx_queue_performance_system_info_get.c ****     }
+ 158:common/src/tx_queue_performance_system_info_get.c ****     else if (messages_received != TX_NULL)
+  37              		.loc 1 158 10 view .LVU3
+ 159:common/src/tx_queue_performance_system_info_get.c ****     {
+ 160:common/src/tx_queue_performance_system_info_get.c **** 
+ 161:common/src/tx_queue_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 162:common/src/tx_queue_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 163:common/src/tx_queue_performance_system_info_get.c ****     }
+ 164:common/src/tx_queue_performance_system_info_get.c ****     else if (empty_suspensions != TX_NULL)
+  38              		.loc 1 164 10 view .LVU4
+ 165:common/src/tx_queue_performance_system_info_get.c ****     {
+ 166:common/src/tx_queue_performance_system_info_get.c **** 
+ 167:common/src/tx_queue_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 168:common/src/tx_queue_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 169:common/src/tx_queue_performance_system_info_get.c ****     }
+ 170:common/src/tx_queue_performance_system_info_get.c ****     else if (full_suspensions != TX_NULL)
+  39              		.loc 1 170 10 view .LVU5
+ 171:common/src/tx_queue_performance_system_info_get.c ****     {
+ 172:common/src/tx_queue_performance_system_info_get.c **** 
+ 173:common/src/tx_queue_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 174:common/src/tx_queue_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 175:common/src/tx_queue_performance_system_info_get.c ****     }
+ 176:common/src/tx_queue_performance_system_info_get.c ****     else if (full_errors != TX_NULL)
+  40              		.loc 1 176 10 view .LVU6
+ 177:common/src/tx_queue_performance_system_info_get.c ****     {
+ 178:common/src/tx_queue_performance_system_info_get.c **** 
+ 179:common/src/tx_queue_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 180:common/src/tx_queue_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 181:common/src/tx_queue_performance_system_info_get.c ****     }
+ 182:common/src/tx_queue_performance_system_info_get.c ****     else if (timeouts != TX_NULL)
+  41              		.loc 1 182 10 view .LVU7
+ 183:common/src/tx_queue_performance_system_info_get.c ****     {
+ 184:common/src/tx_queue_performance_system_info_get.c **** 
+ 185:common/src/tx_queue_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 186:common/src/tx_queue_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 187:common/src/tx_queue_performance_system_info_get.c ****     }
+ 188:common/src/tx_queue_performance_system_info_get.c ****     else
+ARM GAS  /tmp/ccvPPwzC.s 			page 5
+
+
+ 189:common/src/tx_queue_performance_system_info_get.c ****     {
+ 190:common/src/tx_queue_performance_system_info_get.c **** 
+ 191:common/src/tx_queue_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 192:common/src/tx_queue_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+  42              		.loc 1 192 9 view .LVU8
+ 193:common/src/tx_queue_performance_system_info_get.c ****     }
+ 194:common/src/tx_queue_performance_system_info_get.c **** 
+ 195:common/src/tx_queue_performance_system_info_get.c ****     /* Return completion status.  */
+ 196:common/src/tx_queue_performance_system_info_get.c ****     return(status);
+  43              		.loc 1 196 5 view .LVU9
+ 197:common/src/tx_queue_performance_system_info_get.c **** #endif
+ 198:common/src/tx_queue_performance_system_info_get.c **** }
+  44              		.loc 1 198 1 is_stmt 0 view .LVU10
+  45 0000 FF20     		movs	r0, #255
+  46              	.LVL1:
+  47              		.loc 1 198 1 view .LVU11
+  48 0002 7047     		bx	lr
+  49              		.cfi_endproc
+  50              	.LFE8:
+  52              		.text
+  53              	.Letext0:
+  54              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+ARM GAS  /tmp/ccvPPwzC.s 			page 6
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tx_queue_performance_system_info_get.c
+     /tmp/ccvPPwzC.s:21     .text._tx_queue_performance_system_info_get:00000000 $t
+     /tmp/ccvPPwzC.s:27     .text._tx_queue_performance_system_info_get:00000000 _tx_queue_performance_system_info_get
+
+NO UNDEFINED SYMBOLS

@@ -1,0 +1,205 @@
+ARM GAS  /tmp/cc0KxMEp.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"txe_block_pool_prioritize.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/txe_block_pool_prioritize.c"
+  20              		.section	.text._txe_block_pool_prioritize,"ax",%progbits
+  21              		.align	1
+  22              		.global	_txe_block_pool_prioritize
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_txe_block_pool_prioritize:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/txe_block_pool_prioritize.c **** /***************************************************************************
+   2:common/src/txe_block_pool_prioritize.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/txe_block_pool_prioritize.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/txe_block_pool_prioritize.c ****  *
+   5:common/src/txe_block_pool_prioritize.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/txe_block_pool_prioritize.c ****  * terms of the MIT License which is available at
+   7:common/src/txe_block_pool_prioritize.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/txe_block_pool_prioritize.c ****  *
+   9:common/src/txe_block_pool_prioritize.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/txe_block_pool_prioritize.c ****  **************************************************************************/
+  11:common/src/txe_block_pool_prioritize.c **** 
+  12:common/src/txe_block_pool_prioritize.c **** 
+  13:common/src/txe_block_pool_prioritize.c **** /**************************************************************************/
+  14:common/src/txe_block_pool_prioritize.c **** /**************************************************************************/
+  15:common/src/txe_block_pool_prioritize.c **** /**                                                                       */
+  16:common/src/txe_block_pool_prioritize.c **** /** ThreadX Component                                                     */
+  17:common/src/txe_block_pool_prioritize.c **** /**                                                                       */
+  18:common/src/txe_block_pool_prioritize.c **** /**   Block Pool                                                          */
+  19:common/src/txe_block_pool_prioritize.c **** /**                                                                       */
+  20:common/src/txe_block_pool_prioritize.c **** /**************************************************************************/
+  21:common/src/txe_block_pool_prioritize.c **** /**************************************************************************/
+  22:common/src/txe_block_pool_prioritize.c **** 
+  23:common/src/txe_block_pool_prioritize.c **** #define TX_SOURCE_CODE
+  24:common/src/txe_block_pool_prioritize.c **** 
+  25:common/src/txe_block_pool_prioritize.c **** 
+  26:common/src/txe_block_pool_prioritize.c **** /* Include necessary system files.  */
+  27:common/src/txe_block_pool_prioritize.c **** 
+  28:common/src/txe_block_pool_prioritize.c **** #include "tx_api.h"
+  29:common/src/txe_block_pool_prioritize.c **** #include "tx_block_pool.h"
+ARM GAS  /tmp/cc0KxMEp.s 			page 2
+
+
+  30:common/src/txe_block_pool_prioritize.c **** 
+  31:common/src/txe_block_pool_prioritize.c **** 
+  32:common/src/txe_block_pool_prioritize.c **** /**************************************************************************/
+  33:common/src/txe_block_pool_prioritize.c **** /*                                                                        */
+  34:common/src/txe_block_pool_prioritize.c **** /*  FUNCTION                                               RELEASE        */
+  35:common/src/txe_block_pool_prioritize.c **** /*                                                                        */
+  36:common/src/txe_block_pool_prioritize.c **** /*    _tx_block_pool_prioritize                           PORTABLE C      */
+  37:common/src/txe_block_pool_prioritize.c **** /*                                                           6.1          */
+  38:common/src/txe_block_pool_prioritize.c **** /*  AUTHOR                                                                */
+  39:common/src/txe_block_pool_prioritize.c **** /*                                                                        */
+  40:common/src/txe_block_pool_prioritize.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  41:common/src/txe_block_pool_prioritize.c **** /*                                                                        */
+  42:common/src/txe_block_pool_prioritize.c **** /*  DESCRIPTION                                                           */
+  43:common/src/txe_block_pool_prioritize.c **** /*                                                                        */
+  44:common/src/txe_block_pool_prioritize.c **** /*    This function checks for errors in the block pool prioritize call.  */
+  45:common/src/txe_block_pool_prioritize.c **** /*                                                                        */
+  46:common/src/txe_block_pool_prioritize.c **** /*  INPUT                                                                 */
+  47:common/src/txe_block_pool_prioritize.c **** /*                                                                        */
+  48:common/src/txe_block_pool_prioritize.c **** /*    pool_ptr                          Pointer to pool control block     */
+  49:common/src/txe_block_pool_prioritize.c **** /*                                                                        */
+  50:common/src/txe_block_pool_prioritize.c **** /*  OUTPUT                                                                */
+  51:common/src/txe_block_pool_prioritize.c **** /*                                                                        */
+  52:common/src/txe_block_pool_prioritize.c **** /*    status                            Completion status                 */
+  53:common/src/txe_block_pool_prioritize.c **** /*                                                                        */
+  54:common/src/txe_block_pool_prioritize.c **** /*  CALLS                                                                 */
+  55:common/src/txe_block_pool_prioritize.c **** /*                                                                        */
+  56:common/src/txe_block_pool_prioritize.c **** /*    _tx_block_pool_prioritize         Actual block pool prioritize      */
+  57:common/src/txe_block_pool_prioritize.c **** /*                                        function                        */
+  58:common/src/txe_block_pool_prioritize.c **** /*                                                                        */
+  59:common/src/txe_block_pool_prioritize.c **** /*  CALLED BY                                                             */
+  60:common/src/txe_block_pool_prioritize.c **** /*                                                                        */
+  61:common/src/txe_block_pool_prioritize.c **** /*    Application Code                                                    */
+  62:common/src/txe_block_pool_prioritize.c **** /*                                                                        */
+  63:common/src/txe_block_pool_prioritize.c **** /**************************************************************************/
+  64:common/src/txe_block_pool_prioritize.c **** UINT  _txe_block_pool_prioritize(TX_BLOCK_POOL *pool_ptr)
+  65:common/src/txe_block_pool_prioritize.c **** {
+  30              		.loc 1 65 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  66:common/src/txe_block_pool_prioritize.c **** 
+  67:common/src/txe_block_pool_prioritize.c **** UINT    status;
+  34              		.loc 1 67 1 view .LVU1
+  68:common/src/txe_block_pool_prioritize.c **** 
+  69:common/src/txe_block_pool_prioritize.c **** 
+  70:common/src/txe_block_pool_prioritize.c ****     /* Check for an invalid block memory pool pointer.  */
+  71:common/src/txe_block_pool_prioritize.c ****     if (pool_ptr == TX_NULL)
+  35              		.loc 1 71 5 view .LVU2
+  36              		.loc 1 71 8 is_stmt 0 view .LVU3
+  37 0000 48B1     		cbz	r0, .L3
+  65:common/src/txe_block_pool_prioritize.c **** 
+  38              		.loc 1 65 1 view .LVU4
+  39 0002 08B5     		push	{r3, lr}
+  40              		.cfi_def_cfa_offset 8
+  41              		.cfi_offset 3, -8
+  42              		.cfi_offset 14, -4
+  72:common/src/txe_block_pool_prioritize.c ****     {
+ARM GAS  /tmp/cc0KxMEp.s 			page 3
+
+
+  73:common/src/txe_block_pool_prioritize.c **** 
+  74:common/src/txe_block_pool_prioritize.c ****         /* Block memory pointer is invalid, return appropriate error code.  */
+  75:common/src/txe_block_pool_prioritize.c ****         status =  TX_POOL_ERROR;
+  76:common/src/txe_block_pool_prioritize.c ****     }
+  77:common/src/txe_block_pool_prioritize.c **** 
+  78:common/src/txe_block_pool_prioritize.c ****     /* Now check for invalid pool ID.  */
+  79:common/src/txe_block_pool_prioritize.c ****     else if (pool_ptr -> tx_block_pool_id != TX_BLOCK_POOL_ID)
+  43              		.loc 1 79 10 is_stmt 1 view .LVU5
+  44              		.loc 1 79 23 is_stmt 0 view .LVU6
+  45 0004 0168     		ldr	r1, [r0]
+  46              		.loc 1 79 13 view .LVU7
+  47 0006 054A     		ldr	r2, .L10
+  48 0008 9142     		cmp	r1, r2
+  49 000a 01D0     		beq	.L9
+  80:common/src/txe_block_pool_prioritize.c ****     {
+  81:common/src/txe_block_pool_prioritize.c **** 
+  82:common/src/txe_block_pool_prioritize.c ****         /* Block memory pointer is invalid, return appropriate error code.  */
+  83:common/src/txe_block_pool_prioritize.c ****         status =  TX_POOL_ERROR;
+  50              		.loc 1 83 16 view .LVU8
+  51 000c 0220     		movs	r0, #2
+  52              	.LVL1:
+  84:common/src/txe_block_pool_prioritize.c ****     }
+  85:common/src/txe_block_pool_prioritize.c ****     else
+  86:common/src/txe_block_pool_prioritize.c ****     {
+  87:common/src/txe_block_pool_prioritize.c **** 
+  88:common/src/txe_block_pool_prioritize.c ****         /* Call actual block pool prioritize function.  */
+  89:common/src/txe_block_pool_prioritize.c ****         status =  _tx_block_pool_prioritize(pool_ptr);
+  90:common/src/txe_block_pool_prioritize.c ****     }
+  91:common/src/txe_block_pool_prioritize.c **** 
+  92:common/src/txe_block_pool_prioritize.c ****     /* Return completion status.  */
+  93:common/src/txe_block_pool_prioritize.c ****     return(status);
+  53              		.loc 1 93 5 is_stmt 1 view .LVU9
+  54              	.L1:
+  94:common/src/txe_block_pool_prioritize.c **** }
+  55              		.loc 1 94 1 is_stmt 0 view .LVU10
+  56 000e 08BD     		pop	{r3, pc}
+  57              	.LVL2:
+  58              	.L9:
+  89:common/src/txe_block_pool_prioritize.c ****     }
+  59              		.loc 1 89 9 is_stmt 1 view .LVU11
+  89:common/src/txe_block_pool_prioritize.c ****     }
+  60              		.loc 1 89 19 is_stmt 0 view .LVU12
+  61 0010 FFF7FEFF 		bl	_tx_block_pool_prioritize
+  62              	.LVL3:
+  89:common/src/txe_block_pool_prioritize.c ****     }
+  63              		.loc 1 89 19 view .LVU13
+  64 0014 FBE7     		b	.L1
+  65              	.LVL4:
+  66              	.L3:
+  67              		.cfi_def_cfa_offset 0
+  68              		.cfi_restore 3
+  69              		.cfi_restore 14
+  75:common/src/txe_block_pool_prioritize.c ****     }
+  70              		.loc 1 75 16 view .LVU14
+  71 0016 0220     		movs	r0, #2
+  72              	.LVL5:
+  73              		.loc 1 94 1 view .LVU15
+ARM GAS  /tmp/cc0KxMEp.s 			page 4
+
+
+  74 0018 7047     		bx	lr
+  75              	.L11:
+  76 001a 00BF     		.align	2
+  77              	.L10:
+  78 001c 434F4C42 		.word	1112297283
+  79              		.cfi_endproc
+  80              	.LFE8:
+  82              		.text
+  83              	.Letext0:
+  84              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+  85              		.file 3 "common/inc/tx_api.h"
+ARM GAS  /tmp/cc0KxMEp.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 txe_block_pool_prioritize.c
+     /tmp/cc0KxMEp.s:21     .text._txe_block_pool_prioritize:00000000 $t
+     /tmp/cc0KxMEp.s:27     .text._txe_block_pool_prioritize:00000000 _txe_block_pool_prioritize
+     /tmp/cc0KxMEp.s:78     .text._txe_block_pool_prioritize:0000001c $d
+
+UNDEFINED SYMBOLS
+_tx_block_pool_prioritize

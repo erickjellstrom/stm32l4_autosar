@@ -1,0 +1,393 @@
+ARM GAS  /tmp/ccgt6eZS.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tx_timer_system_activate.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/tx_timer_system_activate.c"
+  20              		.section	.text._tx_timer_system_activate,"ax",%progbits
+  21              		.align	1
+  22              		.global	_tx_timer_system_activate
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_tx_timer_system_activate:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/tx_timer_system_activate.c **** /***************************************************************************
+   2:common/src/tx_timer_system_activate.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/tx_timer_system_activate.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/tx_timer_system_activate.c ****  *
+   5:common/src/tx_timer_system_activate.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/tx_timer_system_activate.c ****  * terms of the MIT License which is available at
+   7:common/src/tx_timer_system_activate.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/tx_timer_system_activate.c ****  *
+   9:common/src/tx_timer_system_activate.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/tx_timer_system_activate.c ****  **************************************************************************/
+  11:common/src/tx_timer_system_activate.c **** 
+  12:common/src/tx_timer_system_activate.c **** 
+  13:common/src/tx_timer_system_activate.c **** /**************************************************************************/
+  14:common/src/tx_timer_system_activate.c **** /**************************************************************************/
+  15:common/src/tx_timer_system_activate.c **** /**                                                                       */
+  16:common/src/tx_timer_system_activate.c **** /** ThreadX Component                                                     */
+  17:common/src/tx_timer_system_activate.c **** /**                                                                       */
+  18:common/src/tx_timer_system_activate.c **** /**   Timer                                                               */
+  19:common/src/tx_timer_system_activate.c **** /**                                                                       */
+  20:common/src/tx_timer_system_activate.c **** /**************************************************************************/
+  21:common/src/tx_timer_system_activate.c **** /**************************************************************************/
+  22:common/src/tx_timer_system_activate.c **** 
+  23:common/src/tx_timer_system_activate.c **** #define TX_SOURCE_CODE
+  24:common/src/tx_timer_system_activate.c **** 
+  25:common/src/tx_timer_system_activate.c **** #ifndef TX_NO_TIMER
+  26:common/src/tx_timer_system_activate.c **** 
+  27:common/src/tx_timer_system_activate.c **** /* Include necessary system files.  */
+  28:common/src/tx_timer_system_activate.c **** 
+  29:common/src/tx_timer_system_activate.c **** #include "tx_api.h"
+ARM GAS  /tmp/ccgt6eZS.s 			page 2
+
+
+  30:common/src/tx_timer_system_activate.c **** #include "tx_timer.h"
+  31:common/src/tx_timer_system_activate.c **** 
+  32:common/src/tx_timer_system_activate.c **** 
+  33:common/src/tx_timer_system_activate.c **** /**************************************************************************/
+  34:common/src/tx_timer_system_activate.c **** /*                                                                        */
+  35:common/src/tx_timer_system_activate.c **** /*  FUNCTION                                               RELEASE        */
+  36:common/src/tx_timer_system_activate.c **** /*                                                                        */
+  37:common/src/tx_timer_system_activate.c **** /*    _tx_timer_system_activate                           PORTABLE C      */
+  38:common/src/tx_timer_system_activate.c **** /*                                                           6.1          */
+  39:common/src/tx_timer_system_activate.c **** /*  AUTHOR                                                                */
+  40:common/src/tx_timer_system_activate.c **** /*                                                                        */
+  41:common/src/tx_timer_system_activate.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  42:common/src/tx_timer_system_activate.c **** /*                                                                        */
+  43:common/src/tx_timer_system_activate.c **** /*  DESCRIPTION                                                           */
+  44:common/src/tx_timer_system_activate.c **** /*                                                                        */
+  45:common/src/tx_timer_system_activate.c **** /*    This function places the specified internal timer in the proper     */
+  46:common/src/tx_timer_system_activate.c **** /*    place in the timer expiration list.  If the timer is already active */
+  47:common/src/tx_timer_system_activate.c **** /*    this function does nothing.                                         */
+  48:common/src/tx_timer_system_activate.c **** /*                                                                        */
+  49:common/src/tx_timer_system_activate.c **** /*  INPUT                                                                 */
+  50:common/src/tx_timer_system_activate.c **** /*                                                                        */
+  51:common/src/tx_timer_system_activate.c **** /*    timer_ptr                         Pointer to timer control block    */
+  52:common/src/tx_timer_system_activate.c **** /*                                                                        */
+  53:common/src/tx_timer_system_activate.c **** /*  OUTPUT                                                                */
+  54:common/src/tx_timer_system_activate.c **** /*                                                                        */
+  55:common/src/tx_timer_system_activate.c **** /*    TX_SUCCESS                        Always returns success            */
+  56:common/src/tx_timer_system_activate.c **** /*                                                                        */
+  57:common/src/tx_timer_system_activate.c **** /*  CALLS                                                                 */
+  58:common/src/tx_timer_system_activate.c **** /*                                                                        */
+  59:common/src/tx_timer_system_activate.c **** /*    None                                                                */
+  60:common/src/tx_timer_system_activate.c **** /*                                                                        */
+  61:common/src/tx_timer_system_activate.c **** /*  CALLED BY                                                             */
+  62:common/src/tx_timer_system_activate.c **** /*                                                                        */
+  63:common/src/tx_timer_system_activate.c **** /*    _tx_thread_system_suspend         Thread suspend function           */
+  64:common/src/tx_timer_system_activate.c **** /*    _tx_thread_system_ni_suspend      Non-interruptable suspend thread  */
+  65:common/src/tx_timer_system_activate.c **** /*    _tx_timer_thread_entry            Timer thread processing           */
+  66:common/src/tx_timer_system_activate.c **** /*    _tx_timer_activate                Application timer activate        */
+  67:common/src/tx_timer_system_activate.c **** /*                                                                        */
+  68:common/src/tx_timer_system_activate.c **** /**************************************************************************/
+  69:common/src/tx_timer_system_activate.c **** VOID  _tx_timer_system_activate(TX_TIMER_INTERNAL *timer_ptr)
+  70:common/src/tx_timer_system_activate.c **** {
+  30              		.loc 1 70 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+  71:common/src/tx_timer_system_activate.c **** 
+  72:common/src/tx_timer_system_activate.c **** TX_TIMER_INTERNAL           **timer_list;
+  35              		.loc 1 72 1 view .LVU1
+  73:common/src/tx_timer_system_activate.c **** TX_TIMER_INTERNAL           *next_timer;
+  36              		.loc 1 73 1 view .LVU2
+  74:common/src/tx_timer_system_activate.c **** TX_TIMER_INTERNAL           *previous_timer;
+  37              		.loc 1 74 1 view .LVU3
+  75:common/src/tx_timer_system_activate.c **** ULONG                       delta;
+  38              		.loc 1 75 1 view .LVU4
+  76:common/src/tx_timer_system_activate.c **** ULONG                       remaining_ticks;
+  39              		.loc 1 76 1 view .LVU5
+ARM GAS  /tmp/ccgt6eZS.s 			page 3
+
+
+  77:common/src/tx_timer_system_activate.c **** ULONG                       expiration_time;
+  40              		.loc 1 77 1 view .LVU6
+  78:common/src/tx_timer_system_activate.c **** 
+  79:common/src/tx_timer_system_activate.c **** 
+  80:common/src/tx_timer_system_activate.c ****     /* Pickup the remaining ticks.  */
+  81:common/src/tx_timer_system_activate.c ****     remaining_ticks =  timer_ptr -> tx_timer_internal_remaining_ticks;
+  41              		.loc 1 81 5 view .LVU7
+  42              		.loc 1 81 21 is_stmt 0 view .LVU8
+  43 0000 0368     		ldr	r3, [r0]
+  44              	.LVL1:
+  82:common/src/tx_timer_system_activate.c **** 
+  83:common/src/tx_timer_system_activate.c ****     /* Determine if there is a timer to activate.  */
+  84:common/src/tx_timer_system_activate.c ****     if (remaining_ticks != ((ULONG) 0))
+  45              		.loc 1 84 5 is_stmt 1 view .LVU9
+  46              		.loc 1 84 8 is_stmt 0 view .LVU10
+  47 0002 23B1     		cbz	r3, .L1
+  85:common/src/tx_timer_system_activate.c ****     {
+  86:common/src/tx_timer_system_activate.c **** 
+  87:common/src/tx_timer_system_activate.c ****         /* Determine if the timer is set to wait forever.  */
+  88:common/src/tx_timer_system_activate.c ****         if (remaining_ticks != TX_WAIT_FOREVER)
+  48              		.loc 1 88 9 is_stmt 1 view .LVU11
+  49              		.loc 1 88 12 is_stmt 0 view .LVU12
+  50 0004 B3F1FF3F 		cmp	r3, #-1
+  51 0008 01D0     		beq	.L1
+  89:common/src/tx_timer_system_activate.c ****         {
+  90:common/src/tx_timer_system_activate.c **** 
+  91:common/src/tx_timer_system_activate.c ****             /* Valid timer activate request.  */
+  92:common/src/tx_timer_system_activate.c **** 
+  93:common/src/tx_timer_system_activate.c ****             /* Determine if the timer still needs activation.  */
+  94:common/src/tx_timer_system_activate.c ****             if (timer_ptr -> tx_timer_internal_list_head == TX_NULL)
+  52              		.loc 1 94 13 is_stmt 1 view .LVU13
+  53              		.loc 1 94 27 is_stmt 0 view .LVU14
+  54 000a 8269     		ldr	r2, [r0, #24]
+  55              		.loc 1 94 16 view .LVU15
+  56 000c 02B1     		cbz	r2, .L8
+  57              	.LVL2:
+  58              	.L1:
+  95:common/src/tx_timer_system_activate.c ****             {
+  96:common/src/tx_timer_system_activate.c **** 
+  97:common/src/tx_timer_system_activate.c ****                 /* Activate the timer.  */
+  98:common/src/tx_timer_system_activate.c **** 
+  99:common/src/tx_timer_system_activate.c ****                 /* Calculate the amount of time remaining for the timer.  */
+ 100:common/src/tx_timer_system_activate.c ****                 if (remaining_ticks > TX_TIMER_ENTRIES)
+ 101:common/src/tx_timer_system_activate.c ****                 {
+ 102:common/src/tx_timer_system_activate.c **** 
+ 103:common/src/tx_timer_system_activate.c ****                     /* Set expiration time to the maximum number of entries.  */
+ 104:common/src/tx_timer_system_activate.c ****                     expiration_time =  TX_TIMER_ENTRIES - ((ULONG) 1);
+ 105:common/src/tx_timer_system_activate.c ****                 }
+ 106:common/src/tx_timer_system_activate.c ****                 else
+ 107:common/src/tx_timer_system_activate.c ****                 {
+ 108:common/src/tx_timer_system_activate.c **** 
+ 109:common/src/tx_timer_system_activate.c ****                     /* Timer value fits in the timer entries.  */
+ 110:common/src/tx_timer_system_activate.c **** 
+ 111:common/src/tx_timer_system_activate.c ****                     /* Set the expiration time.  */
+ 112:common/src/tx_timer_system_activate.c ****                     expiration_time =  (remaining_ticks - ((ULONG) 1));
+ 113:common/src/tx_timer_system_activate.c ****                 }
+ 114:common/src/tx_timer_system_activate.c **** 
+ARM GAS  /tmp/ccgt6eZS.s 			page 4
+
+
+ 115:common/src/tx_timer_system_activate.c ****                 /* At this point, we are ready to put the timer on one of
+ 116:common/src/tx_timer_system_activate.c ****                    the timer lists.  */
+ 117:common/src/tx_timer_system_activate.c **** 
+ 118:common/src/tx_timer_system_activate.c ****                 /* Calculate the proper place for the timer.  */
+ 119:common/src/tx_timer_system_activate.c ****                 timer_list =  TX_TIMER_POINTER_ADD(_tx_timer_current_ptr, expiration_time);
+ 120:common/src/tx_timer_system_activate.c ****                 if (TX_TIMER_INDIRECT_TO_VOID_POINTER_CONVERT(timer_list) >= TX_TIMER_INDIRECT_TO_V
+ 121:common/src/tx_timer_system_activate.c ****                 {
+ 122:common/src/tx_timer_system_activate.c **** 
+ 123:common/src/tx_timer_system_activate.c ****                     /* Wrap from the beginning of the list.  */
+ 124:common/src/tx_timer_system_activate.c ****                     delta =  TX_TIMER_POINTER_DIF(timer_list, _tx_timer_list_end);
+ 125:common/src/tx_timer_system_activate.c ****                     timer_list =  TX_TIMER_POINTER_ADD(_tx_timer_list_start, delta);
+ 126:common/src/tx_timer_system_activate.c ****                 }
+ 127:common/src/tx_timer_system_activate.c **** 
+ 128:common/src/tx_timer_system_activate.c ****                 /* Now put the timer on this list.  */
+ 129:common/src/tx_timer_system_activate.c ****                 if ((*timer_list) == TX_NULL)
+ 130:common/src/tx_timer_system_activate.c ****                 {
+ 131:common/src/tx_timer_system_activate.c **** 
+ 132:common/src/tx_timer_system_activate.c ****                     /* This list is NULL, just put the new timer on it.  */
+ 133:common/src/tx_timer_system_activate.c **** 
+ 134:common/src/tx_timer_system_activate.c ****                     /* Setup the links in this timer.  */
+ 135:common/src/tx_timer_system_activate.c ****                     timer_ptr -> tx_timer_internal_active_next =      timer_ptr;
+ 136:common/src/tx_timer_system_activate.c ****                     timer_ptr -> tx_timer_internal_active_previous =  timer_ptr;
+ 137:common/src/tx_timer_system_activate.c **** 
+ 138:common/src/tx_timer_system_activate.c ****                     /* Setup the list head pointer.  */
+ 139:common/src/tx_timer_system_activate.c ****                     *timer_list =  timer_ptr;
+ 140:common/src/tx_timer_system_activate.c ****                 }
+ 141:common/src/tx_timer_system_activate.c ****                 else
+ 142:common/src/tx_timer_system_activate.c ****                 {
+ 143:common/src/tx_timer_system_activate.c **** 
+ 144:common/src/tx_timer_system_activate.c ****                     /* This list is not NULL, add current timer to the end. */
+ 145:common/src/tx_timer_system_activate.c ****                     next_timer =                                        *timer_list;
+ 146:common/src/tx_timer_system_activate.c ****                     previous_timer =                                    next_timer -> tx_timer_inte
+ 147:common/src/tx_timer_system_activate.c ****                     previous_timer -> tx_timer_internal_active_next =   timer_ptr;
+ 148:common/src/tx_timer_system_activate.c ****                     next_timer -> tx_timer_internal_active_previous =   timer_ptr;
+ 149:common/src/tx_timer_system_activate.c ****                     timer_ptr -> tx_timer_internal_active_next =        next_timer;
+ 150:common/src/tx_timer_system_activate.c ****                     timer_ptr -> tx_timer_internal_active_previous =    previous_timer;
+ 151:common/src/tx_timer_system_activate.c ****                 }
+ 152:common/src/tx_timer_system_activate.c **** 
+ 153:common/src/tx_timer_system_activate.c ****                 /* Setup list head pointer.  */
+ 154:common/src/tx_timer_system_activate.c ****                 timer_ptr -> tx_timer_internal_list_head =  timer_list;
+ 155:common/src/tx_timer_system_activate.c ****             }
+ 156:common/src/tx_timer_system_activate.c ****         }
+ 157:common/src/tx_timer_system_activate.c ****     }
+ 158:common/src/tx_timer_system_activate.c **** }
+  59              		.loc 1 158 1 view .LVU16
+  60 000e 7047     		bx	lr
+  61              	.LVL3:
+  62              	.L8:
+ 100:common/src/tx_timer_system_activate.c ****                 {
+  63              		.loc 1 100 17 is_stmt 1 view .LVU17
+ 100:common/src/tx_timer_system_activate.c ****                 {
+  64              		.loc 1 100 20 is_stmt 0 view .LVU18
+  65 0010 202B     		cmp	r3, #32
+  66 0012 15D8     		bhi	.L7
+ 112:common/src/tx_timer_system_activate.c ****                 }
+  67              		.loc 1 112 21 is_stmt 1 view .LVU19
+ 112:common/src/tx_timer_system_activate.c ****                 }
+ARM GAS  /tmp/ccgt6eZS.s 			page 5
+
+
+  68              		.loc 1 112 37 is_stmt 0 view .LVU20
+  69 0014 013B     		subs	r3, r3, #1
+  70              	.LVL4:
+  71              	.L3:
+ 119:common/src/tx_timer_system_activate.c ****                 if (TX_TIMER_INDIRECT_TO_VOID_POINTER_CONVERT(timer_list) >= TX_TIMER_INDIRECT_TO_V
+  72              		.loc 1 119 17 is_stmt 1 view .LVU21
+ 119:common/src/tx_timer_system_activate.c ****                 if (TX_TIMER_INDIRECT_TO_VOID_POINTER_CONVERT(timer_list) >= TX_TIMER_INDIRECT_TO_V
+  73              		.loc 1 119 31 is_stmt 0 view .LVU22
+  74 0016 0D4A     		ldr	r2, .L10
+  75 0018 1268     		ldr	r2, [r2]
+ 119:common/src/tx_timer_system_activate.c ****                 if (TX_TIMER_INDIRECT_TO_VOID_POINTER_CONVERT(timer_list) >= TX_TIMER_INDIRECT_TO_V
+  76              		.loc 1 119 28 view .LVU23
+  77 001a 02EB8303 		add	r3, r2, r3, lsl #2
+  78              	.LVL5:
+ 120:common/src/tx_timer_system_activate.c ****                 {
+  79              		.loc 1 120 17 is_stmt 1 view .LVU24
+ 120:common/src/tx_timer_system_activate.c ****                 {
+  80              		.loc 1 120 78 is_stmt 0 view .LVU25
+  81 001e 0C4A     		ldr	r2, .L10+4
+  82 0020 1268     		ldr	r2, [r2]
+ 120:common/src/tx_timer_system_activate.c ****                 {
+  83              		.loc 1 120 20 view .LVU26
+  84 0022 9A42     		cmp	r2, r3
+  85 0024 03D8     		bhi	.L4
+ 124:common/src/tx_timer_system_activate.c ****                     timer_list =  TX_TIMER_POINTER_ADD(_tx_timer_list_start, delta);
+  86              		.loc 1 124 21 is_stmt 1 view .LVU27
+ 124:common/src/tx_timer_system_activate.c ****                     timer_list =  TX_TIMER_POINTER_ADD(_tx_timer_list_start, delta);
+  87              		.loc 1 124 30 is_stmt 0 view .LVU28
+  88 0026 9B1A     		subs	r3, r3, r2
+  89              	.LVL6:
+ 125:common/src/tx_timer_system_activate.c ****                 }
+  90              		.loc 1 125 21 is_stmt 1 view .LVU29
+ 125:common/src/tx_timer_system_activate.c ****                 }
+  91              		.loc 1 125 35 is_stmt 0 view .LVU30
+  92 0028 0A4A     		ldr	r2, .L10+8
+  93 002a 1268     		ldr	r2, [r2]
+ 125:common/src/tx_timer_system_activate.c ****                 }
+  94              		.loc 1 125 32 view .LVU31
+  95 002c 1344     		add	r3, r3, r2
+  96              	.LVL7:
+  97              	.L4:
+ 129:common/src/tx_timer_system_activate.c ****                 {
+  98              		.loc 1 129 17 is_stmt 1 view .LVU32
+ 129:common/src/tx_timer_system_activate.c ****                 {
+  99              		.loc 1 129 22 is_stmt 0 view .LVU33
+ 100 002e 1A68     		ldr	r2, [r3]
+ 129:common/src/tx_timer_system_activate.c ****                 {
+ 101              		.loc 1 129 20 view .LVU34
+ 102 0030 42B1     		cbz	r2, .L9
+ 145:common/src/tx_timer_system_activate.c ****                     previous_timer =                                    next_timer -> tx_timer_inte
+ 103              		.loc 1 145 21 is_stmt 1 view .LVU35
+ 104              	.LVL8:
+ 146:common/src/tx_timer_system_activate.c ****                     previous_timer -> tx_timer_internal_active_next =   timer_ptr;
+ 105              		.loc 1 146 21 view .LVU36
+ 146:common/src/tx_timer_system_activate.c ****                     previous_timer -> tx_timer_internal_active_next =   timer_ptr;
+ 106              		.loc 1 146 36 is_stmt 0 view .LVU37
+ 107 0032 5169     		ldr	r1, [r2, #20]
+ARM GAS  /tmp/ccgt6eZS.s 			page 6
+
+
+ 108              	.LVL9:
+ 147:common/src/tx_timer_system_activate.c ****                     next_timer -> tx_timer_internal_active_previous =   timer_ptr;
+ 109              		.loc 1 147 21 is_stmt 1 view .LVU38
+ 147:common/src/tx_timer_system_activate.c ****                     next_timer -> tx_timer_internal_active_previous =   timer_ptr;
+ 110              		.loc 1 147 69 is_stmt 0 view .LVU39
+ 111 0034 0861     		str	r0, [r1, #16]
+ 112              	.LVL10:
+ 148:common/src/tx_timer_system_activate.c ****                     timer_ptr -> tx_timer_internal_active_next =        next_timer;
+ 113              		.loc 1 148 21 is_stmt 1 view .LVU40
+ 148:common/src/tx_timer_system_activate.c ****                     timer_ptr -> tx_timer_internal_active_next =        next_timer;
+ 114              		.loc 1 148 69 is_stmt 0 view .LVU41
+ 115 0036 5061     		str	r0, [r2, #20]
+ 149:common/src/tx_timer_system_activate.c ****                     timer_ptr -> tx_timer_internal_active_previous =    previous_timer;
+ 116              		.loc 1 149 21 is_stmt 1 view .LVU42
+ 149:common/src/tx_timer_system_activate.c ****                     timer_ptr -> tx_timer_internal_active_previous =    previous_timer;
+ 117              		.loc 1 149 64 is_stmt 0 view .LVU43
+ 118 0038 0261     		str	r2, [r0, #16]
+ 150:common/src/tx_timer_system_activate.c ****                 }
+ 119              		.loc 1 150 21 is_stmt 1 view .LVU44
+ 150:common/src/tx_timer_system_activate.c ****                 }
+ 120              		.loc 1 150 68 is_stmt 0 view .LVU45
+ 121 003a 4161     		str	r1, [r0, #20]
+ 122              	.LVL11:
+ 123              	.L6:
+ 154:common/src/tx_timer_system_activate.c ****             }
+ 124              		.loc 1 154 17 is_stmt 1 view .LVU46
+ 154:common/src/tx_timer_system_activate.c ****             }
+ 125              		.loc 1 154 58 is_stmt 0 view .LVU47
+ 126 003c 8361     		str	r3, [r0, #24]
+ 127              		.loc 1 158 1 view .LVU48
+ 128 003e E6E7     		b	.L1
+ 129              	.LVL12:
+ 130              	.L7:
+ 104:common/src/tx_timer_system_activate.c ****                 }
+ 131              		.loc 1 104 37 view .LVU49
+ 132 0040 1F23     		movs	r3, #31
+ 133              	.LVL13:
+ 104:common/src/tx_timer_system_activate.c ****                 }
+ 134              		.loc 1 104 37 view .LVU50
+ 135 0042 E8E7     		b	.L3
+ 136              	.LVL14:
+ 137              	.L9:
+ 135:common/src/tx_timer_system_activate.c ****                     timer_ptr -> tx_timer_internal_active_previous =  timer_ptr;
+ 138              		.loc 1 135 21 is_stmt 1 view .LVU51
+ 135:common/src/tx_timer_system_activate.c ****                     timer_ptr -> tx_timer_internal_active_previous =  timer_ptr;
+ 139              		.loc 1 135 64 is_stmt 0 view .LVU52
+ 140 0044 0061     		str	r0, [r0, #16]
+ 136:common/src/tx_timer_system_activate.c **** 
+ 141              		.loc 1 136 21 is_stmt 1 view .LVU53
+ 136:common/src/tx_timer_system_activate.c **** 
+ 142              		.loc 1 136 68 is_stmt 0 view .LVU54
+ 143 0046 4061     		str	r0, [r0, #20]
+ 139:common/src/tx_timer_system_activate.c ****                 }
+ 144              		.loc 1 139 21 is_stmt 1 view .LVU55
+ 139:common/src/tx_timer_system_activate.c ****                 }
+ 145              		.loc 1 139 33 is_stmt 0 view .LVU56
+ 146 0048 1860     		str	r0, [r3]
+ARM GAS  /tmp/ccgt6eZS.s 			page 7
+
+
+ 147              	.LVL15:
+ 139:common/src/tx_timer_system_activate.c ****                 }
+ 148              		.loc 1 139 33 view .LVU57
+ 149 004a F7E7     		b	.L6
+ 150              	.L11:
+ 151              		.align	2
+ 152              	.L10:
+ 153 004c 00000000 		.word	_tx_timer_current_ptr
+ 154 0050 00000000 		.word	_tx_timer_list_end
+ 155 0054 00000000 		.word	_tx_timer_list_start
+ 156              		.cfi_endproc
+ 157              	.LFE8:
+ 159              		.text
+ 160              	.Letext0:
+ 161              		.file 2 "common/inc/tx_api.h"
+ 162              		.file 3 "ports/cortex_m4/gnu/inc/tx_port.h"
+ 163              		.file 4 "common/inc/tx_timer.h"
+ARM GAS  /tmp/ccgt6eZS.s 			page 8
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tx_timer_system_activate.c
+     /tmp/ccgt6eZS.s:21     .text._tx_timer_system_activate:00000000 $t
+     /tmp/ccgt6eZS.s:27     .text._tx_timer_system_activate:00000000 _tx_timer_system_activate
+     /tmp/ccgt6eZS.s:153    .text._tx_timer_system_activate:0000004c $d
+
+UNDEFINED SYMBOLS
+_tx_timer_current_ptr
+_tx_timer_list_end
+_tx_timer_list_start

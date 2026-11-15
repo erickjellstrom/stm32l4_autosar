@@ -1,0 +1,270 @@
+ARM GAS  /tmp/ccVaMoiT.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tx_semaphore_performance_info_get.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/tx_semaphore_performance_info_get.c"
+  20              		.section	.text._tx_semaphore_performance_info_get,"ax",%progbits
+  21              		.align	1
+  22              		.global	_tx_semaphore_performance_info_get
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_tx_semaphore_performance_info_get:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/tx_semaphore_performance_info_get.c **** /***************************************************************************
+   2:common/src/tx_semaphore_performance_info_get.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/tx_semaphore_performance_info_get.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/tx_semaphore_performance_info_get.c ****  *
+   5:common/src/tx_semaphore_performance_info_get.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/tx_semaphore_performance_info_get.c ****  * terms of the MIT License which is available at
+   7:common/src/tx_semaphore_performance_info_get.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/tx_semaphore_performance_info_get.c ****  *
+   9:common/src/tx_semaphore_performance_info_get.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/tx_semaphore_performance_info_get.c ****  **************************************************************************/
+  11:common/src/tx_semaphore_performance_info_get.c **** 
+  12:common/src/tx_semaphore_performance_info_get.c **** 
+  13:common/src/tx_semaphore_performance_info_get.c **** /**************************************************************************/
+  14:common/src/tx_semaphore_performance_info_get.c **** /**************************************************************************/
+  15:common/src/tx_semaphore_performance_info_get.c **** /**                                                                       */
+  16:common/src/tx_semaphore_performance_info_get.c **** /** ThreadX Component                                                     */
+  17:common/src/tx_semaphore_performance_info_get.c **** /**                                                                       */
+  18:common/src/tx_semaphore_performance_info_get.c **** /**   Semaphore                                                           */
+  19:common/src/tx_semaphore_performance_info_get.c **** /**                                                                       */
+  20:common/src/tx_semaphore_performance_info_get.c **** /**************************************************************************/
+  21:common/src/tx_semaphore_performance_info_get.c **** /**************************************************************************/
+  22:common/src/tx_semaphore_performance_info_get.c **** 
+  23:common/src/tx_semaphore_performance_info_get.c **** #define TX_SOURCE_CODE
+  24:common/src/tx_semaphore_performance_info_get.c **** 
+  25:common/src/tx_semaphore_performance_info_get.c **** 
+  26:common/src/tx_semaphore_performance_info_get.c **** /* Include necessary system files.  */
+  27:common/src/tx_semaphore_performance_info_get.c **** 
+  28:common/src/tx_semaphore_performance_info_get.c **** #include "tx_api.h"
+  29:common/src/tx_semaphore_performance_info_get.c **** #include "tx_semaphore.h"
+ARM GAS  /tmp/ccVaMoiT.s 			page 2
+
+
+  30:common/src/tx_semaphore_performance_info_get.c **** #ifdef TX_SEMAPHORE_ENABLE_PERFORMANCE_INFO
+  31:common/src/tx_semaphore_performance_info_get.c **** #include "tx_trace.h"
+  32:common/src/tx_semaphore_performance_info_get.c **** #endif
+  33:common/src/tx_semaphore_performance_info_get.c **** 
+  34:common/src/tx_semaphore_performance_info_get.c **** 
+  35:common/src/tx_semaphore_performance_info_get.c **** /**************************************************************************/
+  36:common/src/tx_semaphore_performance_info_get.c **** /*                                                                        */
+  37:common/src/tx_semaphore_performance_info_get.c **** /*  FUNCTION                                               RELEASE        */
+  38:common/src/tx_semaphore_performance_info_get.c **** /*                                                                        */
+  39:common/src/tx_semaphore_performance_info_get.c **** /*    _tx_semaphore_performance_info_get                  PORTABLE C      */
+  40:common/src/tx_semaphore_performance_info_get.c **** /*                                                           6.1          */
+  41:common/src/tx_semaphore_performance_info_get.c **** /*  AUTHOR                                                                */
+  42:common/src/tx_semaphore_performance_info_get.c **** /*                                                                        */
+  43:common/src/tx_semaphore_performance_info_get.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  44:common/src/tx_semaphore_performance_info_get.c **** /*                                                                        */
+  45:common/src/tx_semaphore_performance_info_get.c **** /*  DESCRIPTION                                                           */
+  46:common/src/tx_semaphore_performance_info_get.c **** /*                                                                        */
+  47:common/src/tx_semaphore_performance_info_get.c **** /*    This function retrieves performance information from the specified  */
+  48:common/src/tx_semaphore_performance_info_get.c **** /*    semaphore.                                                          */
+  49:common/src/tx_semaphore_performance_info_get.c **** /*                                                                        */
+  50:common/src/tx_semaphore_performance_info_get.c **** /*  INPUT                                                                 */
+  51:common/src/tx_semaphore_performance_info_get.c **** /*                                                                        */
+  52:common/src/tx_semaphore_performance_info_get.c **** /*    semaphore_ptr                     Pointer to semaphore control block*/
+  53:common/src/tx_semaphore_performance_info_get.c **** /*    puts                              Destination for the number of     */
+  54:common/src/tx_semaphore_performance_info_get.c **** /*                                        puts on to this semaphore       */
+  55:common/src/tx_semaphore_performance_info_get.c **** /*    gets                              Destination for the number of     */
+  56:common/src/tx_semaphore_performance_info_get.c **** /*                                        gets on this semaphore          */
+  57:common/src/tx_semaphore_performance_info_get.c **** /*    suspensions                       Destination for the number of     */
+  58:common/src/tx_semaphore_performance_info_get.c **** /*                                        suspensions on this semaphore   */
+  59:common/src/tx_semaphore_performance_info_get.c **** /*    timeouts                          Destination for number of timeouts*/
+  60:common/src/tx_semaphore_performance_info_get.c **** /*                                        on this semaphore               */
+  61:common/src/tx_semaphore_performance_info_get.c **** /*                                                                        */
+  62:common/src/tx_semaphore_performance_info_get.c **** /*  OUTPUT                                                                */
+  63:common/src/tx_semaphore_performance_info_get.c **** /*                                                                        */
+  64:common/src/tx_semaphore_performance_info_get.c **** /*    status                            Completion status                 */
+  65:common/src/tx_semaphore_performance_info_get.c **** /*                                                                        */
+  66:common/src/tx_semaphore_performance_info_get.c **** /*  CALLS                                                                 */
+  67:common/src/tx_semaphore_performance_info_get.c **** /*                                                                        */
+  68:common/src/tx_semaphore_performance_info_get.c **** /*    None                                                                */
+  69:common/src/tx_semaphore_performance_info_get.c **** /*                                                                        */
+  70:common/src/tx_semaphore_performance_info_get.c **** /*  CALLED BY                                                             */
+  71:common/src/tx_semaphore_performance_info_get.c **** /*                                                                        */
+  72:common/src/tx_semaphore_performance_info_get.c **** /*    Application Code                                                    */
+  73:common/src/tx_semaphore_performance_info_get.c **** /*                                                                        */
+  74:common/src/tx_semaphore_performance_info_get.c **** /**************************************************************************/
+  75:common/src/tx_semaphore_performance_info_get.c **** UINT  _tx_semaphore_performance_info_get(TX_SEMAPHORE *semaphore_ptr, ULONG *puts, ULONG *gets,
+  76:common/src/tx_semaphore_performance_info_get.c ****                     ULONG *suspensions, ULONG *timeouts)
+  77:common/src/tx_semaphore_performance_info_get.c **** {
+  30              		.loc 1 77 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 4, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+  78:common/src/tx_semaphore_performance_info_get.c **** 
+  79:common/src/tx_semaphore_performance_info_get.c **** #ifdef TX_SEMAPHORE_ENABLE_PERFORMANCE_INFO
+  80:common/src/tx_semaphore_performance_info_get.c **** 
+  81:common/src/tx_semaphore_performance_info_get.c **** TX_INTERRUPT_SAVE_AREA
+ARM GAS  /tmp/ccVaMoiT.s 			page 3
+
+
+  82:common/src/tx_semaphore_performance_info_get.c **** UINT                    status;
+  83:common/src/tx_semaphore_performance_info_get.c **** 
+  84:common/src/tx_semaphore_performance_info_get.c **** 
+  85:common/src/tx_semaphore_performance_info_get.c ****     /* Determine if this is a legal request.  */
+  86:common/src/tx_semaphore_performance_info_get.c ****     if (semaphore_ptr == TX_NULL)
+  87:common/src/tx_semaphore_performance_info_get.c ****     {
+  88:common/src/tx_semaphore_performance_info_get.c **** 
+  89:common/src/tx_semaphore_performance_info_get.c ****         /* Semaphore pointer is illegal, return error.  */
+  90:common/src/tx_semaphore_performance_info_get.c ****         status =  TX_PTR_ERROR;
+  91:common/src/tx_semaphore_performance_info_get.c ****     }
+  92:common/src/tx_semaphore_performance_info_get.c **** 
+  93:common/src/tx_semaphore_performance_info_get.c ****     /* Determine if the semaphore ID is invalid.  */
+  94:common/src/tx_semaphore_performance_info_get.c ****     else if (semaphore_ptr -> tx_semaphore_id != TX_SEMAPHORE_ID)
+  95:common/src/tx_semaphore_performance_info_get.c ****     {
+  96:common/src/tx_semaphore_performance_info_get.c **** 
+  97:common/src/tx_semaphore_performance_info_get.c ****         /* Semaphore pointer is illegal, return error.  */
+  98:common/src/tx_semaphore_performance_info_get.c ****         status =  TX_PTR_ERROR;
+  99:common/src/tx_semaphore_performance_info_get.c ****     }
+ 100:common/src/tx_semaphore_performance_info_get.c ****     else
+ 101:common/src/tx_semaphore_performance_info_get.c ****     {
+ 102:common/src/tx_semaphore_performance_info_get.c **** 
+ 103:common/src/tx_semaphore_performance_info_get.c ****         /* Disable interrupts.  */
+ 104:common/src/tx_semaphore_performance_info_get.c ****         TX_DISABLE
+ 105:common/src/tx_semaphore_performance_info_get.c **** 
+ 106:common/src/tx_semaphore_performance_info_get.c ****         /* If trace is enabled, insert this event into the trace buffer.  */
+ 107:common/src/tx_semaphore_performance_info_get.c ****         TX_TRACE_IN_LINE_INSERT(TX_TRACE_SEMAPHORE_PERFORMANCE_INFO_GET, semaphore_ptr, 0, 0, 0, TX
+ 108:common/src/tx_semaphore_performance_info_get.c **** 
+ 109:common/src/tx_semaphore_performance_info_get.c ****         /* Log this kernel call.  */
+ 110:common/src/tx_semaphore_performance_info_get.c ****         TX_EL_SEMAPHORE_PERFORMANCE_INFO_GET_INSERT
+ 111:common/src/tx_semaphore_performance_info_get.c **** 
+ 112:common/src/tx_semaphore_performance_info_get.c ****         /* Retrieve all the pertinent information and return it in the supplied
+ 113:common/src/tx_semaphore_performance_info_get.c ****            destinations.  */
+ 114:common/src/tx_semaphore_performance_info_get.c **** 
+ 115:common/src/tx_semaphore_performance_info_get.c ****         /* Retrieve the number of puts on this semaphore.  */
+ 116:common/src/tx_semaphore_performance_info_get.c ****         if (puts != TX_NULL)
+ 117:common/src/tx_semaphore_performance_info_get.c ****         {
+ 118:common/src/tx_semaphore_performance_info_get.c **** 
+ 119:common/src/tx_semaphore_performance_info_get.c ****             *puts =  semaphore_ptr -> tx_semaphore_performance_put_count;
+ 120:common/src/tx_semaphore_performance_info_get.c ****         }
+ 121:common/src/tx_semaphore_performance_info_get.c **** 
+ 122:common/src/tx_semaphore_performance_info_get.c ****         /* Retrieve the number of gets on this semaphore.  */
+ 123:common/src/tx_semaphore_performance_info_get.c ****         if (gets != TX_NULL)
+ 124:common/src/tx_semaphore_performance_info_get.c ****         {
+ 125:common/src/tx_semaphore_performance_info_get.c **** 
+ 126:common/src/tx_semaphore_performance_info_get.c ****             *gets =  semaphore_ptr -> tx_semaphore_performance_get_count;
+ 127:common/src/tx_semaphore_performance_info_get.c ****         }
+ 128:common/src/tx_semaphore_performance_info_get.c **** 
+ 129:common/src/tx_semaphore_performance_info_get.c ****         /* Retrieve the number of suspensions on this semaphore.  */
+ 130:common/src/tx_semaphore_performance_info_get.c ****         if (suspensions != TX_NULL)
+ 131:common/src/tx_semaphore_performance_info_get.c ****         {
+ 132:common/src/tx_semaphore_performance_info_get.c **** 
+ 133:common/src/tx_semaphore_performance_info_get.c ****             *suspensions =  semaphore_ptr -> tx_semaphore_performance_suspension_count;
+ 134:common/src/tx_semaphore_performance_info_get.c ****         }
+ 135:common/src/tx_semaphore_performance_info_get.c **** 
+ 136:common/src/tx_semaphore_performance_info_get.c ****         /* Retrieve the number of timeouts on this semaphore.  */
+ 137:common/src/tx_semaphore_performance_info_get.c ****         if (timeouts != TX_NULL)
+ 138:common/src/tx_semaphore_performance_info_get.c ****         {
+ARM GAS  /tmp/ccVaMoiT.s 			page 4
+
+
+ 139:common/src/tx_semaphore_performance_info_get.c **** 
+ 140:common/src/tx_semaphore_performance_info_get.c ****             *timeouts =  semaphore_ptr -> tx_semaphore_performance_timeout_count;
+ 141:common/src/tx_semaphore_performance_info_get.c ****         }
+ 142:common/src/tx_semaphore_performance_info_get.c **** 
+ 143:common/src/tx_semaphore_performance_info_get.c ****         /* Restore interrupts.  */
+ 144:common/src/tx_semaphore_performance_info_get.c ****         TX_RESTORE
+ 145:common/src/tx_semaphore_performance_info_get.c **** 
+ 146:common/src/tx_semaphore_performance_info_get.c ****         /* Return successful completion.  */
+ 147:common/src/tx_semaphore_performance_info_get.c ****         status =  TX_SUCCESS;
+ 148:common/src/tx_semaphore_performance_info_get.c ****     }
+ 149:common/src/tx_semaphore_performance_info_get.c **** #else
+ 150:common/src/tx_semaphore_performance_info_get.c **** UINT                    status;
+  35              		.loc 1 150 1 view .LVU1
+ 151:common/src/tx_semaphore_performance_info_get.c **** 
+ 152:common/src/tx_semaphore_performance_info_get.c **** 
+ 153:common/src/tx_semaphore_performance_info_get.c ****     /* Access input arguments just for the sake of lint, MISRA, etc.  */
+ 154:common/src/tx_semaphore_performance_info_get.c ****     if (semaphore_ptr != TX_NULL)
+  36              		.loc 1 154 5 view .LVU2
+ 155:common/src/tx_semaphore_performance_info_get.c ****     {
+ 156:common/src/tx_semaphore_performance_info_get.c **** 
+ 157:common/src/tx_semaphore_performance_info_get.c ****         /* Not enabled, return error.  */
+ 158:common/src/tx_semaphore_performance_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 159:common/src/tx_semaphore_performance_info_get.c ****     }
+ 160:common/src/tx_semaphore_performance_info_get.c ****     else if (puts != TX_NULL)
+  37              		.loc 1 160 10 view .LVU3
+ 161:common/src/tx_semaphore_performance_info_get.c ****     {
+ 162:common/src/tx_semaphore_performance_info_get.c **** 
+ 163:common/src/tx_semaphore_performance_info_get.c ****         /* Not enabled, return error.  */
+ 164:common/src/tx_semaphore_performance_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 165:common/src/tx_semaphore_performance_info_get.c ****     }
+ 166:common/src/tx_semaphore_performance_info_get.c ****     else if (gets != TX_NULL)
+  38              		.loc 1 166 10 view .LVU4
+ 167:common/src/tx_semaphore_performance_info_get.c ****     {
+ 168:common/src/tx_semaphore_performance_info_get.c **** 
+ 169:common/src/tx_semaphore_performance_info_get.c ****         /* Not enabled, return error.  */
+ 170:common/src/tx_semaphore_performance_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 171:common/src/tx_semaphore_performance_info_get.c ****     }
+ 172:common/src/tx_semaphore_performance_info_get.c ****     else if (suspensions != TX_NULL)
+  39              		.loc 1 172 10 view .LVU5
+ 173:common/src/tx_semaphore_performance_info_get.c ****     {
+ 174:common/src/tx_semaphore_performance_info_get.c **** 
+ 175:common/src/tx_semaphore_performance_info_get.c ****         /* Not enabled, return error.  */
+ 176:common/src/tx_semaphore_performance_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 177:common/src/tx_semaphore_performance_info_get.c ****     }
+ 178:common/src/tx_semaphore_performance_info_get.c ****     else if (timeouts != TX_NULL)
+  40              		.loc 1 178 10 view .LVU6
+ 179:common/src/tx_semaphore_performance_info_get.c ****     {
+ 180:common/src/tx_semaphore_performance_info_get.c **** 
+ 181:common/src/tx_semaphore_performance_info_get.c ****         /* Not enabled, return error.  */
+ 182:common/src/tx_semaphore_performance_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 183:common/src/tx_semaphore_performance_info_get.c ****     }
+ 184:common/src/tx_semaphore_performance_info_get.c ****     else
+ 185:common/src/tx_semaphore_performance_info_get.c ****     {
+ 186:common/src/tx_semaphore_performance_info_get.c **** 
+ 187:common/src/tx_semaphore_performance_info_get.c ****         /* Not enabled, return error.  */
+ 188:common/src/tx_semaphore_performance_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+  41              		.loc 1 188 9 view .LVU7
+ARM GAS  /tmp/ccVaMoiT.s 			page 5
+
+
+ 189:common/src/tx_semaphore_performance_info_get.c ****     }
+ 190:common/src/tx_semaphore_performance_info_get.c **** #endif
+ 191:common/src/tx_semaphore_performance_info_get.c **** 
+ 192:common/src/tx_semaphore_performance_info_get.c ****     /* Return completion status.  */
+ 193:common/src/tx_semaphore_performance_info_get.c ****     return(status);
+  42              		.loc 1 193 5 view .LVU8
+ 194:common/src/tx_semaphore_performance_info_get.c **** }
+  43              		.loc 1 194 1 is_stmt 0 view .LVU9
+  44 0000 FF20     		movs	r0, #255
+  45              	.LVL1:
+  46              		.loc 1 194 1 view .LVU10
+  47 0002 7047     		bx	lr
+  48              		.cfi_endproc
+  49              	.LFE8:
+  51              		.text
+  52              	.Letext0:
+  53              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+  54              		.file 3 "common/inc/tx_api.h"
+ARM GAS  /tmp/ccVaMoiT.s 			page 6
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tx_semaphore_performance_info_get.c
+     /tmp/ccVaMoiT.s:21     .text._tx_semaphore_performance_info_get:00000000 $t
+     /tmp/ccVaMoiT.s:27     .text._tx_semaphore_performance_info_get:00000000 _tx_semaphore_performance_info_get
+
+NO UNDEFINED SYMBOLS

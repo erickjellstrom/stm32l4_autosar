@@ -1,0 +1,186 @@
+ARM GAS  /tmp/ccK0BKnA.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tx_initialize_kernel_setup.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/tx_initialize_kernel_setup.c"
+  20              		.section	.text._tx_initialize_kernel_setup,"ax",%progbits
+  21              		.align	1
+  22              		.global	_tx_initialize_kernel_setup
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_tx_initialize_kernel_setup:
+  28              	.LFB8:
+   1:common/src/tx_initialize_kernel_setup.c **** /***************************************************************************
+   2:common/src/tx_initialize_kernel_setup.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/tx_initialize_kernel_setup.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/tx_initialize_kernel_setup.c ****  *
+   5:common/src/tx_initialize_kernel_setup.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/tx_initialize_kernel_setup.c ****  * terms of the MIT License which is available at
+   7:common/src/tx_initialize_kernel_setup.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/tx_initialize_kernel_setup.c ****  *
+   9:common/src/tx_initialize_kernel_setup.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/tx_initialize_kernel_setup.c ****  **************************************************************************/
+  11:common/src/tx_initialize_kernel_setup.c **** 
+  12:common/src/tx_initialize_kernel_setup.c **** 
+  13:common/src/tx_initialize_kernel_setup.c **** /**************************************************************************/
+  14:common/src/tx_initialize_kernel_setup.c **** /**************************************************************************/
+  15:common/src/tx_initialize_kernel_setup.c **** /**                                                                       */
+  16:common/src/tx_initialize_kernel_setup.c **** /** ThreadX Component                                                     */
+  17:common/src/tx_initialize_kernel_setup.c **** /**                                                                       */
+  18:common/src/tx_initialize_kernel_setup.c **** /**   Initialize                                                          */
+  19:common/src/tx_initialize_kernel_setup.c **** /**                                                                       */
+  20:common/src/tx_initialize_kernel_setup.c **** /**************************************************************************/
+  21:common/src/tx_initialize_kernel_setup.c **** /**************************************************************************/
+  22:common/src/tx_initialize_kernel_setup.c **** 
+  23:common/src/tx_initialize_kernel_setup.c **** #define TX_SOURCE_CODE
+  24:common/src/tx_initialize_kernel_setup.c **** 
+  25:common/src/tx_initialize_kernel_setup.c **** 
+  26:common/src/tx_initialize_kernel_setup.c **** /* Include necessary system files.  */
+  27:common/src/tx_initialize_kernel_setup.c **** 
+  28:common/src/tx_initialize_kernel_setup.c **** #include "tx_api.h"
+  29:common/src/tx_initialize_kernel_setup.c **** #include "tx_initialize.h"
+  30:common/src/tx_initialize_kernel_setup.c **** #include "tx_thread.h"
+ARM GAS  /tmp/ccK0BKnA.s 			page 2
+
+
+  31:common/src/tx_initialize_kernel_setup.c **** 
+  32:common/src/tx_initialize_kernel_setup.c **** 
+  33:common/src/tx_initialize_kernel_setup.c **** /**************************************************************************/
+  34:common/src/tx_initialize_kernel_setup.c **** /*                                                                        */
+  35:common/src/tx_initialize_kernel_setup.c **** /*  FUNCTION                                               RELEASE        */
+  36:common/src/tx_initialize_kernel_setup.c **** /*                                                                        */
+  37:common/src/tx_initialize_kernel_setup.c **** /*    _tx_initialize_kernel_setup                         PORTABLE C      */
+  38:common/src/tx_initialize_kernel_setup.c **** /*                                                           6.1          */
+  39:common/src/tx_initialize_kernel_setup.c **** /*  AUTHOR                                                                */
+  40:common/src/tx_initialize_kernel_setup.c **** /*                                                                        */
+  41:common/src/tx_initialize_kernel_setup.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  42:common/src/tx_initialize_kernel_setup.c **** /*                                                                        */
+  43:common/src/tx_initialize_kernel_setup.c **** /*  DESCRIPTION                                                           */
+  44:common/src/tx_initialize_kernel_setup.c **** /*                                                                        */
+  45:common/src/tx_initialize_kernel_setup.c **** /*    This function is called by the compiler's startup code to make      */
+  46:common/src/tx_initialize_kernel_setup.c **** /*    ThreadX objects accessible to the compiler's library.  If this      */
+  47:common/src/tx_initialize_kernel_setup.c **** /*    function is not called by the compiler, all ThreadX initialization  */
+  48:common/src/tx_initialize_kernel_setup.c **** /*    takes place from the kernel enter function defined previously.      */
+  49:common/src/tx_initialize_kernel_setup.c **** /*                                                                        */
+  50:common/src/tx_initialize_kernel_setup.c **** /*  INPUT                                                                 */
+  51:common/src/tx_initialize_kernel_setup.c **** /*                                                                        */
+  52:common/src/tx_initialize_kernel_setup.c **** /*    None                                                                */
+  53:common/src/tx_initialize_kernel_setup.c **** /*                                                                        */
+  54:common/src/tx_initialize_kernel_setup.c **** /*  OUTPUT                                                                */
+  55:common/src/tx_initialize_kernel_setup.c **** /*                                                                        */
+  56:common/src/tx_initialize_kernel_setup.c **** /*    None                                                                */
+  57:common/src/tx_initialize_kernel_setup.c **** /*                                                                        */
+  58:common/src/tx_initialize_kernel_setup.c **** /*  CALLS                                                                 */
+  59:common/src/tx_initialize_kernel_setup.c **** /*                                                                        */
+  60:common/src/tx_initialize_kernel_setup.c **** /*    _tx_initialize_low_level          Low-level initialization          */
+  61:common/src/tx_initialize_kernel_setup.c **** /*    _tx_initialize_high_level         High-level initialization         */
+  62:common/src/tx_initialize_kernel_setup.c **** /*                                                                        */
+  63:common/src/tx_initialize_kernel_setup.c **** /*  CALLED BY                                                             */
+  64:common/src/tx_initialize_kernel_setup.c **** /*                                                                        */
+  65:common/src/tx_initialize_kernel_setup.c **** /*    startup code                      Compiler startup code             */
+  66:common/src/tx_initialize_kernel_setup.c **** /*                                                                        */
+  67:common/src/tx_initialize_kernel_setup.c **** /**************************************************************************/
+  68:common/src/tx_initialize_kernel_setup.c **** VOID  _tx_initialize_kernel_setup(VOID)
+  69:common/src/tx_initialize_kernel_setup.c **** {
+  29              		.loc 1 69 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33 0000 10B5     		push	{r4, lr}
+  34              		.cfi_def_cfa_offset 8
+  35              		.cfi_offset 4, -8
+  36              		.cfi_offset 14, -4
+  70:common/src/tx_initialize_kernel_setup.c **** 
+  71:common/src/tx_initialize_kernel_setup.c ****     /* Ensure that the system state variable is set to indicate
+  72:common/src/tx_initialize_kernel_setup.c ****        initialization is in progress.  Note that this variable is
+  73:common/src/tx_initialize_kernel_setup.c ****        later used to represent interrupt nesting.  */
+  74:common/src/tx_initialize_kernel_setup.c ****     _tx_thread_system_state =  TX_INITIALIZE_IN_PROGRESS;
+  37              		.loc 1 74 5 view .LVU1
+  38              		.loc 1 74 29 is_stmt 0 view .LVU2
+  39 0002 074C     		ldr	r4, .L3
+  40 0004 4FF0F033 		mov	r3, #-252645136
+  41 0008 2360     		str	r3, [r4]
+ARM GAS  /tmp/ccK0BKnA.s 			page 3
+
+
+  75:common/src/tx_initialize_kernel_setup.c **** 
+  76:common/src/tx_initialize_kernel_setup.c ****     /* Call any port specific preprocessing.  */
+  77:common/src/tx_initialize_kernel_setup.c ****     TX_PORT_SPECIFIC_PRE_INITIALIZATION
+  78:common/src/tx_initialize_kernel_setup.c **** 
+  79:common/src/tx_initialize_kernel_setup.c ****     /* Invoke the low-level initialization to handle all processor specific
+  80:common/src/tx_initialize_kernel_setup.c ****        initialization issues.  */
+  81:common/src/tx_initialize_kernel_setup.c ****     _tx_initialize_low_level();
+  42              		.loc 1 81 5 is_stmt 1 view .LVU3
+  43 000a FFF7FEFF 		bl	_tx_initialize_low_level
+  44              	.LVL0:
+  82:common/src/tx_initialize_kernel_setup.c **** 
+  83:common/src/tx_initialize_kernel_setup.c ****     /* Invoke the high-level initialization to exercise all of the
+  84:common/src/tx_initialize_kernel_setup.c ****        ThreadX components and the application's initialization
+  85:common/src/tx_initialize_kernel_setup.c ****        function.  */
+  86:common/src/tx_initialize_kernel_setup.c ****     _tx_initialize_high_level();
+  45              		.loc 1 86 5 view .LVU4
+  46 000e FFF7FEFF 		bl	_tx_initialize_high_level
+  47              	.LVL1:
+  87:common/src/tx_initialize_kernel_setup.c **** 
+  88:common/src/tx_initialize_kernel_setup.c ****     /* Call any port specific post-processing.  */
+  89:common/src/tx_initialize_kernel_setup.c ****     TX_PORT_SPECIFIC_POST_INITIALIZATION
+  48              		.loc 1 89 5 view .LVU5
+  49 0012 044A     		ldr	r2, .L3+4
+  50 0014 1368     		ldr	r3, [r2]
+  51 0016 0133     		adds	r3, r3, #1
+  52 0018 1360     		str	r3, [r2]
+  90:common/src/tx_initialize_kernel_setup.c **** 
+  91:common/src/tx_initialize_kernel_setup.c ****     /* Set the system state to indicate initialization is almost done.  */
+  92:common/src/tx_initialize_kernel_setup.c ****     _tx_thread_system_state =  TX_INITIALIZE_ALMOST_DONE;
+  53              		.loc 1 92 5 view .LVU6
+  54              		.loc 1 92 29 is_stmt 0 view .LVU7
+  55 001a 034B     		ldr	r3, .L3+8
+  56 001c 2360     		str	r3, [r4]
+  93:common/src/tx_initialize_kernel_setup.c **** }
+  57              		.loc 1 93 1 view .LVU8
+  58 001e 10BD     		pop	{r4, pc}
+  59              	.L4:
+  60              		.align	2
+  61              	.L3:
+  62 0020 00000000 		.word	_tx_thread_system_state
+  63 0024 00000000 		.word	_tx_thread_preempt_disable
+  64 0028 F1F0F0F0 		.word	-252645135
+  65              		.cfi_endproc
+  66              	.LFE8:
+  68              		.text
+  69              	.Letext0:
+  70              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+  71              		.file 3 "common/inc/tx_thread.h"
+  72              		.file 4 "common/inc/tx_initialize.h"
+ARM GAS  /tmp/ccK0BKnA.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tx_initialize_kernel_setup.c
+     /tmp/ccK0BKnA.s:21     .text._tx_initialize_kernel_setup:00000000 $t
+     /tmp/ccK0BKnA.s:27     .text._tx_initialize_kernel_setup:00000000 _tx_initialize_kernel_setup
+     /tmp/ccK0BKnA.s:62     .text._tx_initialize_kernel_setup:00000020 $d
+
+UNDEFINED SYMBOLS
+_tx_initialize_low_level
+_tx_initialize_high_level
+_tx_thread_system_state
+_tx_thread_preempt_disable

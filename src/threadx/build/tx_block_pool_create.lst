@@ -1,0 +1,1173 @@
+ARM GAS  /tmp/ccQuC8YE.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tx_block_pool_create.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/tx_block_pool_create.c"
+  20              		.section	.text._tx_block_pool_create,"ax",%progbits
+  21              		.align	1
+  22              		.global	_tx_block_pool_create
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_tx_block_pool_create:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/tx_block_pool_create.c **** /***************************************************************************
+   2:common/src/tx_block_pool_create.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/tx_block_pool_create.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/tx_block_pool_create.c ****  *
+   5:common/src/tx_block_pool_create.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/tx_block_pool_create.c ****  * terms of the MIT License which is available at
+   7:common/src/tx_block_pool_create.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/tx_block_pool_create.c ****  *
+   9:common/src/tx_block_pool_create.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/tx_block_pool_create.c ****  **************************************************************************/
+  11:common/src/tx_block_pool_create.c **** 
+  12:common/src/tx_block_pool_create.c **** 
+  13:common/src/tx_block_pool_create.c **** /**************************************************************************/
+  14:common/src/tx_block_pool_create.c **** /**************************************************************************/
+  15:common/src/tx_block_pool_create.c **** /**                                                                       */
+  16:common/src/tx_block_pool_create.c **** /** ThreadX Component                                                     */
+  17:common/src/tx_block_pool_create.c **** /**                                                                       */
+  18:common/src/tx_block_pool_create.c **** /**   Block Pool                                                          */
+  19:common/src/tx_block_pool_create.c **** /**                                                                       */
+  20:common/src/tx_block_pool_create.c **** /**************************************************************************/
+  21:common/src/tx_block_pool_create.c **** /**************************************************************************/
+  22:common/src/tx_block_pool_create.c **** 
+  23:common/src/tx_block_pool_create.c **** #define TX_SOURCE_CODE
+  24:common/src/tx_block_pool_create.c **** 
+  25:common/src/tx_block_pool_create.c **** 
+  26:common/src/tx_block_pool_create.c **** /* Include necessary system files.  */
+  27:common/src/tx_block_pool_create.c **** 
+  28:common/src/tx_block_pool_create.c **** #include "tx_api.h"
+  29:common/src/tx_block_pool_create.c **** #include "tx_trace.h"
+ARM GAS  /tmp/ccQuC8YE.s 			page 2
+
+
+  30:common/src/tx_block_pool_create.c **** #include "tx_block_pool.h"
+  31:common/src/tx_block_pool_create.c **** 
+  32:common/src/tx_block_pool_create.c **** 
+  33:common/src/tx_block_pool_create.c **** /**************************************************************************/
+  34:common/src/tx_block_pool_create.c **** /*                                                                        */
+  35:common/src/tx_block_pool_create.c **** /*  FUNCTION                                               RELEASE        */
+  36:common/src/tx_block_pool_create.c **** /*                                                                        */
+  37:common/src/tx_block_pool_create.c **** /*    _tx_block_pool_create                               PORTABLE C      */
+  38:common/src/tx_block_pool_create.c **** /*                                                           6.1          */
+  39:common/src/tx_block_pool_create.c **** /*  AUTHOR                                                                */
+  40:common/src/tx_block_pool_create.c **** /*                                                                        */
+  41:common/src/tx_block_pool_create.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  42:common/src/tx_block_pool_create.c **** /*                                                                        */
+  43:common/src/tx_block_pool_create.c **** /*  DESCRIPTION                                                           */
+  44:common/src/tx_block_pool_create.c **** /*                                                                        */
+  45:common/src/tx_block_pool_create.c **** /*    This function creates a pool of fixed-size memory blocks in the     */
+  46:common/src/tx_block_pool_create.c **** /*    specified memory area.                                              */
+  47:common/src/tx_block_pool_create.c **** /*                                                                        */
+  48:common/src/tx_block_pool_create.c **** /*  INPUT                                                                 */
+  49:common/src/tx_block_pool_create.c **** /*                                                                        */
+  50:common/src/tx_block_pool_create.c **** /*    pool_ptr                          Pointer to pool control block     */
+  51:common/src/tx_block_pool_create.c **** /*    name_ptr                          Pointer to block pool name        */
+  52:common/src/tx_block_pool_create.c **** /*    block_size                        Number of bytes in each block     */
+  53:common/src/tx_block_pool_create.c **** /*    pool_start                        Address of beginning of pool area */
+  54:common/src/tx_block_pool_create.c **** /*    pool_size                         Number of bytes in the block pool */
+  55:common/src/tx_block_pool_create.c **** /*                                                                        */
+  56:common/src/tx_block_pool_create.c **** /*  OUTPUT                                                                */
+  57:common/src/tx_block_pool_create.c **** /*                                                                        */
+  58:common/src/tx_block_pool_create.c **** /*    TX_SUCCESS                        Successful completion status      */
+  59:common/src/tx_block_pool_create.c **** /*                                                                        */
+  60:common/src/tx_block_pool_create.c **** /*  CALLS                                                                 */
+  61:common/src/tx_block_pool_create.c **** /*                                                                        */
+  62:common/src/tx_block_pool_create.c **** /*    None                                                                */
+  63:common/src/tx_block_pool_create.c **** /*                                                                        */
+  64:common/src/tx_block_pool_create.c **** /*  CALLED BY                                                             */
+  65:common/src/tx_block_pool_create.c **** /*                                                                        */
+  66:common/src/tx_block_pool_create.c **** /*    Application Code                                                    */
+  67:common/src/tx_block_pool_create.c **** /*                                                                        */
+  68:common/src/tx_block_pool_create.c **** /**************************************************************************/
+  69:common/src/tx_block_pool_create.c **** UINT  _tx_block_pool_create(TX_BLOCK_POOL *pool_ptr, CHAR *name_ptr, ULONG block_size,
+  70:common/src/tx_block_pool_create.c ****                     VOID *pool_start, ULONG pool_size)
+  71:common/src/tx_block_pool_create.c **** {
+  30              		.loc 1 71 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 4, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		.loc 1 71 1 is_stmt 0 view .LVU1
+  35 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+  36              		.cfi_def_cfa_offset 24
+  37              		.cfi_offset 3, -24
+  38              		.cfi_offset 4, -20
+  39              		.cfi_offset 5, -16
+  40              		.cfi_offset 6, -12
+  41              		.cfi_offset 7, -8
+  42              		.cfi_offset 14, -4
+  43 0002 0446     		mov	r4, r0
+  44 0004 0F46     		mov	r7, r1
+ARM GAS  /tmp/ccQuC8YE.s 			page 3
+
+
+  45 0006 1646     		mov	r6, r2
+  46 0008 1D46     		mov	r5, r3
+  72:common/src/tx_block_pool_create.c **** 
+  73:common/src/tx_block_pool_create.c **** TX_INTERRUPT_SAVE_AREA
+  47              		.loc 1 73 1 is_stmt 1 view .LVU2
+  74:common/src/tx_block_pool_create.c **** 
+  75:common/src/tx_block_pool_create.c **** UINT                blocks;
+  48              		.loc 1 75 1 view .LVU3
+  76:common/src/tx_block_pool_create.c **** UINT                status;
+  49              		.loc 1 76 1 view .LVU4
+  77:common/src/tx_block_pool_create.c **** ULONG               total_blocks;
+  50              		.loc 1 77 1 view .LVU5
+  78:common/src/tx_block_pool_create.c **** UCHAR               *block_ptr;
+  51              		.loc 1 78 1 view .LVU6
+  79:common/src/tx_block_pool_create.c **** UCHAR               **block_link_ptr;
+  52              		.loc 1 79 1 view .LVU7
+  80:common/src/tx_block_pool_create.c **** UCHAR               *next_block_ptr;
+  53              		.loc 1 80 1 view .LVU8
+  81:common/src/tx_block_pool_create.c **** TX_BLOCK_POOL       *next_pool;
+  54              		.loc 1 81 1 view .LVU9
+  82:common/src/tx_block_pool_create.c **** TX_BLOCK_POOL       *previous_pool;
+  55              		.loc 1 82 1 view .LVU10
+  83:common/src/tx_block_pool_create.c **** 
+  84:common/src/tx_block_pool_create.c **** 
+  85:common/src/tx_block_pool_create.c ****     /* Initialize block pool control block to all zeros.  */
+  86:common/src/tx_block_pool_create.c ****     TX_MEMSET(pool_ptr, 0, (sizeof(TX_BLOCK_POOL)));
+  56              		.loc 1 86 5 view .LVU11
+  57 000a 3022     		movs	r2, #48
+  58              	.LVL1:
+  59              		.loc 1 86 5 is_stmt 0 view .LVU12
+  60 000c 0021     		movs	r1, #0
+  61              	.LVL2:
+  62              		.loc 1 86 5 view .LVU13
+  63 000e FFF7FEFF 		bl	memset
+  64              	.LVL3:
+  87:common/src/tx_block_pool_create.c **** 
+  88:common/src/tx_block_pool_create.c ****     /* Round the block size up to something that is evenly divisible by
+  89:common/src/tx_block_pool_create.c ****        an ALIGN_TYPE (typically this is a 32-bit ULONG). This helps guarantee proper alignment.  */
+  90:common/src/tx_block_pool_create.c ****     block_size =  (((block_size + (sizeof(ALIGN_TYPE))) - ((ALIGN_TYPE) 1))/(sizeof(ALIGN_TYPE))) *
+  65              		.loc 1 90 5 is_stmt 1 view .LVU14
+  66              		.loc 1 90 57 is_stmt 0 view .LVU15
+  67 0012 F01C     		adds	r0, r6, #3
+  68              		.loc 1 90 16 view .LVU16
+  69 0014 20F00300 		bic	r0, r0, #3
+  70              	.LVL4:
+  91:common/src/tx_block_pool_create.c **** 
+  92:common/src/tx_block_pool_create.c ****     /* Round the pool size down to something that is evenly divisible by
+  93:common/src/tx_block_pool_create.c ****        an ALIGN_TYPE (typically this is a 32-bit ULONG).  */
+  94:common/src/tx_block_pool_create.c ****     pool_size =   (pool_size/(sizeof(ALIGN_TYPE))) * (sizeof(ALIGN_TYPE));
+  71              		.loc 1 94 5 is_stmt 1 view .LVU17
+  72              		.loc 1 94 15 is_stmt 0 view .LVU18
+  73 0018 069A     		ldr	r2, [sp, #24]
+  74 001a 22F00302 		bic	r2, r2, #3
+  75              	.LVL5:
+  95:common/src/tx_block_pool_create.c **** 
+  96:common/src/tx_block_pool_create.c ****     /* Setup the basic block pool fields.  */
+  97:common/src/tx_block_pool_create.c ****     pool_ptr -> tx_block_pool_name =             name_ptr;
+ARM GAS  /tmp/ccQuC8YE.s 			page 4
+
+
+  76              		.loc 1 97 5 is_stmt 1 view .LVU19
+  77              		.loc 1 97 36 is_stmt 0 view .LVU20
+  78 001e 6760     		str	r7, [r4, #4]
+  98:common/src/tx_block_pool_create.c ****     pool_ptr -> tx_block_pool_start =            TX_VOID_TO_UCHAR_POINTER_CONVERT(pool_start);
+  79              		.loc 1 98 5 is_stmt 1 view .LVU21
+  80              		.loc 1 98 37 is_stmt 0 view .LVU22
+  81 0020 6561     		str	r5, [r4, #20]
+  99:common/src/tx_block_pool_create.c ****     pool_ptr -> tx_block_pool_size =             pool_size;
+  82              		.loc 1 99 5 is_stmt 1 view .LVU23
+  83              		.loc 1 99 36 is_stmt 0 view .LVU24
+  84 0022 A261     		str	r2, [r4, #24]
+ 100:common/src/tx_block_pool_create.c ****     pool_ptr -> tx_block_pool_block_size =       (UINT) block_size;
+  85              		.loc 1 100 5 is_stmt 1 view .LVU25
+  86              		.loc 1 100 42 is_stmt 0 view .LVU26
+  87 0024 E061     		str	r0, [r4, #28]
+ 101:common/src/tx_block_pool_create.c **** 
+ 102:common/src/tx_block_pool_create.c ****     /* Calculate the total number of blocks.  */
+ 103:common/src/tx_block_pool_create.c ****     total_blocks =  pool_size/(block_size + (sizeof(UCHAR *)));
+  88              		.loc 1 103 5 is_stmt 1 view .LVU27
+  89              		.loc 1 103 43 is_stmt 0 view .LVU28
+  90 0026 031D     		adds	r3, r0, #4
+  91              		.loc 1 103 18 view .LVU29
+  92 0028 B2FBF3FE 		udiv	lr, r2, r3
+  93              	.LVL6:
+ 104:common/src/tx_block_pool_create.c **** 
+ 105:common/src/tx_block_pool_create.c ****     /* Walk through the pool area, setting up the available block list.  */
+ 106:common/src/tx_block_pool_create.c ****     blocks =            ((UINT) 0);
+  94              		.loc 1 106 5 is_stmt 1 view .LVU30
+ 107:common/src/tx_block_pool_create.c ****     block_ptr =         TX_VOID_TO_UCHAR_POINTER_CONVERT(pool_start);
+  95              		.loc 1 107 5 view .LVU31
+ 108:common/src/tx_block_pool_create.c ****     next_block_ptr =    TX_UCHAR_POINTER_ADD(block_ptr, (block_size + (sizeof(UCHAR *))));
+  96              		.loc 1 108 5 view .LVU32
+  97              		.loc 1 108 20 is_stmt 0 view .LVU33
+  98 002c EA18     		adds	r2, r5, r3
+  99              	.LVL7:
+ 109:common/src/tx_block_pool_create.c ****     while(blocks < (UINT) total_blocks)
+ 100              		.loc 1 109 5 is_stmt 1 view .LVU34
+ 107:common/src/tx_block_pool_create.c ****     block_ptr =         TX_VOID_TO_UCHAR_POINTER_CONVERT(pool_start);
+ 101              		.loc 1 107 15 is_stmt 0 view .LVU35
+ 102 002e AC46     		mov	ip, r5
+ 106:common/src/tx_block_pool_create.c ****     block_ptr =         TX_VOID_TO_UCHAR_POINTER_CONVERT(pool_start);
+ 103              		.loc 1 106 12 view .LVU36
+ 104 0030 0021     		movs	r1, #0
+ 105              		.loc 1 109 10 view .LVU37
+ 106 0032 04E0     		b	.L2
+ 107              	.LVL8:
+ 108              	.L3:
+ 110:common/src/tx_block_pool_create.c ****     {
+ 111:common/src/tx_block_pool_create.c **** 
+ 112:common/src/tx_block_pool_create.c ****         /* Yes, we have another block.  Increment the block count.  */
+ 113:common/src/tx_block_pool_create.c ****         blocks++;
+ 109              		.loc 1 113 9 is_stmt 1 view .LVU38
+ 110              		.loc 1 113 15 is_stmt 0 view .LVU39
+ 111 0034 0131     		adds	r1, r1, #1
+ 112              	.LVL9:
+ 114:common/src/tx_block_pool_create.c **** 
+ 115:common/src/tx_block_pool_create.c ****         /* Setup the link to the next block.  */
+ARM GAS  /tmp/ccQuC8YE.s 			page 5
+
+
+ 116:common/src/tx_block_pool_create.c ****         block_link_ptr =  TX_UCHAR_TO_INDIRECT_UCHAR_POINTER_CONVERT(block_ptr);
+ 113              		.loc 1 116 9 is_stmt 1 view .LVU40
+ 117:common/src/tx_block_pool_create.c ****         *block_link_ptr =  next_block_ptr;
+ 114              		.loc 1 117 9 view .LVU41
+ 115              		.loc 1 117 25 is_stmt 0 view .LVU42
+ 116 0036 CCF80020 		str	r2, [ip]
+ 118:common/src/tx_block_pool_create.c **** 
+ 119:common/src/tx_block_pool_create.c ****         /* Advance to the next block.  */
+ 120:common/src/tx_block_pool_create.c ****         block_ptr =   next_block_ptr;
+ 117              		.loc 1 120 9 is_stmt 1 view .LVU43
+ 118              	.LVL10:
+ 121:common/src/tx_block_pool_create.c **** 
+ 122:common/src/tx_block_pool_create.c ****         /* Update the next block pointer.  */
+ 123:common/src/tx_block_pool_create.c ****         next_block_ptr =  TX_UCHAR_POINTER_ADD(block_ptr, (block_size + (sizeof(UCHAR *))));
+ 119              		.loc 1 123 9 view .LVU44
+ 120:common/src/tx_block_pool_create.c **** 
+ 120              		.loc 1 120 19 is_stmt 0 view .LVU45
+ 121 003a 9446     		mov	ip, r2
+ 122              	.LVL11:
+ 123              		.loc 1 123 24 view .LVU46
+ 124 003c 1A44     		add	r2, r2, r3
+ 125              	.LVL12:
+ 126              	.L2:
+ 109:common/src/tx_block_pool_create.c ****     {
+ 127              		.loc 1 109 18 is_stmt 1 view .LVU47
+ 128 003e 7145     		cmp	r1, lr
+ 129 0040 F8D3     		bcc	.L3
+ 124:common/src/tx_block_pool_create.c ****     }
+ 125:common/src/tx_block_pool_create.c **** 
+ 126:common/src/tx_block_pool_create.c ****     /* Save the remaining information in the pool control block.  */
+ 127:common/src/tx_block_pool_create.c ****     pool_ptr -> tx_block_pool_available =  blocks;
+ 130              		.loc 1 127 5 view .LVU48
+ 131              		.loc 1 127 41 is_stmt 0 view .LVU49
+ 132 0042 A160     		str	r1, [r4, #8]
+ 128:common/src/tx_block_pool_create.c ****     pool_ptr -> tx_block_pool_total =      blocks;
+ 133              		.loc 1 128 5 is_stmt 1 view .LVU50
+ 134              		.loc 1 128 37 is_stmt 0 view .LVU51
+ 135 0044 E160     		str	r1, [r4, #12]
+ 129:common/src/tx_block_pool_create.c **** 
+ 130:common/src/tx_block_pool_create.c ****     /* Quickly check to make sure at least one block is in the pool.  */
+ 131:common/src/tx_block_pool_create.c ****     if (blocks != ((UINT) 0))
+ 136              		.loc 1 131 5 is_stmt 1 view .LVU52
+ 137              		.loc 1 131 8 is_stmt 0 view .LVU53
+ 138 0046 19B3     		cbz	r1, .L7
+ 132:common/src/tx_block_pool_create.c ****     {
+ 133:common/src/tx_block_pool_create.c **** 
+ 134:common/src/tx_block_pool_create.c ****         /* Backup to the last block in the pool.  */
+ 135:common/src/tx_block_pool_create.c ****         block_ptr =  TX_UCHAR_POINTER_SUB(block_ptr,(block_size + (sizeof(UCHAR *))));
+ 139              		.loc 1 135 9 is_stmt 1 view .LVU54
+ 140              		.loc 1 135 22 is_stmt 0 view .LVU55
+ 141 0048 C0F1FF20 		rsb	r0, r0, #-16711936
+ 142              	.LVL13:
+ 143              		.loc 1 135 22 view .LVU56
+ 144 004c 00F57F00 		add	r0, r0, #16711680
+ 145 0050 FC30     		adds	r0, r0, #252
+ 146              	.LVL14:
+ 136:common/src/tx_block_pool_create.c **** 
+ARM GAS  /tmp/ccQuC8YE.s 			page 6
+
+
+ 137:common/src/tx_block_pool_create.c ****         /* Set the last block's forward pointer to NULL.  */
+ 138:common/src/tx_block_pool_create.c ****         block_link_ptr =  TX_UCHAR_TO_INDIRECT_UCHAR_POINTER_CONVERT(block_ptr);
+ 147              		.loc 1 138 9 is_stmt 1 view .LVU57
+ 139:common/src/tx_block_pool_create.c ****         *block_link_ptr =  TX_NULL;
+ 148              		.loc 1 139 9 view .LVU58
+ 149              		.loc 1 139 25 is_stmt 0 view .LVU59
+ 150 0052 0023     		movs	r3, #0
+ 151              	.LVL15:
+ 152              		.loc 1 139 25 view .LVU60
+ 153 0054 4CF80030 		str	r3, [ip, r0]
+ 140:common/src/tx_block_pool_create.c **** 
+ 141:common/src/tx_block_pool_create.c ****         /* Setup the starting pool address.  */
+ 142:common/src/tx_block_pool_create.c ****         pool_ptr -> tx_block_pool_available_list =  TX_VOID_TO_UCHAR_POINTER_CONVERT(pool_start);
+ 154              		.loc 1 142 9 is_stmt 1 view .LVU61
+ 155              		.loc 1 142 50 is_stmt 0 view .LVU62
+ 156 0058 2561     		str	r5, [r4, #16]
+ 143:common/src/tx_block_pool_create.c **** 
+ 144:common/src/tx_block_pool_create.c ****         /* Disable interrupts to place the block pool on the created list.  */
+ 145:common/src/tx_block_pool_create.c ****         TX_DISABLE
+ 157              		.loc 1 145 9 is_stmt 1 view .LVU63
+ 158              	.LBB10:
+ 159              	.LBI10:
+ 160              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+   1:ports/cortex_m4/gnu/inc/tx_port.h **** /***************************************************************************
+   2:ports/cortex_m4/gnu/inc/tx_port.h ****  * Copyright (c) 2024 Microsoft Corporation
+   3:ports/cortex_m4/gnu/inc/tx_port.h ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:ports/cortex_m4/gnu/inc/tx_port.h ****  *
+   5:ports/cortex_m4/gnu/inc/tx_port.h ****  * This program and the accompanying materials are made available under the
+   6:ports/cortex_m4/gnu/inc/tx_port.h ****  * terms of the MIT License which is available at
+   7:ports/cortex_m4/gnu/inc/tx_port.h ****  * https://opensource.org/licenses/MIT.
+   8:ports/cortex_m4/gnu/inc/tx_port.h ****  *
+   9:ports/cortex_m4/gnu/inc/tx_port.h ****  * SPDX-License-Identifier: MIT
+  10:ports/cortex_m4/gnu/inc/tx_port.h ****  **************************************************************************/
+  11:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  12:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  13:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  14:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  15:ports/cortex_m4/gnu/inc/tx_port.h **** /**                                                                       */
+  16:ports/cortex_m4/gnu/inc/tx_port.h **** /** ThreadX Component                                                     */
+  17:ports/cortex_m4/gnu/inc/tx_port.h **** /**                                                                       */
+  18:ports/cortex_m4/gnu/inc/tx_port.h **** /**   Port Specific                                                       */
+  19:ports/cortex_m4/gnu/inc/tx_port.h **** /**                                                                       */
+  20:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  21:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  22:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  23:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  24:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  25:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  26:ports/cortex_m4/gnu/inc/tx_port.h **** /*  PORT SPECIFIC C INFORMATION                            RELEASE        */
+  27:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  28:ports/cortex_m4/gnu/inc/tx_port.h **** /*    tx_port.h                                         Cortex-M4/GNU     */
+  29:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                           6.1.12       */
+  30:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  31:ports/cortex_m4/gnu/inc/tx_port.h **** /*  AUTHOR                                                                */
+  32:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  33:ports/cortex_m4/gnu/inc/tx_port.h **** /*    Scott Larson, Microsoft Corporation                                 */
+  34:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+ARM GAS  /tmp/ccQuC8YE.s 			page 7
+
+
+  35:ports/cortex_m4/gnu/inc/tx_port.h **** /*  DESCRIPTION                                                           */
+  36:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  37:ports/cortex_m4/gnu/inc/tx_port.h **** /*    This file contains data type definitions that make the ThreadX      */
+  38:ports/cortex_m4/gnu/inc/tx_port.h **** /*    real-time kernel function identically on a variety of different     */
+  39:ports/cortex_m4/gnu/inc/tx_port.h **** /*    processor architectures.  For example, the size or number of bits   */
+  40:ports/cortex_m4/gnu/inc/tx_port.h **** /*    in an "int" data type vary between microprocessor architectures and */
+  41:ports/cortex_m4/gnu/inc/tx_port.h **** /*    even C compilers for the same microprocessor.  ThreadX does not     */
+  42:ports/cortex_m4/gnu/inc/tx_port.h **** /*    directly use native C data types.  Instead, ThreadX creates its     */
+  43:ports/cortex_m4/gnu/inc/tx_port.h **** /*    own special types that can be mapped to actual data types by this   */
+  44:ports/cortex_m4/gnu/inc/tx_port.h **** /*    file to guarantee consistency in the interface and functionality.   */
+  45:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  46:ports/cortex_m4/gnu/inc/tx_port.h **** /*    This file replaces the previous Cortex-M3/M4/M7 files. It unifies   */
+  47:ports/cortex_m4/gnu/inc/tx_port.h **** /*    the ARMv7-M architecture and compilers into one common file.        */
+  48:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  49:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  50:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  51:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_PORT_H
+  52:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_H
+  53:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  54:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  55:ports/cortex_m4/gnu/inc/tx_port.h **** /* Determine if the optional ThreadX user define file should be used.  */
+  56:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  57:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_INCLUDE_USER_DEFINE_FILE
+  58:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  59:ports/cortex_m4/gnu/inc/tx_port.h **** /* Yes, include the user defines in tx_user.h. The defines in this file may
+  60:ports/cortex_m4/gnu/inc/tx_port.h ****    alternately be defined on the command line.  */
+  61:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  62:ports/cortex_m4/gnu/inc/tx_port.h **** #include "tx_user.h"
+  63:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  64:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  65:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  66:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define compiler library include files.  */
+  67:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  68:ports/cortex_m4/gnu/inc/tx_port.h **** #include <stdlib.h>
+  69:ports/cortex_m4/gnu/inc/tx_port.h **** #include <string.h>
+  70:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  71:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __ICCARM__
+  72:ports/cortex_m4/gnu/inc/tx_port.h **** #include <intrinsics.h>                     /* IAR Intrinsics */
+  73:ports/cortex_m4/gnu/inc/tx_port.h **** #define __asm__ __asm                       /* Define to make all inline asm look similar */
+  74:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef  TX_ENABLE_IAR_LIBRARY_SUPPORT
+  75:ports/cortex_m4/gnu/inc/tx_port.h **** #include <yvals.h>
+  76:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  77:ports/cortex_m4/gnu/inc/tx_port.h **** #endif /* __ICCARM__ */
+  78:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  79:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __ghs__
+  80:ports/cortex_m4/gnu/inc/tx_port.h **** #include <arm_ghs.h>
+  81:ports/cortex_m4/gnu/inc/tx_port.h **** #include "tx_ghs.h"
+  82:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* __ghs__ */
+  83:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  84:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  85:ports/cortex_m4/gnu/inc/tx_port.h **** #if !defined(__GNUC__) && !defined(__CC_ARM)
+  86:ports/cortex_m4/gnu/inc/tx_port.h **** #define __get_control_value __get_CONTROL
+  87:ports/cortex_m4/gnu/inc/tx_port.h **** #define __set_control_value __set_CONTROL
+  88:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  89:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  90:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef __GNUC__
+  91:ports/cortex_m4/gnu/inc/tx_port.h **** #define __get_ipsr_value __get_IPSR
+ARM GAS  /tmp/ccQuC8YE.s 			page 8
+
+
+  92:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  93:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  94:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define ThreadX basic types for this port.  */
+  95:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  96:ports/cortex_m4/gnu/inc/tx_port.h **** #define VOID                                    void
+  97:ports/cortex_m4/gnu/inc/tx_port.h **** typedef char                                    CHAR;
+  98:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned char                           UCHAR;
+  99:ports/cortex_m4/gnu/inc/tx_port.h **** typedef int                                     INT;
+ 100:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned int                            UINT;
+ 101:ports/cortex_m4/gnu/inc/tx_port.h **** typedef long                                    LONG;
+ 102:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned long                           ULONG;
+ 103:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned long long                      ULONG64;
+ 104:ports/cortex_m4/gnu/inc/tx_port.h **** typedef short                                   SHORT;
+ 105:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned short                          USHORT;
+ 106:ports/cortex_m4/gnu/inc/tx_port.h **** #define ULONG64_DEFINED
+ 107:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 108:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the priority levels for ThreadX.  Legal values range
+ 109:ports/cortex_m4/gnu/inc/tx_port.h ****    from 32 to 1024 and MUST be evenly divisible by 32.  */
+ 110:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 111:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MAX_PRIORITIES
+ 112:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MAX_PRIORITIES                       32
+ 113:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 114:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 115:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 116:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the minimum stack for a ThreadX thread on this processor. If the size supplied during
+ 117:ports/cortex_m4/gnu/inc/tx_port.h ****    thread creation is less than this value, the thread create call will return an error.  */
+ 118:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 119:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MINIMUM_STACK
+ 120:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MINIMUM_STACK                        200         /* Minimum stack size for this port  */
+ 121:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 122:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 123:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 124:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the system timer thread's default stack size and priority.  These are only applicable
+ 125:ports/cortex_m4/gnu/inc/tx_port.h ****    if TX_TIMER_PROCESS_IN_ISR is not defined.  */
+ 126:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 127:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_TIMER_THREAD_STACK_SIZE
+ 128:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_THREAD_STACK_SIZE              1024        /* Default timer thread stack size  */
+ 129:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 130:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 131:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_TIMER_THREAD_PRIORITY
+ 132:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_THREAD_PRIORITY                0           /* Default timer thread priority    */
+ 133:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 134:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 135:ports/cortex_m4/gnu/inc/tx_port.h **** /* By default, ThreadX for Cortex-M uses the PRIMASK register to enable/disable interrupts.
+ 136:ports/cortex_m4/gnu/inc/tx_port.h **** If using BASEPRI is desired, define the following two symbols for both c and assembly files:
+ 137:ports/cortex_m4/gnu/inc/tx_port.h **** TX_PORT_USE_BASEPRI - This tells ThreadX to use BASEPRI instead of PRIMASK.
+ 138:ports/cortex_m4/gnu/inc/tx_port.h **** TX_PORT_BASEPRI = (priority_mask << (8 - number_priority_bits)) - this defines the maximum priority
+ 139:ports/cortex_m4/gnu/inc/tx_port.h **** Any interrupt with a higher priority than priority_mask will not be masked, thus the interrupt will
+ 140:ports/cortex_m4/gnu/inc/tx_port.h **** */
+ 141:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 142:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define various constants for the ThreadX Cortex-M port.  */
+ 143:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 144:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_INT_DISABLE                          1           /* Disable interrupts               */
+ 145:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_INT_ENABLE                           0           /* Enable interrupts                */
+ 146:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 147:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 148:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the clock source for trace event entry time stamp. The following two item are port specif
+ARM GAS  /tmp/ccQuC8YE.s 			page 9
+
+
+ 149:ports/cortex_m4/gnu/inc/tx_port.h ****    For example, if the time source is at the address 0x0a800024 and is 16-bits in size, the clock
+ 150:ports/cortex_m4/gnu/inc/tx_port.h ****    source constants would be:
+ 151:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 152:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_SOURCE                    *((volatile ULONG *) 0x0a800024)
+ 153:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_MASK                      0x0000FFFFUL
+ 154:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 155:ports/cortex_m4/gnu/inc/tx_port.h **** */
+ 156:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 157:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 158:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_TRACE_TIME_SOURCE
+ 159:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_SOURCE                    *((volatile ULONG *) 0xE0001004)
+ 160:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 161:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 162:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG   _tx_misra_time_stamp_get(VOID);
+ 163:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_SOURCE                    _tx_misra_time_stamp_get()
+ 164:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 165:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 166:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_TRACE_TIME_MASK
+ 167:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_MASK                      0xFFFFFFFFUL
+ 168:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 169:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 170:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __ghs__
+ 171:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define constants for Green Hills EventAnalyzer.  */
+ 172:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 173:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the number of ticks per second. This informs the EventAnalyzer what the timestamps
+ 174:ports/cortex_m4/gnu/inc/tx_port.h ****    represent.  By default, this is set to 1,000,000 i.e., one tick every microsecond. */
+ 175:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 176:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_EL_TICKS_PER_SECOND                  1000000
+ 177:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 178:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the method of how to get the upper and lower 32-bits of the time stamp. By default, simpl
+ 179:ports/cortex_m4/gnu/inc/tx_port.h ****    simulate the time-stamp source with a counter.  */
+ 180:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 181:ports/cortex_m4/gnu/inc/tx_port.h **** #define read_tbu()                              _tx_el_time_base_upper
+ 182:ports/cortex_m4/gnu/inc/tx_port.h **** #define read_tbl()                              ++_tx_el_time_base_lower
+ 183:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* __ghs__ */
+ 184:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 185:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the port specific options for the _tx_build_options variable. This variable indicates
+ 186:ports/cortex_m4/gnu/inc/tx_port.h ****    how the ThreadX library was built.  */
+ 187:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 188:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_SPECIFIC_BUILD_OPTIONS          (0)
+ 189:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 190:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 191:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the in-line initialization constant so that modules with in-line
+ 192:ports/cortex_m4/gnu/inc/tx_port.h ****    initialization capabilities can prevent their initialization from being
+ 193:ports/cortex_m4/gnu/inc/tx_port.h ****    a function call.  */
+ 194:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 195:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_MISRA_ENABLE
+ 196:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_DISABLE_INLINE
+ 197:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 198:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_INLINE_INITIALIZATION
+ 199:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 200:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 201:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 202:ports/cortex_m4/gnu/inc/tx_port.h **** /* Determine whether or not stack checking is enabled. By default, ThreadX stack checking is
+ 203:ports/cortex_m4/gnu/inc/tx_port.h ****    disabled. When the following is defined, ThreadX thread stack checking is enabled.  If stack
+ 204:ports/cortex_m4/gnu/inc/tx_port.h ****    checking is enabled (TX_ENABLE_STACK_CHECKING is defined), the TX_DISABLE_STACK_FILLING
+ 205:ports/cortex_m4/gnu/inc/tx_port.h ****    define is negated, thereby forcing the stack fill which is necessary for the stack checking
+ARM GAS  /tmp/ccQuC8YE.s 			page 10
+
+
+ 206:ports/cortex_m4/gnu/inc/tx_port.h ****    logic.  */
+ 207:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 208:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 209:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_ENABLE_STACK_CHECKING
+ 210:ports/cortex_m4/gnu/inc/tx_port.h **** #undef TX_DISABLE_STACK_FILLING
+ 211:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 212:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 213:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 214:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 215:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the TX_THREAD control block extensions for this port. The main reason
+ 216:ports/cortex_m4/gnu/inc/tx_port.h ****    for the multiple macros is so that backward compatibility can be maintained with
+ 217:ports/cortex_m4/gnu/inc/tx_port.h ****    existing ThreadX kernel awareness modules.  */
+ 218:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 219:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_0
+ 220:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_1
+ 221:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef  TX_ENABLE_IAR_LIBRARY_SUPPORT
+ 222:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_2           VOID    *tx_thread_iar_tls_pointer;
+ 223:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__ghs__)
+ 224:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_2           VOID *  tx_thread_eh_globals;                           \
+ 225:ports/cortex_m4/gnu/inc/tx_port.h ****                                         int     Errno;             /* errno.  */                \
+ 226:ports/cortex_m4/gnu/inc/tx_port.h ****                                         char *  strtok_saved_pos;  /* strtok() position.  */
+ 227:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 228:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_2
+ 229:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 230:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 231:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 232:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_3
+ 233:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 234:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 235:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 236:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the port extensions of the remaining ThreadX objects.  */
+ 237:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 238:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BLOCK_POOL_EXTENSION
+ 239:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BYTE_POOL_EXTENSION
+ 240:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_EVENT_FLAGS_GROUP_EXTENSION
+ 241:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MUTEX_EXTENSION
+ 242:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_QUEUE_EXTENSION
+ 243:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_SEMAPHORE_EXTENSION
+ 244:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_EXTENSION
+ 245:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 246:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 247:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the user extension field of the thread control block.  Nothing
+ 248:ports/cortex_m4/gnu/inc/tx_port.h ****    additional is needed for this port so it is defined as white space.  */
+ 249:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 250:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_THREAD_USER_EXTENSION
+ 251:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_USER_EXTENSION
+ 252:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 253:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 254:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 255:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the macros for processing extensions in tx_thread_create, tx_thread_delete,
+ 256:ports/cortex_m4/gnu/inc/tx_port.h ****    tx_thread_shell_entry, and tx_thread_terminate.  */
+ 257:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 258:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 259:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef  TX_ENABLE_IAR_LIBRARY_SUPPORT
+ 260:ports/cortex_m4/gnu/inc/tx_port.h **** #if (__VER__ < 8000000)
+ 261:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_CREATE_EXTENSION(thread_ptr)                      thread_ptr -> tx_thread_iar_tls
+ 262:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_DELETE_EXTENSION(thread_ptr)                      __iar_dlib_perthread_deallocate
+ARM GAS  /tmp/ccQuC8YE.s 			page 11
+
+
+ 263:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     thread_ptr -> tx_thread_iar_tls
+ 264:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_SPECIFIC_PRE_SCHEDULER_INITIALIZATION               __iar_dlib_perthread_access(0);
+ 265:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 266:ports/cortex_m4/gnu/inc/tx_port.h **** void    *_tx_iar_create_per_thread_tls_area(void);
+ 267:ports/cortex_m4/gnu/inc/tx_port.h **** void    _tx_iar_destroy_per_thread_tls_area(void *tls_ptr);
+ 268:ports/cortex_m4/gnu/inc/tx_port.h **** void    __iar_Initlocks(void);
+ 269:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 270:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_CREATE_EXTENSION(thread_ptr)                      thread_ptr -> tx_thread_iar_tls
+ 271:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_DELETE_EXTENSION(thread_ptr)                      do {_tx_iar_destroy_per_thread_
+ 272:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                         thread_ptr -> tx_thread_iar
+ 273:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_SPECIFIC_PRE_SCHEDULER_INITIALIZATION               do {__iar_Initlocks();} while(0
+ 274:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 275:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 276:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_CREATE_EXTENSION(thread_ptr)
+ 277:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_DELETE_EXTENSION(thread_ptr)
+ 278:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 279:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 280:ports/cortex_m4/gnu/inc/tx_port.h **** #if defined(__ARMVFP__) || defined(__ARM_PCS_VFP) || defined(__ARM_FP) || defined(__TARGET_FPU_VFP)
+ 281:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 282:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_MISRA_ENABLE
+ 283:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 284:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG  _tx_misra_control_get(void);
+ 285:ports/cortex_m4/gnu/inc/tx_port.h **** void   _tx_misra_control_set(ULONG value);
+ 286:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG  _tx_misra_fpccr_get(void);
+ 287:ports/cortex_m4/gnu/inc/tx_port.h **** void   _tx_misra_vfp_touch(void);
+ 288:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 289:ports/cortex_m4/gnu/inc/tx_port.h **** #else   /* TX_MISRA_ENABLE not defined */
+ 290:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 291:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define some helper functions (these are intrinsics in some compilers). */
+ 292:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __GNUC__ /* GCC and ARM Compiler 6 */
+ 293:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 294:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline ULONG __get_control_value(void)
+ 295:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 296:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG  control_value;
+ 297:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 298:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile (" MRS  %0,CONTROL ": "=r" (control_value) );
+ 299:ports/cortex_m4/gnu/inc/tx_port.h ****     return(control_value);
+ 300:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 301:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 302:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline void __set_control_value(ULONG control_value)
+ 303:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 304:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile (" MSR  CONTROL,%0": : "r" (control_value): "memory" );
+ 305:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 306:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 307:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_VFP_TOUCH()  __asm__ volatile ("VMOV.F32 s0, s0");
+ 308:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 309:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__CC_ARM) /* ARM Compiler 5 */
+ 310:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 311:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) ULONG __get_control_value(void)
+ 312:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 313:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG  control_value;
+ 314:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 315:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm volatile ("MRS control_value,CONTROL");
+ 316:ports/cortex_m4/gnu/inc/tx_port.h ****     return(control_value);
+ 317:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 318:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 319:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) void __set_control_value(ULONG control_value)
+ARM GAS  /tmp/ccQuC8YE.s 			page 12
+
+
+ 320:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 321:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MSR CONTROL,control_value");
+ 322:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 323:ports/cortex_m4/gnu/inc/tx_port.h **** /* Can't access VFP registers with inline asm, so define this in tx_thread_schedule.  */
+ 324:ports/cortex_m4/gnu/inc/tx_port.h **** void _tx_vfp_access(void);
+ 325:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_VFP_TOUCH()  _tx_vfp_access();
+ 326:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 327:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__ICCARM__)  /* IAR */
+ 328:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_VFP_TOUCH()  __asm__ volatile ("VMOV.F32 s0, s0");
+ 329:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* Helper functions for different compilers */
+ 330:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 331:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* TX_MISRA_ENABLE */
+ 332:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 333:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 334:ports/cortex_m4/gnu/inc/tx_port.h **** /* A completed thread falls into _thread_shell_entry and we can simply deactivate the FPU via CONTR
+ 335:ports/cortex_m4/gnu/inc/tx_port.h ****    in order to ensure no lazy stacking will occur. */
+ 336:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 337:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 338:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 339:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_COMPLETED_EXTENSION(thread_ptr)   {                                              
+ 340:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     ULONG  _tx_vfp_state;                          
+ 341:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_vfp_state =  __get_control_value();    
+ 342:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_vfp_state =  _tx_vfp_state & ~((ULONG) 
+ 343:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         __set_control_value(_tx_vfp_state);        
+ 344:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     }
+ 345:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 346:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 347:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_COMPLETED_EXTENSION(thread_ptr)   {                                              
+ 348:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     ULONG  _tx_vfp_state;                          
+ 349:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_vfp_state =  _tx_misra_control_get();  
+ 350:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_vfp_state =  _tx_vfp_state & ~((ULONG) 
+ 351:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_misra_control_set(_tx_vfp_state);      
+ 352:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     }
+ 353:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 354:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 355:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 356:ports/cortex_m4/gnu/inc/tx_port.h **** /* A thread can be terminated by another thread, so we first check if it's self-terminating and not
+ 357:ports/cortex_m4/gnu/inc/tx_port.h ****    If so, deactivate the FPU via CONTROL.FPCA. Otherwise we are in an interrupt or another thread i
+ 358:ports/cortex_m4/gnu/inc/tx_port.h ****    this one, so if the FPCCR.LSPACT bit is set, we need to save the CONTROL.FPCA state, touch the F
+ 359:ports/cortex_m4/gnu/inc/tx_port.h ****    the lazy FPU save, then restore the CONTROL.FPCA state. */
+ 360:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 361:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 362:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 363:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_TERMINATED_EXTENSION(thread_ptr)  {                                              
+ 364:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     ULONG  _tx_system_state;                       
+ 365:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_system_state =  TX_THREAD_GET_SYSTEM_ST
+ 366:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         if ((_tx_system_state == ((ULONG) 0)) && ((
+ 367:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         {                                          
+ 368:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         ULONG  _tx_vfp_state;                      
+ 369:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_vfp_state =  __get_control_value();
+ 370:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_vfp_state =  _tx_vfp_state & ~((ULO
+ 371:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             __set_control_value(_tx_vfp_state);    
+ 372:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         }                                          
+ 373:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         else                                       
+ 374:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         {                                          
+ 375:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         ULONG  _tx_fpccr;                          
+ 376:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_fpccr =  *((volatile ULONG *) 0xE00
+ARM GAS  /tmp/ccQuC8YE.s 			page 13
+
+
+ 377:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_fpccr =  _tx_fpccr & ((ULONG) 0x01)
+ 378:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             if (_tx_fpccr == ((ULONG) 0x01))       
+ 379:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             {                                      
+ 380:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             ULONG _tx_vfp_state;                   
+ 381:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_vfp_state = __get_control_value
+ 382:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_vfp_state =  _tx_vfp_state & ((
+ 383:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 TX_VFP_TOUCH();                    
+ 384:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 if (_tx_vfp_state == ((ULONG) 0))  
+ 385:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 {                                  
+ 386:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_vfp_state =  __get_control_
+ 387:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_vfp_state =  _tx_vfp_state 
+ 388:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     __set_control_value(_tx_vfp_sta
+ 389:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 }                                  
+ 390:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             }                                      
+ 391:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         }                                          
+ 392:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     }
+ 393:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 394:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 395:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_TERMINATED_EXTENSION(thread_ptr)  {                                              
+ 396:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     ULONG  _tx_system_state;                       
+ 397:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_system_state =  TX_THREAD_GET_SYSTEM_ST
+ 398:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         if ((_tx_system_state == ((ULONG) 0)) && ((
+ 399:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         {                                          
+ 400:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         ULONG  _tx_vfp_state;                      
+ 401:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_vfp_state =  _tx_misra_control_get(
+ 402:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_vfp_state =  _tx_vfp_state & ~((ULO
+ 403:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_misra_control_set(_tx_vfp_state);  
+ 404:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         }                                          
+ 405:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         else                                       
+ 406:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         {                                          
+ 407:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         ULONG  _tx_fpccr;                          
+ 408:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_fpccr =  _tx_misra_fpccr_get();    
+ 409:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_fpccr =  _tx_fpccr & ((ULONG) 0x01)
+ 410:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             if (_tx_fpccr == ((ULONG) 0x01))       
+ 411:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             {                                      
+ 412:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             ULONG _tx_vfp_state;                   
+ 413:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_vfp_state = _tx_misra_control_g
+ 414:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_vfp_state =  _tx_vfp_state & ((
+ 415:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_misra_vfp_touch();             
+ 416:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 if (_tx_vfp_state == ((ULONG) 0))  
+ 417:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 {                                  
+ 418:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_vfp_state =  _tx_misra_cont
+ 419:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_vfp_state =  _tx_vfp_state 
+ 420:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_misra_control_set(_tx_vfp_s
+ 421:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 }                                  
+ 422:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             }                                      
+ 423:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         }                                          
+ 424:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     }
+ 425:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 426:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 427:ports/cortex_m4/gnu/inc/tx_port.h **** #else   /* No VFP in use */
+ 428:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 429:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_COMPLETED_EXTENSION(thread_ptr)
+ 430:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_TERMINATED_EXTENSION(thread_ptr)
+ 431:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 432:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* defined(__ARMVFP__) || defined(__ARM_PCS_VFP) || defined(__ARM_FP) || defined(__TARGET_F
+ 433:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ARM GAS  /tmp/ccQuC8YE.s 			page 14
+
+
+ 434:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 435:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the ThreadX object creation extensions for the remaining objects.  */
+ 436:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 437:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BLOCK_POOL_CREATE_EXTENSION(pool_ptr)
+ 438:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BYTE_POOL_CREATE_EXTENSION(pool_ptr)
+ 439:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_EVENT_FLAGS_GROUP_CREATE_EXTENSION(group_ptr)
+ 440:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MUTEX_CREATE_EXTENSION(mutex_ptr)
+ 441:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_QUEUE_CREATE_EXTENSION(queue_ptr)
+ 442:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_SEMAPHORE_CREATE_EXTENSION(semaphore_ptr)
+ 443:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_CREATE_EXTENSION(timer_ptr)
+ 444:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 445:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 446:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the ThreadX object deletion extensions for the remaining objects.  */
+ 447:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 448:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BLOCK_POOL_DELETE_EXTENSION(pool_ptr)
+ 449:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BYTE_POOL_DELETE_EXTENSION(pool_ptr)
+ 450:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_EVENT_FLAGS_GROUP_DELETE_EXTENSION(group_ptr)
+ 451:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MUTEX_DELETE_EXTENSION(mutex_ptr)
+ 452:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_QUEUE_DELETE_EXTENSION(queue_ptr)
+ 453:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_SEMAPHORE_DELETE_EXTENSION(semaphore_ptr)
+ 454:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_DELETE_EXTENSION(timer_ptr)
+ 455:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 456:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 457:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the get system state macro.  */
+ 458:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 459:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_THREAD_GET_SYSTEM_STATE
+ 460:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 461:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 462:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __CC_ARM /* ARM Compiler 5 */
+ 463:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 464:ports/cortex_m4/gnu/inc/tx_port.h **** register unsigned int _ipsr __asm("ipsr");
+ 465:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_GET_SYSTEM_STATE()        (_tx_thread_system_state | _ipsr)
+ 466:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 467:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__GNUC__) /* GCC and ARM Compiler 6 */
+ 468:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 469:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline unsigned int __get_ipsr_value(void)
+ 470:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 471:ports/cortex_m4/gnu/inc/tx_port.h **** unsigned int  ipsr_value;
+ 472:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile (" MRS  %0,IPSR ": "=r" (ipsr_value) );
+ 473:ports/cortex_m4/gnu/inc/tx_port.h ****     return(ipsr_value);
+ 474:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 475:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 476:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_GET_SYSTEM_STATE()        (_tx_thread_system_state | __get_ipsr_value())
+ 477:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 478:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__ICCARM__)   /* IAR */
+ 479:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 480:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_GET_SYSTEM_STATE()        (_tx_thread_system_state | __get_IPSR())
+ 481:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 482:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* TX_THREAD_GET_SYSTEM_STATE for different compilers */
+ 483:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 484:ports/cortex_m4/gnu/inc/tx_port.h **** #else   /* TX_MISRA_ENABLE is defined, use MISRA function. */
+ 485:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG   _tx_misra_ipsr_get(VOID);
+ 486:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_GET_SYSTEM_STATE()        (_tx_thread_system_state | _tx_misra_ipsr_get())
+ 487:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* TX_MISRA_ENABLE */
+ 488:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* TX_THREAD_GET_SYSTEM_STATE */
+ 489:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 490:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ARM GAS  /tmp/ccQuC8YE.s 			page 15
+
+
+ 491:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the check for whether or not to call the _tx_thread_system_return function.  A non-zero v
+ 492:ports/cortex_m4/gnu/inc/tx_port.h ****    indicates that _tx_thread_system_return should not be called. This overrides the definition in t
+ 493:ports/cortex_m4/gnu/inc/tx_port.h ****    for Cortex-M since so we don't waste time checking the _tx_thread_system_state variable that is 
+ 494:ports/cortex_m4/gnu/inc/tx_port.h ****    zero after initialization for Cortex-M ports. */
+ 495:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 496:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_THREAD_SYSTEM_RETURN_CHECK
+ 497:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_SYSTEM_RETURN_CHECK(c)    (c) = ((ULONG) _tx_thread_preempt_disable);
+ 498:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 499:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 500:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the macro to ensure _tx_thread_preempt_disable is set early in initialization in order to
+ 501:ports/cortex_m4/gnu/inc/tx_port.h ****    prevent early scheduling on Cortex-M parts.  */
+ 502:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 503:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_SPECIFIC_POST_INITIALIZATION    _tx_thread_preempt_disable++;
+ 504:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 505:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 506:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 507:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 508:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_DISABLE_INLINE
+ 509:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 510:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the TX_LOWEST_SET_BIT_CALCULATE macro for each compiler. */
+ 511:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __ICCARM__       /* IAR Compiler */
+ 512:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_LOWEST_SET_BIT_CALCULATE(m, b)       (b) = (UINT) __CLZ(__RBIT((m)));
+ 513:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__CC_ARM) /* AC5 Compiler */
+ 514:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_LOWEST_SET_BIT_CALCULATE(m, b)       (b) = (UINT) __clz(__rbit((m)));
+ 515:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__GNUC__) /* GCC and AC6 Compiler */
+ 516:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_LOWEST_SET_BIT_CALCULATE(m, b)       __asm__ volatile (" RBIT %0,%1 ": "=r" (m) : "r" (m
+ 517:ports/cortex_m4/gnu/inc/tx_port.h ****                                                 __asm__ volatile (" CLZ  %0,%1 ": "=r" (b) : "r" (m
+ 518:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 519:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 520:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 521:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 522:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the interrupt disable/restore macros for each compiler. */
+ 523:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 524:ports/cortex_m4/gnu/inc/tx_port.h **** #if defined(__GNUC__) || defined(__ICCARM__)
+ 525:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 526:ports/cortex_m4/gnu/inc/tx_port.h **** /*** GCC/AC6 and IAR ***/
+ 527:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 528:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline unsigned int __get_interrupt_posture(void)
+ 529:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 530:ports/cortex_m4/gnu/inc/tx_port.h **** unsigned int posture;
+ 531:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 532:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MRS  %0, BASEPRI ": "=r" (posture));
+ 533:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 534:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MRS  %0, PRIMASK ": "=r" (posture));
+ 535:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 536:ports/cortex_m4/gnu/inc/tx_port.h ****     return(posture);
+ 537:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 538:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 539:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 540:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline void __set_basepri_value(unsigned int basepri_valu
+ 541:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 542:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MSR  BASEPRI,%0 ": : "r" (basepri_value));
+ 543:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 544:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 545:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline void __enable_interrupts(void)
+ 546:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 547:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("CPSIE  i": : : "memory");
+ARM GAS  /tmp/ccQuC8YE.s 			page 16
+
+
+ 548:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 549:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 550:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline void __restore_interrupt(unsigned int int_posture)
+ 552:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 553:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 554:ports/cortex_m4/gnu/inc/tx_port.h ****     __set_basepri_value(int_posture);
+ 555:ports/cortex_m4/gnu/inc/tx_port.h ****     //__asm__ volatile ("MSR  BASEPRI,%0": : "r" (int_posture): "memory");
+ 556:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 557:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MSR  PRIMASK,%0": : "r" (int_posture): "memory");
+ 558:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 559:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 560:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 561:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline unsigned int __disable_interrupts(void)
+ 161              		.loc 2 561 63 view .LVU64
+ 162              	.LBB11:
+ 562:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 563:ports/cortex_m4/gnu/inc/tx_port.h **** unsigned int int_posture;
+ 163              		.loc 2 563 1 view .LVU65
+ 564:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 565:ports/cortex_m4/gnu/inc/tx_port.h ****     int_posture = __get_interrupt_posture();
+ 164              		.loc 2 565 5 view .LVU66
+ 165              	.LBB12:
+ 166              	.LBI12:
+ 528:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 167              		.loc 2 528 63 view .LVU67
+ 168              	.LBB13:
+ 530:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 169              		.loc 2 530 1 view .LVU68
+ 534:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 170              		.loc 2 534 5 view .LVU69
+ 171              		.syntax unified
+ 172              	@ 534 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 173 005a EFF31082 		MRS  r2, PRIMASK 
+ 174              	@ 0 "" 2
+ 175              	.LVL16:
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 176              		.loc 2 536 5 view .LVU70
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 177              		.loc 2 536 5 is_stmt 0 view .LVU71
+ 178              		.thumb
+ 179              		.syntax unified
+ 180              	.LBE13:
+ 181              	.LBE12:
+ 566:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 567:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 568:ports/cortex_m4/gnu/inc/tx_port.h ****     __set_basepri_value(TX_PORT_BASEPRI);
+ 569:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 570:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("CPSID i" : : : "memory");
+ 182              		.loc 2 570 5 is_stmt 1 view .LVU72
+ 183              		.syntax unified
+ 184              	@ 570 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 185 005e 72B6     		CPSID i
+ 186              	@ 0 "" 2
+ 571:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 572:ports/cortex_m4/gnu/inc/tx_port.h ****     return(int_posture);
+ 187              		.loc 2 572 5 view .LVU73
+ARM GAS  /tmp/ccQuC8YE.s 			page 17
+
+
+ 188              	.LVL17:
+ 189              		.loc 2 572 5 is_stmt 0 view .LVU74
+ 190              		.thumb
+ 191              		.syntax unified
+ 192              	.LBE11:
+ 193              	.LBE10:
+ 146:common/src/tx_block_pool_create.c **** 
+ 147:common/src/tx_block_pool_create.c ****         /* Setup the block pool ID to make it valid.  */
+ 148:common/src/tx_block_pool_create.c ****         pool_ptr -> tx_block_pool_id =  TX_BLOCK_POOL_ID;
+ 194              		.loc 1 148 9 is_stmt 1 view .LVU75
+ 195              		.loc 1 148 38 is_stmt 0 view .LVU76
+ 196 0060 0C4B     		ldr	r3, .L9
+ 197 0062 2360     		str	r3, [r4]
+ 149:common/src/tx_block_pool_create.c **** 
+ 150:common/src/tx_block_pool_create.c ****         /* Place the block pool on the list of created block pools.  First,
+ 151:common/src/tx_block_pool_create.c ****            check for an empty list.  */
+ 152:common/src/tx_block_pool_create.c ****         if (_tx_block_pool_created_count == TX_EMPTY)
+ 198              		.loc 1 152 9 is_stmt 1 view .LVU77
+ 199              		.loc 1 152 42 is_stmt 0 view .LVU78
+ 200 0064 0C4B     		ldr	r3, .L9+4
+ 201 0066 1B68     		ldr	r3, [r3]
+ 202              		.loc 1 152 12 view .LVU79
+ 203 0068 53B9     		cbnz	r3, .L5
+ 153:common/src/tx_block_pool_create.c ****         {
+ 154:common/src/tx_block_pool_create.c **** 
+ 155:common/src/tx_block_pool_create.c ****             /* The created block pool list is empty.  Add block pool to empty list.  */
+ 156:common/src/tx_block_pool_create.c ****             _tx_block_pool_created_ptr =                  pool_ptr;
+ 204              		.loc 1 156 13 is_stmt 1 view .LVU80
+ 205              		.loc 1 156 40 is_stmt 0 view .LVU81
+ 206 006a 0C49     		ldr	r1, .L9+8
+ 207              	.LVL18:
+ 208              		.loc 1 156 40 view .LVU82
+ 209 006c 0C60     		str	r4, [r1]
+ 157:common/src/tx_block_pool_create.c ****             pool_ptr -> tx_block_pool_created_next =      pool_ptr;
+ 210              		.loc 1 157 13 is_stmt 1 view .LVU83
+ 211              		.loc 1 157 52 is_stmt 0 view .LVU84
+ 212 006e A462     		str	r4, [r4, #40]
+ 158:common/src/tx_block_pool_create.c ****             pool_ptr -> tx_block_pool_created_previous =  pool_ptr;
+ 213              		.loc 1 158 13 is_stmt 1 view .LVU85
+ 214              		.loc 1 158 56 is_stmt 0 view .LVU86
+ 215 0070 E462     		str	r4, [r4, #44]
+ 216              	.LVL19:
+ 217              	.L6:
+ 159:common/src/tx_block_pool_create.c ****         }
+ 160:common/src/tx_block_pool_create.c ****         else
+ 161:common/src/tx_block_pool_create.c ****         {
+ 162:common/src/tx_block_pool_create.c **** 
+ 163:common/src/tx_block_pool_create.c ****             /* This list is not NULL, add to the end of the list.  */
+ 164:common/src/tx_block_pool_create.c ****             next_pool =      _tx_block_pool_created_ptr;
+ 165:common/src/tx_block_pool_create.c ****             previous_pool =  next_pool -> tx_block_pool_created_previous;
+ 166:common/src/tx_block_pool_create.c **** 
+ 167:common/src/tx_block_pool_create.c ****             /* Place the new block pool in the list.  */
+ 168:common/src/tx_block_pool_create.c ****             next_pool -> tx_block_pool_created_previous =  pool_ptr;
+ 169:common/src/tx_block_pool_create.c ****             previous_pool -> tx_block_pool_created_next =  pool_ptr;
+ 170:common/src/tx_block_pool_create.c **** 
+ 171:common/src/tx_block_pool_create.c ****             /* Setup this block pool's created links.  */
+ 172:common/src/tx_block_pool_create.c ****             pool_ptr -> tx_block_pool_created_previous =  previous_pool;
+ARM GAS  /tmp/ccQuC8YE.s 			page 18
+
+
+ 173:common/src/tx_block_pool_create.c ****             pool_ptr -> tx_block_pool_created_next =      next_pool;
+ 174:common/src/tx_block_pool_create.c ****         }
+ 175:common/src/tx_block_pool_create.c **** 
+ 176:common/src/tx_block_pool_create.c ****         /* Increment the created count.  */
+ 177:common/src/tx_block_pool_create.c ****         _tx_block_pool_created_count++;
+ 218              		.loc 1 177 9 is_stmt 1 view .LVU87
+ 219              		.loc 1 177 37 is_stmt 0 view .LVU88
+ 220 0072 0133     		adds	r3, r3, #1
+ 221 0074 0849     		ldr	r1, .L9+4
+ 222 0076 0B60     		str	r3, [r1]
+ 178:common/src/tx_block_pool_create.c **** 
+ 179:common/src/tx_block_pool_create.c ****         /* Optional block pool create extended processing.  */
+ 180:common/src/tx_block_pool_create.c ****         TX_BLOCK_POOL_CREATE_EXTENSION(pool_ptr)
+ 181:common/src/tx_block_pool_create.c **** 
+ 182:common/src/tx_block_pool_create.c ****         /* If trace is enabled, register this object.  */
+ 183:common/src/tx_block_pool_create.c ****         TX_TRACE_OBJECT_REGISTER(TX_TRACE_OBJECT_TYPE_BLOCK_POOL, pool_ptr, name_ptr, pool_size, bl
+ 184:common/src/tx_block_pool_create.c **** 
+ 185:common/src/tx_block_pool_create.c ****         /* If trace is enabled, insert this event into the trace buffer.  */
+ 186:common/src/tx_block_pool_create.c ****         TX_TRACE_IN_LINE_INSERT(TX_TRACE_BLOCK_POOL_CREATE, pool_ptr, TX_POINTER_TO_ULONG_CONVERT(p
+ 187:common/src/tx_block_pool_create.c **** 
+ 188:common/src/tx_block_pool_create.c ****         /* Log this kernel call.  */
+ 189:common/src/tx_block_pool_create.c ****         TX_EL_BLOCK_POOL_CREATE_INSERT
+ 190:common/src/tx_block_pool_create.c **** 
+ 191:common/src/tx_block_pool_create.c ****         /* Restore interrupts.  */
+ 192:common/src/tx_block_pool_create.c ****         TX_RESTORE
+ 223              		.loc 1 192 9 is_stmt 1 view .LVU89
+ 224              	.LVL20:
+ 225              	.LBB14:
+ 226              	.LBI14:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 227              		.loc 2 551 55 view .LVU90
+ 228              	.LBB15:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 229              		.loc 2 557 5 view .LVU91
+ 230              		.syntax unified
+ 231              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 232 0078 82F31088 		MSR  PRIMASK,r2
+ 233              	@ 0 "" 2
+ 234              	.LVL21:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 235              		.loc 2 557 5 is_stmt 0 view .LVU92
+ 236              		.thumb
+ 237              		.syntax unified
+ 238              	.LBE15:
+ 239              	.LBE14:
+ 193:common/src/tx_block_pool_create.c **** 
+ 194:common/src/tx_block_pool_create.c ****         /* Return successful status.  */
+ 195:common/src/tx_block_pool_create.c ****         status =  TX_SUCCESS;
+ 240              		.loc 1 195 9 is_stmt 1 view .LVU93
+ 241              		.loc 1 195 16 is_stmt 0 view .LVU94
+ 242 007c 0020     		movs	r0, #0
+ 243              	.LVL22:
+ 244              	.L1:
+ 196:common/src/tx_block_pool_create.c ****     }
+ 197:common/src/tx_block_pool_create.c ****     else
+ 198:common/src/tx_block_pool_create.c ****     {
+ 199:common/src/tx_block_pool_create.c **** 
+ARM GAS  /tmp/ccQuC8YE.s 			page 19
+
+
+ 200:common/src/tx_block_pool_create.c ****         /* Not enough memory for one block, return appropriate error.  */
+ 201:common/src/tx_block_pool_create.c ****         status =  TX_SIZE_ERROR;
+ 202:common/src/tx_block_pool_create.c ****     }
+ 203:common/src/tx_block_pool_create.c **** 
+ 204:common/src/tx_block_pool_create.c ****     /* Return completion status.  */
+ 205:common/src/tx_block_pool_create.c ****     return(status);
+ 206:common/src/tx_block_pool_create.c **** }
+ 245              		.loc 1 206 1 view .LVU95
+ 246 007e F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 247              	.LVL23:
+ 248              	.L5:
+ 164:common/src/tx_block_pool_create.c ****             previous_pool =  next_pool -> tx_block_pool_created_previous;
+ 249              		.loc 1 164 13 is_stmt 1 view .LVU96
+ 164:common/src/tx_block_pool_create.c ****             previous_pool =  next_pool -> tx_block_pool_created_previous;
+ 250              		.loc 1 164 23 is_stmt 0 view .LVU97
+ 251 0080 0649     		ldr	r1, .L9+8
+ 252              	.LVL24:
+ 164:common/src/tx_block_pool_create.c ****             previous_pool =  next_pool -> tx_block_pool_created_previous;
+ 253              		.loc 1 164 23 view .LVU98
+ 254 0082 0968     		ldr	r1, [r1]
+ 255              	.LVL25:
+ 165:common/src/tx_block_pool_create.c **** 
+ 256              		.loc 1 165 13 is_stmt 1 view .LVU99
+ 165:common/src/tx_block_pool_create.c **** 
+ 257              		.loc 1 165 27 is_stmt 0 view .LVU100
+ 258 0084 C86A     		ldr	r0, [r1, #44]
+ 259              	.LVL26:
+ 168:common/src/tx_block_pool_create.c ****             previous_pool -> tx_block_pool_created_next =  pool_ptr;
+ 260              		.loc 1 168 13 is_stmt 1 view .LVU101
+ 168:common/src/tx_block_pool_create.c ****             previous_pool -> tx_block_pool_created_next =  pool_ptr;
+ 261              		.loc 1 168 57 is_stmt 0 view .LVU102
+ 262 0086 CC62     		str	r4, [r1, #44]
+ 169:common/src/tx_block_pool_create.c **** 
+ 263              		.loc 1 169 13 is_stmt 1 view .LVU103
+ 169:common/src/tx_block_pool_create.c **** 
+ 264              		.loc 1 169 57 is_stmt 0 view .LVU104
+ 265 0088 8462     		str	r4, [r0, #40]
+ 172:common/src/tx_block_pool_create.c ****             pool_ptr -> tx_block_pool_created_next =      next_pool;
+ 266              		.loc 1 172 13 is_stmt 1 view .LVU105
+ 172:common/src/tx_block_pool_create.c ****             pool_ptr -> tx_block_pool_created_next =      next_pool;
+ 267              		.loc 1 172 56 is_stmt 0 view .LVU106
+ 268 008a E062     		str	r0, [r4, #44]
+ 173:common/src/tx_block_pool_create.c ****         }
+ 269              		.loc 1 173 13 is_stmt 1 view .LVU107
+ 173:common/src/tx_block_pool_create.c ****         }
+ 270              		.loc 1 173 52 is_stmt 0 view .LVU108
+ 271 008c A162     		str	r1, [r4, #40]
+ 272 008e F0E7     		b	.L6
+ 273              	.LVL27:
+ 274              	.L7:
+ 201:common/src/tx_block_pool_create.c ****     }
+ 275              		.loc 1 201 16 view .LVU109
+ 276 0090 0520     		movs	r0, #5
+ 277              	.LVL28:
+ 205:common/src/tx_block_pool_create.c **** }
+ 278              		.loc 1 205 5 is_stmt 1 view .LVU110
+ 205:common/src/tx_block_pool_create.c **** }
+ARM GAS  /tmp/ccQuC8YE.s 			page 20
+
+
+ 279              		.loc 1 205 11 is_stmt 0 view .LVU111
+ 280 0092 F4E7     		b	.L1
+ 281              	.L10:
+ 282              		.align	2
+ 283              	.L9:
+ 284 0094 434F4C42 		.word	1112297283
+ 285 0098 00000000 		.word	_tx_block_pool_created_count
+ 286 009c 00000000 		.word	_tx_block_pool_created_ptr
+ 287              		.cfi_endproc
+ 288              	.LFE8:
+ 290              		.text
+ 291              	.Letext0:
+ 292              		.file 3 "/usr/lib/gcc/arm-none-eabi/13.2.1/include/stddef.h"
+ 293              		.file 4 "common/inc/tx_api.h"
+ 294              		.file 5 "common/inc/tx_block_pool.h"
+ 295              		.file 6 "/usr/include/newlib/string.h"
+ 296              		.file 7 "<built-in>"
+ARM GAS  /tmp/ccQuC8YE.s 			page 21
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tx_block_pool_create.c
+     /tmp/ccQuC8YE.s:21     .text._tx_block_pool_create:00000000 $t
+     /tmp/ccQuC8YE.s:27     .text._tx_block_pool_create:00000000 _tx_block_pool_create
+     /tmp/ccQuC8YE.s:284    .text._tx_block_pool_create:00000094 $d
+
+UNDEFINED SYMBOLS
+memset
+_tx_block_pool_created_count
+_tx_block_pool_created_ptr

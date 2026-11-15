@@ -1,0 +1,263 @@
+ARM GAS  /tmp/ccr6uTBj.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"txe_event_flags_set.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/txe_event_flags_set.c"
+  20              		.section	.text._txe_event_flags_set,"ax",%progbits
+  21              		.align	1
+  22              		.global	_txe_event_flags_set
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_txe_event_flags_set:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/txe_event_flags_set.c **** /***************************************************************************
+   2:common/src/txe_event_flags_set.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/txe_event_flags_set.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/txe_event_flags_set.c ****  *
+   5:common/src/txe_event_flags_set.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/txe_event_flags_set.c ****  * terms of the MIT License which is available at
+   7:common/src/txe_event_flags_set.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/txe_event_flags_set.c ****  *
+   9:common/src/txe_event_flags_set.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/txe_event_flags_set.c ****  **************************************************************************/
+  11:common/src/txe_event_flags_set.c **** 
+  12:common/src/txe_event_flags_set.c **** 
+  13:common/src/txe_event_flags_set.c **** /**************************************************************************/
+  14:common/src/txe_event_flags_set.c **** /**************************************************************************/
+  15:common/src/txe_event_flags_set.c **** /**                                                                       */
+  16:common/src/txe_event_flags_set.c **** /** ThreadX Component                                                     */
+  17:common/src/txe_event_flags_set.c **** /**                                                                       */
+  18:common/src/txe_event_flags_set.c **** /**   Event Flags                                                         */
+  19:common/src/txe_event_flags_set.c **** /**                                                                       */
+  20:common/src/txe_event_flags_set.c **** /**************************************************************************/
+  21:common/src/txe_event_flags_set.c **** /**************************************************************************/
+  22:common/src/txe_event_flags_set.c **** 
+  23:common/src/txe_event_flags_set.c **** #define TX_SOURCE_CODE
+  24:common/src/txe_event_flags_set.c **** 
+  25:common/src/txe_event_flags_set.c **** 
+  26:common/src/txe_event_flags_set.c **** /* Include necessary system files.  */
+  27:common/src/txe_event_flags_set.c **** 
+  28:common/src/txe_event_flags_set.c **** #include "tx_api.h"
+  29:common/src/txe_event_flags_set.c **** #include "tx_event_flags.h"
+ARM GAS  /tmp/ccr6uTBj.s 			page 2
+
+
+  30:common/src/txe_event_flags_set.c **** 
+  31:common/src/txe_event_flags_set.c **** 
+  32:common/src/txe_event_flags_set.c **** /**************************************************************************/
+  33:common/src/txe_event_flags_set.c **** /*                                                                        */
+  34:common/src/txe_event_flags_set.c **** /*  FUNCTION                                               RELEASE        */
+  35:common/src/txe_event_flags_set.c **** /*                                                                        */
+  36:common/src/txe_event_flags_set.c **** /*    _txe_event_flags_set                                PORTABLE C      */
+  37:common/src/txe_event_flags_set.c **** /*                                                           6.1          */
+  38:common/src/txe_event_flags_set.c **** /*  AUTHOR                                                                */
+  39:common/src/txe_event_flags_set.c **** /*                                                                        */
+  40:common/src/txe_event_flags_set.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  41:common/src/txe_event_flags_set.c **** /*                                                                        */
+  42:common/src/txe_event_flags_set.c **** /*  DESCRIPTION                                                           */
+  43:common/src/txe_event_flags_set.c **** /*                                                                        */
+  44:common/src/txe_event_flags_set.c **** /*    This function checks for errors in the set event flags function     */
+  45:common/src/txe_event_flags_set.c **** /*    call.                                                               */
+  46:common/src/txe_event_flags_set.c **** /*                                                                        */
+  47:common/src/txe_event_flags_set.c **** /*  INPUT                                                                 */
+  48:common/src/txe_event_flags_set.c **** /*                                                                        */
+  49:common/src/txe_event_flags_set.c **** /*    group_ptr                         Pointer to group control block    */
+  50:common/src/txe_event_flags_set.c **** /*    flags_to_set                      Event flags to set                */
+  51:common/src/txe_event_flags_set.c **** /*    set_option                        Specified either AND or OR        */
+  52:common/src/txe_event_flags_set.c **** /*                                        operation on the event flags    */
+  53:common/src/txe_event_flags_set.c **** /*                                                                        */
+  54:common/src/txe_event_flags_set.c **** /*  OUTPUT                                                                */
+  55:common/src/txe_event_flags_set.c **** /*                                                                        */
+  56:common/src/txe_event_flags_set.c **** /*    TX_GROUP_ERROR                    Invalid event flags group pointer */
+  57:common/src/txe_event_flags_set.c **** /*    TX_OPTION_ERROR                   Invalid set option                */
+  58:common/src/txe_event_flags_set.c **** /*    status                            Actual completion status          */
+  59:common/src/txe_event_flags_set.c **** /*                                                                        */
+  60:common/src/txe_event_flags_set.c **** /*  CALLS                                                                 */
+  61:common/src/txe_event_flags_set.c **** /*                                                                        */
+  62:common/src/txe_event_flags_set.c **** /*    _tx_event_flags_set               Actual set event flags function   */
+  63:common/src/txe_event_flags_set.c **** /*                                                                        */
+  64:common/src/txe_event_flags_set.c **** /*  CALLED BY                                                             */
+  65:common/src/txe_event_flags_set.c **** /*                                                                        */
+  66:common/src/txe_event_flags_set.c **** /*    Application Code                                                    */
+  67:common/src/txe_event_flags_set.c **** /*                                                                        */
+  68:common/src/txe_event_flags_set.c **** /**************************************************************************/
+  69:common/src/txe_event_flags_set.c **** UINT  _txe_event_flags_set(TX_EVENT_FLAGS_GROUP *group_ptr, ULONG flags_to_set, UINT set_option)
+  70:common/src/txe_event_flags_set.c **** {
+  30              		.loc 1 70 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  71:common/src/txe_event_flags_set.c **** 
+  72:common/src/txe_event_flags_set.c **** UINT        status;
+  34              		.loc 1 72 1 view .LVU1
+  73:common/src/txe_event_flags_set.c **** 
+  74:common/src/txe_event_flags_set.c **** 
+  75:common/src/txe_event_flags_set.c ****     /* Default status to success.  */
+  76:common/src/txe_event_flags_set.c ****     status =  TX_SUCCESS;
+  35              		.loc 1 76 5 view .LVU2
+  77:common/src/txe_event_flags_set.c **** 
+  78:common/src/txe_event_flags_set.c ****     /* Check for an invalid event flag group pointer.  */
+  79:common/src/txe_event_flags_set.c ****     if (group_ptr == TX_NULL)
+  36              		.loc 1 79 5 view .LVU3
+ARM GAS  /tmp/ccr6uTBj.s 			page 3
+
+
+  37              		.loc 1 79 8 is_stmt 0 view .LVU4
+  38 0000 70B1     		cbz	r0, .L4
+  70:common/src/txe_event_flags_set.c **** 
+  39              		.loc 1 70 1 view .LVU5
+  40 0002 10B5     		push	{r4, lr}
+  41              		.cfi_def_cfa_offset 8
+  42              		.cfi_offset 4, -8
+  43              		.cfi_offset 14, -4
+  44 0004 0346     		mov	r3, r0
+  80:common/src/txe_event_flags_set.c ****     {
+  81:common/src/txe_event_flags_set.c **** 
+  82:common/src/txe_event_flags_set.c ****         /* Event flags group pointer is invalid, return appropriate error code.  */
+  83:common/src/txe_event_flags_set.c ****         status =  TX_GROUP_ERROR;
+  84:common/src/txe_event_flags_set.c ****     }
+  85:common/src/txe_event_flags_set.c **** 
+  86:common/src/txe_event_flags_set.c ****     /* Now check for invalid event flag group ID.  */
+  87:common/src/txe_event_flags_set.c ****     else if (group_ptr -> tx_event_flags_group_id != TX_EVENT_FLAGS_ID)
+  45              		.loc 1 87 10 is_stmt 1 view .LVU6
+  46              		.loc 1 87 13 is_stmt 0 view .LVU7
+  47 0006 0848     		ldr	r0, .L12
+  48              	.LVL1:
+  49              		.loc 1 87 13 view .LVU8
+  50 0008 1C68     		ldr	r4, [r3]
+  51 000a 8442     		cmp	r4, r0
+  52 000c 01D0     		beq	.L11
+  88:common/src/txe_event_flags_set.c ****     {
+  89:common/src/txe_event_flags_set.c **** 
+  90:common/src/txe_event_flags_set.c ****         /* Event flags group pointer is invalid, return appropriate error code.  */
+  91:common/src/txe_event_flags_set.c ****         status =  TX_GROUP_ERROR;
+  53              		.loc 1 91 16 view .LVU9
+  54 000e 0620     		movs	r0, #6
+  55              	.LVL2:
+  56              	.L1:
+  92:common/src/txe_event_flags_set.c ****     }
+  93:common/src/txe_event_flags_set.c ****     else
+  94:common/src/txe_event_flags_set.c ****     {
+  95:common/src/txe_event_flags_set.c **** 
+  96:common/src/txe_event_flags_set.c ****         /* Check for invalid set option.  */
+  97:common/src/txe_event_flags_set.c ****         if (set_option != TX_AND)
+  98:common/src/txe_event_flags_set.c ****         {
+  99:common/src/txe_event_flags_set.c **** 
+ 100:common/src/txe_event_flags_set.c ****             if (set_option != TX_OR)
+ 101:common/src/txe_event_flags_set.c ****             {
+ 102:common/src/txe_event_flags_set.c **** 
+ 103:common/src/txe_event_flags_set.c ****                 /* Invalid set events option, return appropriate error.  */
+ 104:common/src/txe_event_flags_set.c ****                 status =  TX_OPTION_ERROR;
+ 105:common/src/txe_event_flags_set.c ****             }
+ 106:common/src/txe_event_flags_set.c ****         }
+ 107:common/src/txe_event_flags_set.c ****     }
+ 108:common/src/txe_event_flags_set.c **** 
+ 109:common/src/txe_event_flags_set.c ****     /* Determine if everything is okay.  */
+ 110:common/src/txe_event_flags_set.c ****     if (status == TX_SUCCESS)
+ 111:common/src/txe_event_flags_set.c ****     {
+ 112:common/src/txe_event_flags_set.c **** 
+ 113:common/src/txe_event_flags_set.c ****         /* Call actual event flags set function.  */
+ 114:common/src/txe_event_flags_set.c ****         status =  _tx_event_flags_set(group_ptr, flags_to_set, set_option);
+ 115:common/src/txe_event_flags_set.c ****     }
+ARM GAS  /tmp/ccr6uTBj.s 			page 4
+
+
+ 116:common/src/txe_event_flags_set.c **** 
+ 117:common/src/txe_event_flags_set.c ****     /* Return completion status.  */
+ 118:common/src/txe_event_flags_set.c ****     return(status);
+ 119:common/src/txe_event_flags_set.c **** }
+  57              		.loc 1 119 1 view .LVU10
+  58 0010 10BD     		pop	{r4, pc}
+  59              	.LVL3:
+  60              	.L11:
+  97:common/src/txe_event_flags_set.c ****         {
+  61              		.loc 1 97 9 is_stmt 1 view .LVU11
+  97:common/src/txe_event_flags_set.c ****         {
+  62              		.loc 1 97 12 is_stmt 0 view .LVU12
+  63 0012 022A     		cmp	r2, #2
+  64 0014 00D0     		beq	.L3
+ 100:common/src/txe_event_flags_set.c ****             {
+  65              		.loc 1 100 13 is_stmt 1 view .LVU13
+ 100:common/src/txe_event_flags_set.c ****             {
+  66              		.loc 1 100 16 is_stmt 0 view .LVU14
+  67 0016 2AB9     		cbnz	r2, .L6
+  68              	.L3:
+  69              	.LVL4:
+ 114:common/src/txe_event_flags_set.c ****     }
+  70              		.loc 1 114 9 is_stmt 1 view .LVU15
+ 114:common/src/txe_event_flags_set.c ****     }
+  71              		.loc 1 114 19 is_stmt 0 view .LVU16
+  72 0018 1846     		mov	r0, r3
+  73 001a FFF7FEFF 		bl	_tx_event_flags_set
+  74              	.LVL5:
+ 114:common/src/txe_event_flags_set.c ****     }
+  75              		.loc 1 114 19 view .LVU17
+  76 001e F7E7     		b	.L1
+  77              	.LVL6:
+  78              	.L4:
+  79              		.cfi_def_cfa_offset 0
+  80              		.cfi_restore 4
+  81              		.cfi_restore 14
+  83:common/src/txe_event_flags_set.c ****     }
+  82              		.loc 1 83 16 view .LVU18
+  83 0020 0620     		movs	r0, #6
+  84              	.LVL7:
+  85              		.loc 1 119 1 view .LVU19
+  86 0022 7047     		bx	lr
+  87              	.LVL8:
+  88              	.L6:
+  89              		.cfi_def_cfa_offset 8
+  90              		.cfi_offset 4, -8
+  91              		.cfi_offset 14, -4
+ 104:common/src/txe_event_flags_set.c ****             }
+  92              		.loc 1 104 24 view .LVU20
+  93 0024 0820     		movs	r0, #8
+  94              	.LVL9:
+ 118:common/src/txe_event_flags_set.c **** }
+  95              		.loc 1 118 5 is_stmt 1 view .LVU21
+ 118:common/src/txe_event_flags_set.c **** }
+  96              		.loc 1 118 11 is_stmt 0 view .LVU22
+  97 0026 F3E7     		b	.L1
+  98              	.L13:
+ARM GAS  /tmp/ccr6uTBj.s 			page 5
+
+
+  99              		.align	2
+ 100              	.L12:
+ 101 0028 4E445644 		.word	1146504270
+ 102              		.cfi_endproc
+ 103              	.LFE8:
+ 105              		.text
+ 106              	.Letext0:
+ 107              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+ 108              		.file 3 "common/inc/tx_api.h"
+ARM GAS  /tmp/ccr6uTBj.s 			page 6
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 txe_event_flags_set.c
+     /tmp/ccr6uTBj.s:21     .text._txe_event_flags_set:00000000 $t
+     /tmp/ccr6uTBj.s:27     .text._txe_event_flags_set:00000000 _txe_event_flags_set
+     /tmp/ccr6uTBj.s:101    .text._txe_event_flags_set:00000028 $d
+
+UNDEFINED SYMBOLS
+_tx_event_flags_set

@@ -1,0 +1,730 @@
+ARM GAS  /tmp/cc2XHjKE.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tx_thread_initialize.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/tx_thread_initialize.c"
+  20              		.section	.text._tx_thread_initialize,"ax",%progbits
+  21              		.align	1
+  22              		.global	_tx_thread_initialize
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_tx_thread_initialize:
+  28              	.LFB8:
+   1:common/src/tx_thread_initialize.c **** /***************************************************************************
+   2:common/src/tx_thread_initialize.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/tx_thread_initialize.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/tx_thread_initialize.c ****  *
+   5:common/src/tx_thread_initialize.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/tx_thread_initialize.c ****  * terms of the MIT License which is available at
+   7:common/src/tx_thread_initialize.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/tx_thread_initialize.c ****  *
+   9:common/src/tx_thread_initialize.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/tx_thread_initialize.c ****  **************************************************************************/
+  11:common/src/tx_thread_initialize.c **** 
+  12:common/src/tx_thread_initialize.c **** 
+  13:common/src/tx_thread_initialize.c **** /**************************************************************************/
+  14:common/src/tx_thread_initialize.c **** /**************************************************************************/
+  15:common/src/tx_thread_initialize.c **** /**                                                                       */
+  16:common/src/tx_thread_initialize.c **** /** ThreadX Component                                                     */
+  17:common/src/tx_thread_initialize.c **** /**                                                                       */
+  18:common/src/tx_thread_initialize.c **** /**   Thread                                                              */
+  19:common/src/tx_thread_initialize.c **** /**                                                                       */
+  20:common/src/tx_thread_initialize.c **** /**************************************************************************/
+  21:common/src/tx_thread_initialize.c **** /**************************************************************************/
+  22:common/src/tx_thread_initialize.c **** 
+  23:common/src/tx_thread_initialize.c **** #define TX_SOURCE_CODE
+  24:common/src/tx_thread_initialize.c **** 
+  25:common/src/tx_thread_initialize.c **** 
+  26:common/src/tx_thread_initialize.c **** #ifndef TX_MISRA_ENABLE
+  27:common/src/tx_thread_initialize.c **** #define TX_THREAD_INIT
+  28:common/src/tx_thread_initialize.c **** #endif
+  29:common/src/tx_thread_initialize.c **** 
+  30:common/src/tx_thread_initialize.c **** 
+ARM GAS  /tmp/cc2XHjKE.s 			page 2
+
+
+  31:common/src/tx_thread_initialize.c **** /* Include necessary system files.  */
+  32:common/src/tx_thread_initialize.c **** 
+  33:common/src/tx_thread_initialize.c **** #include "tx_api.h"
+  34:common/src/tx_thread_initialize.c **** #include "tx_initialize.h"
+  35:common/src/tx_thread_initialize.c **** #include "tx_thread.h"
+  36:common/src/tx_thread_initialize.c **** 
+  37:common/src/tx_thread_initialize.c **** 
+  38:common/src/tx_thread_initialize.c **** /* Define the pointer that contains the system stack pointer.  This is
+  39:common/src/tx_thread_initialize.c ****    utilized when control returns from a thread to the system to reset the
+  40:common/src/tx_thread_initialize.c ****    current stack.  This is setup in the low-level initialization function. */
+  41:common/src/tx_thread_initialize.c **** 
+  42:common/src/tx_thread_initialize.c **** VOID *          _tx_thread_system_stack_ptr;
+  43:common/src/tx_thread_initialize.c **** 
+  44:common/src/tx_thread_initialize.c **** 
+  45:common/src/tx_thread_initialize.c **** /* Define the current thread pointer.  This variable points to the currently
+  46:common/src/tx_thread_initialize.c ****    executing thread.  If this variable is NULL, no thread is executing.  */
+  47:common/src/tx_thread_initialize.c **** 
+  48:common/src/tx_thread_initialize.c **** TX_THREAD *     _tx_thread_current_ptr;
+  49:common/src/tx_thread_initialize.c **** 
+  50:common/src/tx_thread_initialize.c **** 
+  51:common/src/tx_thread_initialize.c **** /* Define the variable that holds the next thread to execute.  It is important
+  52:common/src/tx_thread_initialize.c ****    to remember that this is not necessarily equal to the current thread
+  53:common/src/tx_thread_initialize.c ****    pointer.  */
+  54:common/src/tx_thread_initialize.c **** 
+  55:common/src/tx_thread_initialize.c **** TX_THREAD *     _tx_thread_execute_ptr;
+  56:common/src/tx_thread_initialize.c **** 
+  57:common/src/tx_thread_initialize.c **** 
+  58:common/src/tx_thread_initialize.c **** /* Define the head pointer of the created thread list.  */
+  59:common/src/tx_thread_initialize.c **** 
+  60:common/src/tx_thread_initialize.c **** TX_THREAD *     _tx_thread_created_ptr;
+  61:common/src/tx_thread_initialize.c **** 
+  62:common/src/tx_thread_initialize.c **** 
+  63:common/src/tx_thread_initialize.c **** /* Define the variable that holds the number of created threads. */
+  64:common/src/tx_thread_initialize.c **** 
+  65:common/src/tx_thread_initialize.c **** ULONG           _tx_thread_created_count;
+  66:common/src/tx_thread_initialize.c **** 
+  67:common/src/tx_thread_initialize.c **** 
+  68:common/src/tx_thread_initialize.c **** /* Define the current state variable.  When this value is 0, a thread
+  69:common/src/tx_thread_initialize.c ****    is executing or the system is idle.  Other values indicate that
+  70:common/src/tx_thread_initialize.c ****    interrupt or initialization processing is active.  This variable is
+  71:common/src/tx_thread_initialize.c ****    initialized to TX_INITIALIZE_IN_PROGRESS to indicate initialization is
+  72:common/src/tx_thread_initialize.c ****    active.  */
+  73:common/src/tx_thread_initialize.c **** 
+  74:common/src/tx_thread_initialize.c **** volatile ULONG  _tx_thread_system_state =  TX_INITIALIZE_IN_PROGRESS;
+  75:common/src/tx_thread_initialize.c **** 
+  76:common/src/tx_thread_initialize.c **** 
+  77:common/src/tx_thread_initialize.c **** /* Define the 32-bit priority bit-maps. There is one priority bit map for each
+  78:common/src/tx_thread_initialize.c ****    32 priority levels supported. If only 32 priorities are supported there is
+  79:common/src/tx_thread_initialize.c ****    only one bit map. Each bit within a priority bit map represents that one
+  80:common/src/tx_thread_initialize.c ****    or more threads at the associated thread priority are ready.  */
+  81:common/src/tx_thread_initialize.c **** 
+  82:common/src/tx_thread_initialize.c **** ULONG           _tx_thread_priority_maps[TX_MAX_PRIORITIES/32];
+  83:common/src/tx_thread_initialize.c **** 
+  84:common/src/tx_thread_initialize.c **** 
+  85:common/src/tx_thread_initialize.c **** /* Define the priority map active bit map that specifies which of the previously
+  86:common/src/tx_thread_initialize.c ****    defined priority maps have something set. This is only necessary if more than
+  87:common/src/tx_thread_initialize.c ****    32 priorities are supported.  */
+ARM GAS  /tmp/cc2XHjKE.s 			page 3
+
+
+  88:common/src/tx_thread_initialize.c **** 
+  89:common/src/tx_thread_initialize.c **** #if TX_MAX_PRIORITIES > 32
+  90:common/src/tx_thread_initialize.c **** ULONG           _tx_thread_priority_map_active;
+  91:common/src/tx_thread_initialize.c **** #endif
+  92:common/src/tx_thread_initialize.c **** 
+  93:common/src/tx_thread_initialize.c **** 
+  94:common/src/tx_thread_initialize.c **** #ifndef TX_DISABLE_PREEMPTION_THRESHOLD
+  95:common/src/tx_thread_initialize.c **** 
+  96:common/src/tx_thread_initialize.c **** /* Define the 32-bit preempt priority bit maps.  There is one preempt bit map
+  97:common/src/tx_thread_initialize.c ****    for each 32 priority levels supported. If only 32 priorities are supported
+  98:common/src/tx_thread_initialize.c ****    there is only one bit map. Each set set bit corresponds to a preempted priority
+  99:common/src/tx_thread_initialize.c ****    level that had preemption-threshold active to protect against preemption of a
+ 100:common/src/tx_thread_initialize.c ****    range of relatively higher priority threads.  */
+ 101:common/src/tx_thread_initialize.c **** 
+ 102:common/src/tx_thread_initialize.c **** ULONG           _tx_thread_preempted_maps[TX_MAX_PRIORITIES/32];
+ 103:common/src/tx_thread_initialize.c **** 
+ 104:common/src/tx_thread_initialize.c **** 
+ 105:common/src/tx_thread_initialize.c **** /* Define the preempt map active bit map that specifies which of the previously
+ 106:common/src/tx_thread_initialize.c ****    defined preempt maps have something set. This is only necessary if more than
+ 107:common/src/tx_thread_initialize.c ****    32 priorities are supported.  */
+ 108:common/src/tx_thread_initialize.c **** 
+ 109:common/src/tx_thread_initialize.c **** #if TX_MAX_PRIORITIES > 32
+ 110:common/src/tx_thread_initialize.c **** ULONG           _tx_thread_preempted_map_active;
+ 111:common/src/tx_thread_initialize.c **** #endif
+ 112:common/src/tx_thread_initialize.c **** #endif
+ 113:common/src/tx_thread_initialize.c **** 
+ 114:common/src/tx_thread_initialize.c **** /* Define the variable that holds the highest priority group ready for
+ 115:common/src/tx_thread_initialize.c ****    execution.  It is important to note that this is not necessarily the same
+ 116:common/src/tx_thread_initialize.c ****    as the priority of the thread pointed to by _tx_execute_thread.  */
+ 117:common/src/tx_thread_initialize.c **** 
+ 118:common/src/tx_thread_initialize.c **** UINT            _tx_thread_highest_priority;
+ 119:common/src/tx_thread_initialize.c **** 
+ 120:common/src/tx_thread_initialize.c **** 
+ 121:common/src/tx_thread_initialize.c **** /* Define the array of thread pointers.  Each entry represents the threads that
+ 122:common/src/tx_thread_initialize.c ****    are ready at that priority group.  For example, index 10 in this array
+ 123:common/src/tx_thread_initialize.c ****    represents the first thread ready at priority 10.  If this entry is NULL,
+ 124:common/src/tx_thread_initialize.c ****    no threads are ready at that priority.  */
+ 125:common/src/tx_thread_initialize.c **** 
+ 126:common/src/tx_thread_initialize.c **** TX_THREAD *     _tx_thread_priority_list[TX_MAX_PRIORITIES];
+ 127:common/src/tx_thread_initialize.c **** 
+ 128:common/src/tx_thread_initialize.c **** 
+ 129:common/src/tx_thread_initialize.c **** /* Define the global preempt disable variable.  If this is non-zero, preemption is
+ 130:common/src/tx_thread_initialize.c ****    disabled.  It is used internally by ThreadX to prevent preemption of a thread in
+ 131:common/src/tx_thread_initialize.c ****    the middle of a service that is resuming or suspending another thread.  */
+ 132:common/src/tx_thread_initialize.c **** 
+ 133:common/src/tx_thread_initialize.c **** volatile UINT   _tx_thread_preempt_disable;
+ 134:common/src/tx_thread_initialize.c **** 
+ 135:common/src/tx_thread_initialize.c **** 
+ 136:common/src/tx_thread_initialize.c **** /* Define the global function pointer for mutex cleanup on thread completion or
+ 137:common/src/tx_thread_initialize.c ****    termination. This pointer is setup during mutex initialization.  */
+ 138:common/src/tx_thread_initialize.c **** 
+ 139:common/src/tx_thread_initialize.c **** VOID            (*_tx_thread_mutex_release)(TX_THREAD *thread_ptr);
+ 140:common/src/tx_thread_initialize.c **** 
+ 141:common/src/tx_thread_initialize.c **** 
+ 142:common/src/tx_thread_initialize.c **** /* Define the global build options variable.  This contains a bit map representing
+ 143:common/src/tx_thread_initialize.c ****    how the ThreadX library was built. The following are the bit field definitions:
+ 144:common/src/tx_thread_initialize.c **** 
+ARM GAS  /tmp/cc2XHjKE.s 			page 4
+
+
+ 145:common/src/tx_thread_initialize.c ****                     Bit(s)                   Meaning
+ 146:common/src/tx_thread_initialize.c **** 
+ 147:common/src/tx_thread_initialize.c ****                     31                  TX_NOT_INTERRUPTABLE defined
+ 148:common/src/tx_thread_initialize.c ****                     30                  TX_INLINE_THREAD_RESUME_SUSPEND define
+ 149:common/src/tx_thread_initialize.c ****                     29-24               Priority groups 1  -> 32 priorities
+ 150:common/src/tx_thread_initialize.c ****                                                         2  -> 64 priorities
+ 151:common/src/tx_thread_initialize.c ****                                                         3  -> 96 priorities
+ 152:common/src/tx_thread_initialize.c **** 
+ 153:common/src/tx_thread_initialize.c ****                                                         ...
+ 154:common/src/tx_thread_initialize.c **** 
+ 155:common/src/tx_thread_initialize.c ****                                                         32 -> 1024 priorities
+ 156:common/src/tx_thread_initialize.c ****                     23                  TX_TIMER_PROCESS_IN_ISR defined
+ 157:common/src/tx_thread_initialize.c ****                     22                  TX_REACTIVATE_INLINE defined
+ 158:common/src/tx_thread_initialize.c ****                     21                  TX_DISABLE_STACK_FILLING defined
+ 159:common/src/tx_thread_initialize.c ****                     20                  TX_ENABLE_STACK_CHECKING defined
+ 160:common/src/tx_thread_initialize.c ****                     19                  TX_DISABLE_PREEMPTION_THRESHOLD defined
+ 161:common/src/tx_thread_initialize.c ****                     18                  TX_DISABLE_REDUNDANT_CLEARING defined
+ 162:common/src/tx_thread_initialize.c ****                     17                  TX_DISABLE_NOTIFY_CALLBACKS defined
+ 163:common/src/tx_thread_initialize.c ****                     16                  TX_BLOCK_POOL_ENABLE_PERFORMANCE_INFO defined
+ 164:common/src/tx_thread_initialize.c ****                     15                  TX_BYTE_POOL_ENABLE_PERFORMANCE_INFO defined
+ 165:common/src/tx_thread_initialize.c ****                     14                  TX_EVENT_FLAGS_ENABLE_PERFORMANCE_INFO defined
+ 166:common/src/tx_thread_initialize.c ****                     13                  TX_MUTEX_ENABLE_PERFORMANCE_INFO defined
+ 167:common/src/tx_thread_initialize.c ****                     12                  TX_QUEUE_ENABLE_PERFORMANCE_INFO defined
+ 168:common/src/tx_thread_initialize.c ****                     11                  TX_SEMAPHORE_ENABLE_PERFORMANCE_INFO defined
+ 169:common/src/tx_thread_initialize.c ****                     10                  TX_THREAD_ENABLE_PERFORMANCE_INFO defined
+ 170:common/src/tx_thread_initialize.c ****                     9                   TX_TIMER_ENABLE_PERFORMANCE_INFO defined
+ 171:common/src/tx_thread_initialize.c ****                     8                   TX_ENABLE_EVENT_TRACE defined
+ 172:common/src/tx_thread_initialize.c ****                     7                   TX_ENABLE_EXECUTION_CHANGE_NOTIFY defined
+ 173:common/src/tx_thread_initialize.c ****                     6-0                 Port Specific   */
+ 174:common/src/tx_thread_initialize.c **** 
+ 175:common/src/tx_thread_initialize.c **** ULONG           _tx_build_options;
+ 176:common/src/tx_thread_initialize.c **** 
+ 177:common/src/tx_thread_initialize.c **** 
+ 178:common/src/tx_thread_initialize.c **** #if defined(TX_ENABLE_STACK_CHECKING) || defined(TX_PORT_THREAD_STACK_ERROR_HANDLING)
+ 179:common/src/tx_thread_initialize.c **** 
+ 180:common/src/tx_thread_initialize.c **** /* Define the global function pointer for stack error handling. If a stack error is
+ 181:common/src/tx_thread_initialize.c ****    detected and the application has registered a stack error handler, it will be
+ 182:common/src/tx_thread_initialize.c ****    called via this function pointer.  */
+ 183:common/src/tx_thread_initialize.c **** 
+ 184:common/src/tx_thread_initialize.c **** VOID            (*_tx_thread_application_stack_error_handler)(TX_THREAD *thread_ptr);
+ 185:common/src/tx_thread_initialize.c **** 
+ 186:common/src/tx_thread_initialize.c **** #endif
+ 187:common/src/tx_thread_initialize.c **** 
+ 188:common/src/tx_thread_initialize.c **** #ifdef TX_THREAD_ENABLE_PERFORMANCE_INFO
+ 189:common/src/tx_thread_initialize.c **** 
+ 190:common/src/tx_thread_initialize.c **** /* Define the total number of thread resumptions. Each time a thread enters the
+ 191:common/src/tx_thread_initialize.c ****    ready state this variable is incremented.  */
+ 192:common/src/tx_thread_initialize.c **** 
+ 193:common/src/tx_thread_initialize.c **** ULONG           _tx_thread_performance_resume_count;
+ 194:common/src/tx_thread_initialize.c **** 
+ 195:common/src/tx_thread_initialize.c **** 
+ 196:common/src/tx_thread_initialize.c **** /* Define the total number of thread suspensions. Each time a thread enters a
+ 197:common/src/tx_thread_initialize.c ****    suspended state this variable is incremented.  */
+ 198:common/src/tx_thread_initialize.c **** 
+ 199:common/src/tx_thread_initialize.c **** ULONG           _tx_thread_performance_suspend_count;
+ 200:common/src/tx_thread_initialize.c **** 
+ 201:common/src/tx_thread_initialize.c **** 
+ARM GAS  /tmp/cc2XHjKE.s 			page 5
+
+
+ 202:common/src/tx_thread_initialize.c **** /* Define the total number of solicited thread preemptions. Each time a thread is
+ 203:common/src/tx_thread_initialize.c ****    preempted by directly calling a ThreadX service, this variable is incremented.  */
+ 204:common/src/tx_thread_initialize.c **** 
+ 205:common/src/tx_thread_initialize.c **** ULONG           _tx_thread_performance_solicited_preemption_count;
+ 206:common/src/tx_thread_initialize.c **** 
+ 207:common/src/tx_thread_initialize.c **** 
+ 208:common/src/tx_thread_initialize.c **** /* Define the total number of interrupt thread preemptions. Each time a thread is
+ 209:common/src/tx_thread_initialize.c ****    preempted as a result of an ISR calling a ThreadX service, this variable is
+ 210:common/src/tx_thread_initialize.c ****    incremented.  */
+ 211:common/src/tx_thread_initialize.c **** 
+ 212:common/src/tx_thread_initialize.c **** ULONG           _tx_thread_performance_interrupt_preemption_count;
+ 213:common/src/tx_thread_initialize.c **** 
+ 214:common/src/tx_thread_initialize.c **** 
+ 215:common/src/tx_thread_initialize.c **** /* Define the total number of priority inversions. Each time a thread is blocked by
+ 216:common/src/tx_thread_initialize.c ****    a mutex owned by a lower-priority thread, this variable is incremented.  */
+ 217:common/src/tx_thread_initialize.c **** 
+ 218:common/src/tx_thread_initialize.c **** ULONG           _tx_thread_performance_priority_inversion_count;
+ 219:common/src/tx_thread_initialize.c **** 
+ 220:common/src/tx_thread_initialize.c **** 
+ 221:common/src/tx_thread_initialize.c **** /* Define the total number of time-slices.  Each time a time-slice operation is
+ 222:common/src/tx_thread_initialize.c ****    actually performed (another thread is setup for running) this variable is
+ 223:common/src/tx_thread_initialize.c ****    incremented.  */
+ 224:common/src/tx_thread_initialize.c **** 
+ 225:common/src/tx_thread_initialize.c **** ULONG           _tx_thread_performance_time_slice_count;
+ 226:common/src/tx_thread_initialize.c **** 
+ 227:common/src/tx_thread_initialize.c **** 
+ 228:common/src/tx_thread_initialize.c **** /* Define the total number of thread relinquish operations.  Each time a thread
+ 229:common/src/tx_thread_initialize.c ****    relinquish operation is actually performed (another thread is setup for running)
+ 230:common/src/tx_thread_initialize.c ****    this variable is incremented.  */
+ 231:common/src/tx_thread_initialize.c **** 
+ 232:common/src/tx_thread_initialize.c **** ULONG           _tx_thread_performance_relinquish_count;
+ 233:common/src/tx_thread_initialize.c **** 
+ 234:common/src/tx_thread_initialize.c **** 
+ 235:common/src/tx_thread_initialize.c **** /* Define the total number of thread timeouts. Each time a thread has a
+ 236:common/src/tx_thread_initialize.c ****    timeout this variable is incremented.  */
+ 237:common/src/tx_thread_initialize.c **** 
+ 238:common/src/tx_thread_initialize.c **** ULONG           _tx_thread_performance_timeout_count;
+ 239:common/src/tx_thread_initialize.c **** 
+ 240:common/src/tx_thread_initialize.c **** 
+ 241:common/src/tx_thread_initialize.c **** /* Define the total number of thread wait aborts. Each time a thread's suspension
+ 242:common/src/tx_thread_initialize.c ****    is lifted by the tx_thread_wait_abort call this variable is incremented.  */
+ 243:common/src/tx_thread_initialize.c **** 
+ 244:common/src/tx_thread_initialize.c **** ULONG           _tx_thread_performance_wait_abort_count;
+ 245:common/src/tx_thread_initialize.c **** 
+ 246:common/src/tx_thread_initialize.c **** 
+ 247:common/src/tx_thread_initialize.c **** /* Define the total number of idle system thread returns. Each time a thread returns to
+ 248:common/src/tx_thread_initialize.c ****    an idle system (no other thread is ready to run) this variable is incremented.  */
+ 249:common/src/tx_thread_initialize.c **** 
+ 250:common/src/tx_thread_initialize.c **** ULONG           _tx_thread_performance_idle_return_count;
+ 251:common/src/tx_thread_initialize.c **** 
+ 252:common/src/tx_thread_initialize.c **** 
+ 253:common/src/tx_thread_initialize.c **** /* Define the total number of non-idle system thread returns. Each time a thread returns to
+ 254:common/src/tx_thread_initialize.c ****    a non-idle system (another thread is ready to run) this variable is incremented.  */
+ 255:common/src/tx_thread_initialize.c **** 
+ 256:common/src/tx_thread_initialize.c **** ULONG           _tx_thread_performance_non_idle_return_count;
+ 257:common/src/tx_thread_initialize.c **** 
+ 258:common/src/tx_thread_initialize.c **** 
+ARM GAS  /tmp/cc2XHjKE.s 			page 6
+
+
+ 259:common/src/tx_thread_initialize.c **** /* Define the last TX_THREAD_EXECUTE_LOG_SIZE threads scheduled in ThreadX. This
+ 260:common/src/tx_thread_initialize.c ****    is a circular list, where the index points to the oldest entry.  */
+ 261:common/src/tx_thread_initialize.c **** 
+ 262:common/src/tx_thread_initialize.c **** ULONG           _tx_thread_performance__execute_log_index;
+ 263:common/src/tx_thread_initialize.c **** TX_THREAD *     _tx_thread_performance_execute_log[TX_THREAD_EXECUTE_LOG_SIZE];
+ 264:common/src/tx_thread_initialize.c **** #endif
+ 265:common/src/tx_thread_initialize.c **** 
+ 266:common/src/tx_thread_initialize.c **** 
+ 267:common/src/tx_thread_initialize.c **** /* Define special string.  */
+ 268:common/src/tx_thread_initialize.c **** 
+ 269:common/src/tx_thread_initialize.c **** #ifndef TX_MISRA_ENABLE
+ 270:common/src/tx_thread_initialize.c **** const CHAR _tx_thread_special_string[] =
+ 271:common/src/tx_thread_initialize.c ****   "G-ML-EL-ML-BL-DL-BL-GB-GL-M-D-DL-GZ-KH-EL-CM-NH-HA-GF-DD-JC-YZ-CT-AT-DW-USA-CA-SD-SDSU";
+ 272:common/src/tx_thread_initialize.c **** #endif
+ 273:common/src/tx_thread_initialize.c **** 
+ 274:common/src/tx_thread_initialize.c **** 
+ 275:common/src/tx_thread_initialize.c **** /**************************************************************************/
+ 276:common/src/tx_thread_initialize.c **** /*                                                                        */
+ 277:common/src/tx_thread_initialize.c **** /*  FUNCTION                                               RELEASE        */
+ 278:common/src/tx_thread_initialize.c **** /*                                                                        */
+ 279:common/src/tx_thread_initialize.c **** /*    _tx_thread_initialize                               PORTABLE C      */
+ 280:common/src/tx_thread_initialize.c **** /*                                                           6.1.9        */
+ 281:common/src/tx_thread_initialize.c **** /*  AUTHOR                                                                */
+ 282:common/src/tx_thread_initialize.c **** /*                                                                        */
+ 283:common/src/tx_thread_initialize.c **** /*    William E. Lamie, Microsoft Corporation                             */
+ 284:common/src/tx_thread_initialize.c **** /*                                                                        */
+ 285:common/src/tx_thread_initialize.c **** /*  DESCRIPTION                                                           */
+ 286:common/src/tx_thread_initialize.c **** /*                                                                        */
+ 287:common/src/tx_thread_initialize.c **** /*    This function initializes the various control data structures for   */
+ 288:common/src/tx_thread_initialize.c **** /*    the thread control component.                                       */
+ 289:common/src/tx_thread_initialize.c **** /*                                                                        */
+ 290:common/src/tx_thread_initialize.c **** /*  INPUT                                                                 */
+ 291:common/src/tx_thread_initialize.c **** /*                                                                        */
+ 292:common/src/tx_thread_initialize.c **** /*    None                                                                */
+ 293:common/src/tx_thread_initialize.c **** /*                                                                        */
+ 294:common/src/tx_thread_initialize.c **** /*  OUTPUT                                                                */
+ 295:common/src/tx_thread_initialize.c **** /*                                                                        */
+ 296:common/src/tx_thread_initialize.c **** /*    None                                                                */
+ 297:common/src/tx_thread_initialize.c **** /*                                                                        */
+ 298:common/src/tx_thread_initialize.c **** /*  CALLS                                                                 */
+ 299:common/src/tx_thread_initialize.c **** /*                                                                        */
+ 300:common/src/tx_thread_initialize.c **** /*    None                                                                */
+ 301:common/src/tx_thread_initialize.c **** /*                                                                        */
+ 302:common/src/tx_thread_initialize.c **** /*  CALLED BY                                                             */
+ 303:common/src/tx_thread_initialize.c **** /*                                                                        */
+ 304:common/src/tx_thread_initialize.c **** /*    _tx_initialize_high_level         High level initialization         */
+ 305:common/src/tx_thread_initialize.c **** /*                                                                        */
+ 306:common/src/tx_thread_initialize.c **** /**************************************************************************/
+ 307:common/src/tx_thread_initialize.c **** VOID  _tx_thread_initialize(VOID)
+ 308:common/src/tx_thread_initialize.c **** {
+  29              		.loc 1 308 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33 0000 10B5     		push	{r4, lr}
+  34              		.cfi_def_cfa_offset 8
+  35              		.cfi_offset 4, -8
+ARM GAS  /tmp/cc2XHjKE.s 			page 7
+
+
+  36              		.cfi_offset 14, -4
+ 309:common/src/tx_thread_initialize.c **** 
+ 310:common/src/tx_thread_initialize.c ****     /* Note: the system stack pointer and the system state variables are
+ 311:common/src/tx_thread_initialize.c ****        initialized by the low and high-level initialization functions,
+ 312:common/src/tx_thread_initialize.c ****        respectively.  */
+ 313:common/src/tx_thread_initialize.c **** 
+ 314:common/src/tx_thread_initialize.c **** #ifndef TX_DISABLE_REDUNDANT_CLEARING
+ 315:common/src/tx_thread_initialize.c **** 
+ 316:common/src/tx_thread_initialize.c ****     /* Set current thread pointer to NULL.  */
+ 317:common/src/tx_thread_initialize.c ****     TX_THREAD_SET_CURRENT(TX_NULL)
+  37              		.loc 1 317 5 view .LVU1
+  38 0002 0024     		movs	r4, #0
+  39 0004 0E4B     		ldr	r3, .L3
+  40 0006 1C60     		str	r4, [r3]
+ 318:common/src/tx_thread_initialize.c **** 
+ 319:common/src/tx_thread_initialize.c ****     /* Initialize the execute thread pointer to NULL.  */
+ 320:common/src/tx_thread_initialize.c ****     _tx_thread_execute_ptr =  TX_NULL;
+  41              		.loc 1 320 5 view .LVU2
+  42              		.loc 1 320 28 is_stmt 0 view .LVU3
+  43 0008 0E4B     		ldr	r3, .L3+4
+  44 000a 1C60     		str	r4, [r3]
+ 321:common/src/tx_thread_initialize.c **** 
+ 322:common/src/tx_thread_initialize.c ****     /* Initialize the priority information.  */
+ 323:common/src/tx_thread_initialize.c ****     TX_MEMSET(&_tx_thread_priority_maps[0], 0, (sizeof(_tx_thread_priority_maps)));
+  45              		.loc 1 323 5 is_stmt 1 view .LVU4
+  46 000c 0E4B     		ldr	r3, .L3+8
+  47 000e 1C60     		str	r4, [r3]
+ 324:common/src/tx_thread_initialize.c **** 
+ 325:common/src/tx_thread_initialize.c **** #ifndef TX_DISABLE_PREEMPTION_THRESHOLD
+ 326:common/src/tx_thread_initialize.c ****     TX_MEMSET(&_tx_thread_preempted_maps[0], 0, (sizeof(_tx_thread_preempted_maps)));
+  48              		.loc 1 326 5 view .LVU5
+  49 0010 0E4B     		ldr	r3, .L3+12
+  50 0012 1C60     		str	r4, [r3]
+ 327:common/src/tx_thread_initialize.c **** #endif
+ 328:common/src/tx_thread_initialize.c **** #endif
+ 329:common/src/tx_thread_initialize.c **** 
+ 330:common/src/tx_thread_initialize.c ****     /* Setup the highest priority variable to the max, indicating no thread is currently
+ 331:common/src/tx_thread_initialize.c ****        ready.  */
+ 332:common/src/tx_thread_initialize.c ****     _tx_thread_highest_priority =  ((UINT) TX_MAX_PRIORITIES);
+  51              		.loc 1 332 5 view .LVU6
+  52              		.loc 1 332 33 is_stmt 0 view .LVU7
+  53 0014 0E4B     		ldr	r3, .L3+16
+  54 0016 2022     		movs	r2, #32
+  55 0018 1A60     		str	r2, [r3]
+ 333:common/src/tx_thread_initialize.c **** 
+ 334:common/src/tx_thread_initialize.c **** 
+ 335:common/src/tx_thread_initialize.c **** #ifndef TX_DISABLE_REDUNDANT_CLEARING
+ 336:common/src/tx_thread_initialize.c **** 
+ 337:common/src/tx_thread_initialize.c ****     /* Initialize the array of priority head pointers.  */
+ 338:common/src/tx_thread_initialize.c ****     TX_MEMSET(&_tx_thread_priority_list[0], 0, (sizeof(_tx_thread_priority_list)));
+  56              		.loc 1 338 5 is_stmt 1 view .LVU8
+  57 001a 8022     		movs	r2, #128
+  58 001c 2146     		mov	r1, r4
+  59 001e 0D48     		ldr	r0, .L3+20
+  60 0020 FFF7FEFF 		bl	memset
+  61              	.LVL0:
+ 339:common/src/tx_thread_initialize.c **** 
+ARM GAS  /tmp/cc2XHjKE.s 			page 8
+
+
+ 340:common/src/tx_thread_initialize.c ****     /* Initialize the head pointer of the created threads list and the
+ 341:common/src/tx_thread_initialize.c ****        number of threads created.  */
+ 342:common/src/tx_thread_initialize.c ****     _tx_thread_created_ptr =        TX_NULL;
+  62              		.loc 1 342 5 view .LVU9
+  63              		.loc 1 342 28 is_stmt 0 view .LVU10
+  64 0024 0C4B     		ldr	r3, .L3+24
+  65 0026 1C60     		str	r4, [r3]
+ 343:common/src/tx_thread_initialize.c ****     _tx_thread_created_count =      TX_EMPTY;
+  66              		.loc 1 343 5 is_stmt 1 view .LVU11
+  67              		.loc 1 343 30 is_stmt 0 view .LVU12
+  68 0028 0C4B     		ldr	r3, .L3+28
+  69 002a 1C60     		str	r4, [r3]
+ 344:common/src/tx_thread_initialize.c **** 
+ 345:common/src/tx_thread_initialize.c ****     /* Clear the global preempt disable variable.  */
+ 346:common/src/tx_thread_initialize.c ****     _tx_thread_preempt_disable =    ((UINT) 0);
+  70              		.loc 1 346 5 is_stmt 1 view .LVU13
+  71              		.loc 1 346 32 is_stmt 0 view .LVU14
+  72 002c 0C4B     		ldr	r3, .L3+32
+  73 002e 1C60     		str	r4, [r3]
+ 347:common/src/tx_thread_initialize.c **** 
+ 348:common/src/tx_thread_initialize.c ****     /* Initialize the thread mutex release function pointer.  */
+ 349:common/src/tx_thread_initialize.c ****     _tx_thread_mutex_release =      TX_NULL;
+  74              		.loc 1 349 5 is_stmt 1 view .LVU15
+  75              		.loc 1 349 30 is_stmt 0 view .LVU16
+  76 0030 0C4B     		ldr	r3, .L3+36
+  77 0032 1C60     		str	r4, [r3]
+ 350:common/src/tx_thread_initialize.c **** 
+ 351:common/src/tx_thread_initialize.c **** #ifdef TX_ENABLE_STACK_CHECKING
+ 352:common/src/tx_thread_initialize.c **** 
+ 353:common/src/tx_thread_initialize.c ****     /* Clear application registered stack error handler.  */
+ 354:common/src/tx_thread_initialize.c ****     _tx_thread_application_stack_error_handler =  TX_NULL;
+ 355:common/src/tx_thread_initialize.c **** #endif
+ 356:common/src/tx_thread_initialize.c **** 
+ 357:common/src/tx_thread_initialize.c **** #ifdef TX_THREAD_ENABLE_PERFORMANCE_INFO
+ 358:common/src/tx_thread_initialize.c **** 
+ 359:common/src/tx_thread_initialize.c ****     /* Clear performance counters.  */
+ 360:common/src/tx_thread_initialize.c ****     _tx_thread_performance_resume_count =                ((ULONG) 0);
+ 361:common/src/tx_thread_initialize.c ****     _tx_thread_performance_suspend_count =               ((ULONG) 0);
+ 362:common/src/tx_thread_initialize.c ****     _tx_thread_performance_solicited_preemption_count =  ((ULONG) 0);
+ 363:common/src/tx_thread_initialize.c ****     _tx_thread_performance_interrupt_preemption_count =  ((ULONG) 0);
+ 364:common/src/tx_thread_initialize.c ****     _tx_thread_performance_priority_inversion_count =    ((ULONG) 0);
+ 365:common/src/tx_thread_initialize.c ****     _tx_thread_performance_time_slice_count =            ((ULONG) 0);
+ 366:common/src/tx_thread_initialize.c ****     _tx_thread_performance_relinquish_count =            ((ULONG) 0);
+ 367:common/src/tx_thread_initialize.c ****     _tx_thread_performance_timeout_count =               ((ULONG) 0);
+ 368:common/src/tx_thread_initialize.c ****     _tx_thread_performance_wait_abort_count =            ((ULONG) 0);
+ 369:common/src/tx_thread_initialize.c ****     _tx_thread_performance_idle_return_count =           ((ULONG) 0);
+ 370:common/src/tx_thread_initialize.c ****     _tx_thread_performance_non_idle_return_count =       ((ULONG) 0);
+ 371:common/src/tx_thread_initialize.c **** 
+ 372:common/src/tx_thread_initialize.c ****     /* Initialize the execute thread log.  */
+ 373:common/src/tx_thread_initialize.c ****     TX_MEMSET(&_tx_thread_performance_execute_log[0], 0, (sizeof(_tx_thread_performance_execute_log
+ 374:common/src/tx_thread_initialize.c **** #endif
+ 375:common/src/tx_thread_initialize.c **** #endif
+ 376:common/src/tx_thread_initialize.c **** 
+ 377:common/src/tx_thread_initialize.c ****     /* Setup the build options flag. This is used to identify how the ThreadX library was construct
+ 378:common/src/tx_thread_initialize.c ****     _tx_build_options =  _tx_build_options
+  78              		.loc 1 378 5 is_stmt 1 view .LVU17
+ 379:common/src/tx_thread_initialize.c ****                             | (((ULONG) (TX_MAX_PRIORITIES/32)) << 24)
+ARM GAS  /tmp/cc2XHjKE.s 			page 9
+
+
+  79              		.loc 1 379 29 is_stmt 0 view .LVU18
+  80 0034 0C4A     		ldr	r2, .L3+40
+  81 0036 1368     		ldr	r3, [r2]
+  82 0038 43F08073 		orr	r3, r3, #16777216
+ 378:common/src/tx_thread_initialize.c ****                             | (((ULONG) (TX_MAX_PRIORITIES/32)) << 24)
+  83              		.loc 1 378 23 view .LVU19
+  84 003c 1360     		str	r3, [r2]
+ 380:common/src/tx_thread_initialize.c **** #ifdef TX_NOT_INTERRUPTABLE
+ 381:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 31)
+ 382:common/src/tx_thread_initialize.c **** #endif
+ 383:common/src/tx_thread_initialize.c **** #ifdef TX_INLINE_THREAD_RESUME_SUSPEND
+ 384:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 30)
+ 385:common/src/tx_thread_initialize.c **** #endif
+ 386:common/src/tx_thread_initialize.c **** #ifdef TX_TIMER_PROCESS_IN_ISR
+ 387:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 23)
+ 388:common/src/tx_thread_initialize.c **** #endif
+ 389:common/src/tx_thread_initialize.c **** #ifdef TX_REACTIVATE_INLINE
+ 390:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 22)
+ 391:common/src/tx_thread_initialize.c **** #endif
+ 392:common/src/tx_thread_initialize.c **** #ifdef TX_DISABLE_STACK_FILLING
+ 393:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 21)
+ 394:common/src/tx_thread_initialize.c **** #endif
+ 395:common/src/tx_thread_initialize.c **** #ifdef TX_ENABLE_STACK_CHECKING
+ 396:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 20)
+ 397:common/src/tx_thread_initialize.c **** #endif
+ 398:common/src/tx_thread_initialize.c **** #ifdef TX_DISABLE_PREEMPTION_THRESHOLD
+ 399:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 19)
+ 400:common/src/tx_thread_initialize.c **** #endif
+ 401:common/src/tx_thread_initialize.c **** #ifdef TX_DISABLE_REDUNDANT_CLEARING
+ 402:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 18)
+ 403:common/src/tx_thread_initialize.c **** #endif
+ 404:common/src/tx_thread_initialize.c **** #ifdef TX_DISABLE_NOTIFY_CALLBACKS
+ 405:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 17)
+ 406:common/src/tx_thread_initialize.c **** #endif
+ 407:common/src/tx_thread_initialize.c **** #ifdef TX_BLOCK_POOL_ENABLE_PERFORMANCE_INFO
+ 408:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 16)
+ 409:common/src/tx_thread_initialize.c **** #endif
+ 410:common/src/tx_thread_initialize.c **** #ifdef TX_BYTE_POOL_ENABLE_PERFORMANCE_INFO
+ 411:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 15)
+ 412:common/src/tx_thread_initialize.c **** #endif
+ 413:common/src/tx_thread_initialize.c **** #ifdef TX_EVENT_FLAGS_ENABLE_PERFORMANCE_INFO
+ 414:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 14)
+ 415:common/src/tx_thread_initialize.c **** #endif
+ 416:common/src/tx_thread_initialize.c **** #ifdef TX_MUTEX_ENABLE_PERFORMANCE_INFO
+ 417:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 13)
+ 418:common/src/tx_thread_initialize.c **** #endif
+ 419:common/src/tx_thread_initialize.c **** #ifdef TX_QUEUE_ENABLE_PERFORMANCE_INFO
+ 420:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 12)
+ 421:common/src/tx_thread_initialize.c **** #endif
+ 422:common/src/tx_thread_initialize.c **** #ifdef TX_SEMAPHORE_ENABLE_PERFORMANCE_INFO
+ 423:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 11)
+ 424:common/src/tx_thread_initialize.c **** #endif
+ 425:common/src/tx_thread_initialize.c **** #ifdef TX_THREAD_ENABLE_PERFORMANCE_INFO
+ 426:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 10)
+ 427:common/src/tx_thread_initialize.c **** #endif
+ 428:common/src/tx_thread_initialize.c **** #ifdef TX_TIMER_ENABLE_PERFORMANCE_INFO
+ 429:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 9)
+ARM GAS  /tmp/cc2XHjKE.s 			page 10
+
+
+ 430:common/src/tx_thread_initialize.c **** #endif
+ 431:common/src/tx_thread_initialize.c **** #ifdef TX_ENABLE_EVENT_TRACE
+ 432:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 8)
+ 433:common/src/tx_thread_initialize.c **** #endif
+ 434:common/src/tx_thread_initialize.c **** #if defined(TX_ENABLE_EXECUTION_CHANGE_NOTIFY) || defined(TX_EXECUTION_PROFILE_ENABLE)
+ 435:common/src/tx_thread_initialize.c ****                             | (((ULONG) 1) << 7)
+ 436:common/src/tx_thread_initialize.c **** #endif
+ 437:common/src/tx_thread_initialize.c **** #if TX_PORT_SPECIFIC_BUILD_OPTIONS != 0
+ 438:common/src/tx_thread_initialize.c ****                             | TX_PORT_SPECIFIC_BUILD_OPTIONS
+ 439:common/src/tx_thread_initialize.c **** #endif
+ 440:common/src/tx_thread_initialize.c ****                             ;
+ 441:common/src/tx_thread_initialize.c **** }
+  85              		.loc 1 441 1 view .LVU20
+  86 003e 10BD     		pop	{r4, pc}
+  87              	.L4:
+  88              		.align	2
+  89              	.L3:
+  90 0040 00000000 		.word	_tx_thread_current_ptr
+  91 0044 00000000 		.word	_tx_thread_execute_ptr
+  92 0048 00000000 		.word	_tx_thread_priority_maps
+  93 004c 00000000 		.word	_tx_thread_preempted_maps
+  94 0050 00000000 		.word	_tx_thread_highest_priority
+  95 0054 00000000 		.word	_tx_thread_priority_list
+  96 0058 00000000 		.word	_tx_thread_created_ptr
+  97 005c 00000000 		.word	_tx_thread_created_count
+  98 0060 00000000 		.word	_tx_thread_preempt_disable
+  99 0064 00000000 		.word	_tx_thread_mutex_release
+ 100 0068 00000000 		.word	_tx_build_options
+ 101              		.cfi_endproc
+ 102              	.LFE8:
+ 104              		.global	_tx_thread_special_string
+ 105              		.section	.rodata._tx_thread_special_string,"a"
+ 106              		.align	2
+ 109              	_tx_thread_special_string:
+ 110 0000 472D4D4C 		.ascii	"G-ML-EL-ML-BL-DL-BL-GB-GL-M-D-DL-GZ-KH-EL-CM-NH-HA-"
+ 110      2D454C2D 
+ 110      4D4C2D42 
+ 110      4C2D444C 
+ 110      2D424C2D 
+ 111 0033 47462D44 		.ascii	"GF-DD-JC-YZ-CT-AT-DW-USA-CA-SD-SDSU\000"
+ 111      442D4A43 
+ 111      2D595A2D 
+ 111      43542D41 
+ 111      542D4457 
+ 112              		.global	_tx_build_options
+ 113              		.section	.bss._tx_build_options,"aw",%nobits
+ 114              		.align	2
+ 117              	_tx_build_options:
+ 118 0000 00000000 		.space	4
+ 119              		.global	_tx_thread_mutex_release
+ 120              		.section	.bss._tx_thread_mutex_release,"aw",%nobits
+ 121              		.align	2
+ 124              	_tx_thread_mutex_release:
+ 125 0000 00000000 		.space	4
+ 126              		.global	_tx_thread_preempt_disable
+ 127              		.section	.bss._tx_thread_preempt_disable,"aw",%nobits
+ 128              		.align	2
+ARM GAS  /tmp/cc2XHjKE.s 			page 11
+
+
+ 131              	_tx_thread_preempt_disable:
+ 132 0000 00000000 		.space	4
+ 133              		.global	_tx_thread_priority_list
+ 134              		.section	.bss._tx_thread_priority_list,"aw",%nobits
+ 135              		.align	2
+ 138              	_tx_thread_priority_list:
+ 139 0000 00000000 		.space	128
+ 139      00000000 
+ 139      00000000 
+ 139      00000000 
+ 139      00000000 
+ 140              		.global	_tx_thread_highest_priority
+ 141              		.section	.bss._tx_thread_highest_priority,"aw",%nobits
+ 142              		.align	2
+ 145              	_tx_thread_highest_priority:
+ 146 0000 00000000 		.space	4
+ 147              		.global	_tx_thread_preempted_maps
+ 148              		.section	.bss._tx_thread_preempted_maps,"aw",%nobits
+ 149              		.align	2
+ 152              	_tx_thread_preempted_maps:
+ 153 0000 00000000 		.space	4
+ 154              		.global	_tx_thread_priority_maps
+ 155              		.section	.bss._tx_thread_priority_maps,"aw",%nobits
+ 156              		.align	2
+ 159              	_tx_thread_priority_maps:
+ 160 0000 00000000 		.space	4
+ 161              		.global	_tx_thread_system_state
+ 162              		.section	.data._tx_thread_system_state,"aw"
+ 163              		.align	2
+ 166              	_tx_thread_system_state:
+ 167 0000 F0F0F0F0 		.word	-252645136
+ 168              		.global	_tx_thread_created_count
+ 169              		.section	.bss._tx_thread_created_count,"aw",%nobits
+ 170              		.align	2
+ 173              	_tx_thread_created_count:
+ 174 0000 00000000 		.space	4
+ 175              		.global	_tx_thread_created_ptr
+ 176              		.section	.bss._tx_thread_created_ptr,"aw",%nobits
+ 177              		.align	2
+ 180              	_tx_thread_created_ptr:
+ 181 0000 00000000 		.space	4
+ 182              		.global	_tx_thread_execute_ptr
+ 183              		.section	.bss._tx_thread_execute_ptr,"aw",%nobits
+ 184              		.align	2
+ 187              	_tx_thread_execute_ptr:
+ 188 0000 00000000 		.space	4
+ 189              		.global	_tx_thread_current_ptr
+ 190              		.section	.bss._tx_thread_current_ptr,"aw",%nobits
+ 191              		.align	2
+ 194              	_tx_thread_current_ptr:
+ 195 0000 00000000 		.space	4
+ 196              		.global	_tx_thread_system_stack_ptr
+ 197              		.section	.bss._tx_thread_system_stack_ptr,"aw",%nobits
+ 198              		.align	2
+ 201              	_tx_thread_system_stack_ptr:
+ 202 0000 00000000 		.space	4
+ 203              		.global	_tx_version_id
+ARM GAS  /tmp/cc2XHjKE.s 			page 12
+
+
+ 204              		.section	.data._tx_version_id,"aw"
+ 205              		.align	2
+ 208              	_tx_version_id:
+ 209 0000 28632920 		.ascii	"(c) 2024 Microsoft Corp. (c) 2026-present Eclipse T"
+ 209      32303234 
+ 209      204D6963 
+ 209      726F736F 
+ 209      66742043 
+ 210 0033 68726561 		.ascii	"hreadX contributors.  *  ThreadX Cortex-M4/GNU Vers"
+ 210      64582063 
+ 210      6F6E7472 
+ 210      69627574 
+ 210      6F72732E 
+ 211 0066 696F6E20 		.ascii	"ion 6.5.0.202601 *\000"
+ 211      362E352E 
+ 211      302E3230 
+ 211      32363031 
+ 211      202A00
+ 212              		.text
+ 213              	.Letext0:
+ 214              		.file 2 "/usr/lib/gcc/arm-none-eabi/13.2.1/include/stddef.h"
+ 215              		.file 3 "ports/cortex_m4/gnu/inc/tx_port.h"
+ 216              		.file 4 "common/inc/tx_api.h"
+ 217              		.file 5 "common/inc/tx_thread.h"
+ 218              		.file 6 "/usr/include/newlib/string.h"
+ 219              		.file 7 "<built-in>"
+ARM GAS  /tmp/cc2XHjKE.s 			page 13
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tx_thread_initialize.c
+     /tmp/cc2XHjKE.s:21     .text._tx_thread_initialize:00000000 $t
+     /tmp/cc2XHjKE.s:27     .text._tx_thread_initialize:00000000 _tx_thread_initialize
+     /tmp/cc2XHjKE.s:90     .text._tx_thread_initialize:00000040 $d
+     /tmp/cc2XHjKE.s:194    .bss._tx_thread_current_ptr:00000000 _tx_thread_current_ptr
+     /tmp/cc2XHjKE.s:187    .bss._tx_thread_execute_ptr:00000000 _tx_thread_execute_ptr
+     /tmp/cc2XHjKE.s:159    .bss._tx_thread_priority_maps:00000000 _tx_thread_priority_maps
+     /tmp/cc2XHjKE.s:152    .bss._tx_thread_preempted_maps:00000000 _tx_thread_preempted_maps
+     /tmp/cc2XHjKE.s:145    .bss._tx_thread_highest_priority:00000000 _tx_thread_highest_priority
+     /tmp/cc2XHjKE.s:138    .bss._tx_thread_priority_list:00000000 _tx_thread_priority_list
+     /tmp/cc2XHjKE.s:180    .bss._tx_thread_created_ptr:00000000 _tx_thread_created_ptr
+     /tmp/cc2XHjKE.s:173    .bss._tx_thread_created_count:00000000 _tx_thread_created_count
+     /tmp/cc2XHjKE.s:131    .bss._tx_thread_preempt_disable:00000000 _tx_thread_preempt_disable
+     /tmp/cc2XHjKE.s:124    .bss._tx_thread_mutex_release:00000000 _tx_thread_mutex_release
+     /tmp/cc2XHjKE.s:117    .bss._tx_build_options:00000000 _tx_build_options
+     /tmp/cc2XHjKE.s:109    .rodata._tx_thread_special_string:00000000 _tx_thread_special_string
+     /tmp/cc2XHjKE.s:106    .rodata._tx_thread_special_string:00000000 $d
+     /tmp/cc2XHjKE.s:114    .bss._tx_build_options:00000000 $d
+     /tmp/cc2XHjKE.s:121    .bss._tx_thread_mutex_release:00000000 $d
+     /tmp/cc2XHjKE.s:128    .bss._tx_thread_preempt_disable:00000000 $d
+     /tmp/cc2XHjKE.s:135    .bss._tx_thread_priority_list:00000000 $d
+     /tmp/cc2XHjKE.s:142    .bss._tx_thread_highest_priority:00000000 $d
+     /tmp/cc2XHjKE.s:149    .bss._tx_thread_preempted_maps:00000000 $d
+     /tmp/cc2XHjKE.s:156    .bss._tx_thread_priority_maps:00000000 $d
+     /tmp/cc2XHjKE.s:166    .data._tx_thread_system_state:00000000 _tx_thread_system_state
+     /tmp/cc2XHjKE.s:163    .data._tx_thread_system_state:00000000 $d
+     /tmp/cc2XHjKE.s:170    .bss._tx_thread_created_count:00000000 $d
+     /tmp/cc2XHjKE.s:177    .bss._tx_thread_created_ptr:00000000 $d
+     /tmp/cc2XHjKE.s:184    .bss._tx_thread_execute_ptr:00000000 $d
+     /tmp/cc2XHjKE.s:191    .bss._tx_thread_current_ptr:00000000 $d
+     /tmp/cc2XHjKE.s:201    .bss._tx_thread_system_stack_ptr:00000000 _tx_thread_system_stack_ptr
+     /tmp/cc2XHjKE.s:198    .bss._tx_thread_system_stack_ptr:00000000 $d
+     /tmp/cc2XHjKE.s:208    .data._tx_version_id:00000000 _tx_version_id
+     /tmp/cc2XHjKE.s:205    .data._tx_version_id:00000000 $d
+
+UNDEFINED SYMBOLS
+memset

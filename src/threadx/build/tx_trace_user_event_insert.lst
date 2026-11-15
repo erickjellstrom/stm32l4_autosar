@@ -1,0 +1,225 @@
+ARM GAS  /tmp/ccx4uN28.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tx_trace_user_event_insert.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/tx_trace_user_event_insert.c"
+  20              		.section	.text._tx_trace_user_event_insert,"ax",%progbits
+  21              		.align	1
+  22              		.global	_tx_trace_user_event_insert
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_tx_trace_user_event_insert:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/tx_trace_user_event_insert.c **** /***************************************************************************
+   2:common/src/tx_trace_user_event_insert.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/tx_trace_user_event_insert.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/tx_trace_user_event_insert.c ****  *
+   5:common/src/tx_trace_user_event_insert.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/tx_trace_user_event_insert.c ****  * terms of the MIT License which is available at
+   7:common/src/tx_trace_user_event_insert.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/tx_trace_user_event_insert.c ****  *
+   9:common/src/tx_trace_user_event_insert.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/tx_trace_user_event_insert.c ****  **************************************************************************/
+  11:common/src/tx_trace_user_event_insert.c **** 
+  12:common/src/tx_trace_user_event_insert.c **** 
+  13:common/src/tx_trace_user_event_insert.c **** /**************************************************************************/
+  14:common/src/tx_trace_user_event_insert.c **** /**************************************************************************/
+  15:common/src/tx_trace_user_event_insert.c **** /**                                                                       */
+  16:common/src/tx_trace_user_event_insert.c **** /** ThreadX Component                                                     */
+  17:common/src/tx_trace_user_event_insert.c **** /**                                                                       */
+  18:common/src/tx_trace_user_event_insert.c **** /**   Trace                                                               */
+  19:common/src/tx_trace_user_event_insert.c **** /**                                                                       */
+  20:common/src/tx_trace_user_event_insert.c **** /**************************************************************************/
+  21:common/src/tx_trace_user_event_insert.c **** /**************************************************************************/
+  22:common/src/tx_trace_user_event_insert.c **** 
+  23:common/src/tx_trace_user_event_insert.c **** #define TX_SOURCE_CODE
+  24:common/src/tx_trace_user_event_insert.c **** 
+  25:common/src/tx_trace_user_event_insert.c **** 
+  26:common/src/tx_trace_user_event_insert.c **** /* Include necessary system files.  */
+  27:common/src/tx_trace_user_event_insert.c **** 
+  28:common/src/tx_trace_user_event_insert.c **** #include "tx_api.h"
+  29:common/src/tx_trace_user_event_insert.c **** #include "tx_trace.h"
+ARM GAS  /tmp/ccx4uN28.s 			page 2
+
+
+  30:common/src/tx_trace_user_event_insert.c **** 
+  31:common/src/tx_trace_user_event_insert.c **** 
+  32:common/src/tx_trace_user_event_insert.c **** /**************************************************************************/
+  33:common/src/tx_trace_user_event_insert.c **** /*                                                                        */
+  34:common/src/tx_trace_user_event_insert.c **** /*  FUNCTION                                               RELEASE        */
+  35:common/src/tx_trace_user_event_insert.c **** /*                                                                        */
+  36:common/src/tx_trace_user_event_insert.c **** /*    _tx_trace_user_event_insert                         PORTABLE C      */
+  37:common/src/tx_trace_user_event_insert.c **** /*                                                           6.1          */
+  38:common/src/tx_trace_user_event_insert.c **** /*  AUTHOR                                                                */
+  39:common/src/tx_trace_user_event_insert.c **** /*                                                                        */
+  40:common/src/tx_trace_user_event_insert.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  41:common/src/tx_trace_user_event_insert.c **** /*                                                                        */
+  42:common/src/tx_trace_user_event_insert.c **** /*  DESCRIPTION                                                           */
+  43:common/src/tx_trace_user_event_insert.c **** /*                                                                        */
+  44:common/src/tx_trace_user_event_insert.c **** /*    This function inserts a user-defined event into the trace buffer.   */
+  45:common/src/tx_trace_user_event_insert.c **** /*                                                                        */
+  46:common/src/tx_trace_user_event_insert.c **** /*  INPUT                                                                 */
+  47:common/src/tx_trace_user_event_insert.c **** /*                                                                        */
+  48:common/src/tx_trace_user_event_insert.c **** /*    event_id                              User Event ID                 */
+  49:common/src/tx_trace_user_event_insert.c **** /*    info_field_1                          First information field       */
+  50:common/src/tx_trace_user_event_insert.c **** /*    info_field_2                          First information field       */
+  51:common/src/tx_trace_user_event_insert.c **** /*    info_field_3                          First information field       */
+  52:common/src/tx_trace_user_event_insert.c **** /*    info_field_4                          First information field       */
+  53:common/src/tx_trace_user_event_insert.c **** /*                                                                        */
+  54:common/src/tx_trace_user_event_insert.c **** /*  OUTPUT                                                                */
+  55:common/src/tx_trace_user_event_insert.c **** /*                                                                        */
+  56:common/src/tx_trace_user_event_insert.c **** /*    Completion Status                                                   */
+  57:common/src/tx_trace_user_event_insert.c **** /*                                                                        */
+  58:common/src/tx_trace_user_event_insert.c **** /*  CALLS                                                                 */
+  59:common/src/tx_trace_user_event_insert.c **** /*                                                                        */
+  60:common/src/tx_trace_user_event_insert.c **** /*    None                                                                */
+  61:common/src/tx_trace_user_event_insert.c **** /*                                                                        */
+  62:common/src/tx_trace_user_event_insert.c **** /*  CALLED BY                                                             */
+  63:common/src/tx_trace_user_event_insert.c **** /*                                                                        */
+  64:common/src/tx_trace_user_event_insert.c **** /*    Application Code                                                    */
+  65:common/src/tx_trace_user_event_insert.c **** /*                                                                        */
+  66:common/src/tx_trace_user_event_insert.c **** /**************************************************************************/
+  67:common/src/tx_trace_user_event_insert.c **** UINT  _tx_trace_user_event_insert(ULONG event_id, ULONG info_field_1, ULONG info_field_2, ULONG inf
+  68:common/src/tx_trace_user_event_insert.c **** {
+  30              		.loc 1 68 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 4, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+  69:common/src/tx_trace_user_event_insert.c **** 
+  70:common/src/tx_trace_user_event_insert.c **** #ifdef TX_ENABLE_EVENT_TRACE
+  71:common/src/tx_trace_user_event_insert.c **** 
+  72:common/src/tx_trace_user_event_insert.c **** TX_INTERRUPT_SAVE_AREA
+  73:common/src/tx_trace_user_event_insert.c **** 
+  74:common/src/tx_trace_user_event_insert.c **** UINT            status;
+  75:common/src/tx_trace_user_event_insert.c **** 
+  76:common/src/tx_trace_user_event_insert.c **** 
+  77:common/src/tx_trace_user_event_insert.c ****     /* Disable interrupts.  */
+  78:common/src/tx_trace_user_event_insert.c ****     TX_DISABLE
+  79:common/src/tx_trace_user_event_insert.c **** 
+  80:common/src/tx_trace_user_event_insert.c ****     /* Determine if trace is disabled.  */
+  81:common/src/tx_trace_user_event_insert.c ****     if (_tx_trace_buffer_current_ptr == TX_NULL)
+ARM GAS  /tmp/ccx4uN28.s 			page 3
+
+
+  82:common/src/tx_trace_user_event_insert.c ****     {
+  83:common/src/tx_trace_user_event_insert.c **** 
+  84:common/src/tx_trace_user_event_insert.c ****         /* Yes, trace is already disabled.  */
+  85:common/src/tx_trace_user_event_insert.c ****         status =  TX_NOT_DONE;
+  86:common/src/tx_trace_user_event_insert.c ****     }
+  87:common/src/tx_trace_user_event_insert.c ****     else
+  88:common/src/tx_trace_user_event_insert.c ****     {
+  89:common/src/tx_trace_user_event_insert.c **** 
+  90:common/src/tx_trace_user_event_insert.c ****         /* Insert this event into the trace buffer.  */
+  91:common/src/tx_trace_user_event_insert.c **** #ifdef TX_MISRA_ENABLE
+  92:common/src/tx_trace_user_event_insert.c ****         TX_TRACE_IN_LINE_INSERT(event_id, TX_ULONG_TO_POINTER_CONVERT(info_field_1), info_field_2, 
+  93:common/src/tx_trace_user_event_insert.c **** #else
+  94:common/src/tx_trace_user_event_insert.c ****         TX_TRACE_IN_LINE_INSERT(event_id, info_field_1, info_field_2, info_field_3, info_field_4, T
+  95:common/src/tx_trace_user_event_insert.c **** #endif
+  96:common/src/tx_trace_user_event_insert.c **** 
+  97:common/src/tx_trace_user_event_insert.c ****         /* Return successful status.  */
+  98:common/src/tx_trace_user_event_insert.c ****         status =  TX_SUCCESS;
+  99:common/src/tx_trace_user_event_insert.c ****     }
+ 100:common/src/tx_trace_user_event_insert.c **** 
+ 101:common/src/tx_trace_user_event_insert.c ****     /* Restore interrupts.  */
+ 102:common/src/tx_trace_user_event_insert.c ****     TX_RESTORE
+ 103:common/src/tx_trace_user_event_insert.c **** 
+ 104:common/src/tx_trace_user_event_insert.c ****     /* Return completion status.  */
+ 105:common/src/tx_trace_user_event_insert.c ****     return(status);
+ 106:common/src/tx_trace_user_event_insert.c **** 
+ 107:common/src/tx_trace_user_event_insert.c **** #else
+ 108:common/src/tx_trace_user_event_insert.c **** 
+ 109:common/src/tx_trace_user_event_insert.c **** UINT        status;
+  35              		.loc 1 109 1 view .LVU1
+ 110:common/src/tx_trace_user_event_insert.c **** 
+ 111:common/src/tx_trace_user_event_insert.c **** 
+ 112:common/src/tx_trace_user_event_insert.c ****     /* Access input arguments just for the sake of lint, MISRA, etc.  */
+ 113:common/src/tx_trace_user_event_insert.c ****     if (event_id != ((ULONG) 0))
+  36              		.loc 1 113 5 view .LVU2
+ 114:common/src/tx_trace_user_event_insert.c ****     {
+ 115:common/src/tx_trace_user_event_insert.c **** 
+ 116:common/src/tx_trace_user_event_insert.c ****         /* Trace not enabled, return an error.  */
+ 117:common/src/tx_trace_user_event_insert.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 118:common/src/tx_trace_user_event_insert.c ****     }
+ 119:common/src/tx_trace_user_event_insert.c ****     else if (info_field_1 != ((ULONG) 0))
+  37              		.loc 1 119 10 view .LVU3
+ 120:common/src/tx_trace_user_event_insert.c ****     {
+ 121:common/src/tx_trace_user_event_insert.c **** 
+ 122:common/src/tx_trace_user_event_insert.c ****         /* Trace not enabled, return an error.  */
+ 123:common/src/tx_trace_user_event_insert.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 124:common/src/tx_trace_user_event_insert.c ****     }
+ 125:common/src/tx_trace_user_event_insert.c ****     else if (info_field_2 != ((ULONG) 0))
+  38              		.loc 1 125 10 view .LVU4
+ 126:common/src/tx_trace_user_event_insert.c ****     {
+ 127:common/src/tx_trace_user_event_insert.c **** 
+ 128:common/src/tx_trace_user_event_insert.c ****         /* Trace not enabled, return an error.  */
+ 129:common/src/tx_trace_user_event_insert.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 130:common/src/tx_trace_user_event_insert.c ****     }
+ 131:common/src/tx_trace_user_event_insert.c ****     else if (info_field_3 != ((ULONG) 0))
+  39              		.loc 1 131 10 view .LVU5
+ 132:common/src/tx_trace_user_event_insert.c ****     {
+ 133:common/src/tx_trace_user_event_insert.c **** 
+ARM GAS  /tmp/ccx4uN28.s 			page 4
+
+
+ 134:common/src/tx_trace_user_event_insert.c ****         /* Trace not enabled, return an error.  */
+ 135:common/src/tx_trace_user_event_insert.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 136:common/src/tx_trace_user_event_insert.c ****     }
+ 137:common/src/tx_trace_user_event_insert.c ****     else if (info_field_4 != ((ULONG) 0))
+  40              		.loc 1 137 10 view .LVU6
+ 138:common/src/tx_trace_user_event_insert.c ****     {
+ 139:common/src/tx_trace_user_event_insert.c **** 
+ 140:common/src/tx_trace_user_event_insert.c ****         /* Trace not enabled, return an error.  */
+ 141:common/src/tx_trace_user_event_insert.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 142:common/src/tx_trace_user_event_insert.c ****     }
+ 143:common/src/tx_trace_user_event_insert.c ****     else
+ 144:common/src/tx_trace_user_event_insert.c ****     {
+ 145:common/src/tx_trace_user_event_insert.c **** 
+ 146:common/src/tx_trace_user_event_insert.c ****         /* Trace not enabled, return an error.  */
+ 147:common/src/tx_trace_user_event_insert.c ****         status =  TX_FEATURE_NOT_ENABLED;
+  41              		.loc 1 147 9 view .LVU7
+ 148:common/src/tx_trace_user_event_insert.c ****     }
+ 149:common/src/tx_trace_user_event_insert.c **** 
+ 150:common/src/tx_trace_user_event_insert.c ****     /* Return completion status.  */
+ 151:common/src/tx_trace_user_event_insert.c ****     return(status);
+  42              		.loc 1 151 5 view .LVU8
+ 152:common/src/tx_trace_user_event_insert.c **** #endif
+ 153:common/src/tx_trace_user_event_insert.c **** }
+  43              		.loc 1 153 1 is_stmt 0 view .LVU9
+  44 0000 FF20     		movs	r0, #255
+  45              	.LVL1:
+  46              		.loc 1 153 1 view .LVU10
+  47 0002 7047     		bx	lr
+  48              		.cfi_endproc
+  49              	.LFE8:
+  51              		.text
+  52              	.Letext0:
+  53              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+ARM GAS  /tmp/ccx4uN28.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tx_trace_user_event_insert.c
+     /tmp/ccx4uN28.s:21     .text._tx_trace_user_event_insert:00000000 $t
+     /tmp/ccx4uN28.s:27     .text._tx_trace_user_event_insert:00000000 _tx_trace_user_event_insert
+
+NO UNDEFINED SYMBOLS

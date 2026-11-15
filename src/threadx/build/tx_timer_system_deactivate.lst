@@ -1,0 +1,270 @@
+ARM GAS  /tmp/ccaNujv5.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tx_timer_system_deactivate.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/tx_timer_system_deactivate.c"
+  20              		.section	.text._tx_timer_system_deactivate,"ax",%progbits
+  21              		.align	1
+  22              		.global	_tx_timer_system_deactivate
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_tx_timer_system_deactivate:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/tx_timer_system_deactivate.c **** /***************************************************************************
+   2:common/src/tx_timer_system_deactivate.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/tx_timer_system_deactivate.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/tx_timer_system_deactivate.c ****  *
+   5:common/src/tx_timer_system_deactivate.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/tx_timer_system_deactivate.c ****  * terms of the MIT License which is available at
+   7:common/src/tx_timer_system_deactivate.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/tx_timer_system_deactivate.c ****  *
+   9:common/src/tx_timer_system_deactivate.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/tx_timer_system_deactivate.c ****  **************************************************************************/
+  11:common/src/tx_timer_system_deactivate.c **** 
+  12:common/src/tx_timer_system_deactivate.c **** 
+  13:common/src/tx_timer_system_deactivate.c **** /**************************************************************************/
+  14:common/src/tx_timer_system_deactivate.c **** /**************************************************************************/
+  15:common/src/tx_timer_system_deactivate.c **** /**                                                                       */
+  16:common/src/tx_timer_system_deactivate.c **** /** ThreadX Component                                                     */
+  17:common/src/tx_timer_system_deactivate.c **** /**                                                                       */
+  18:common/src/tx_timer_system_deactivate.c **** /**   Timer                                                               */
+  19:common/src/tx_timer_system_deactivate.c **** /**                                                                       */
+  20:common/src/tx_timer_system_deactivate.c **** /**************************************************************************/
+  21:common/src/tx_timer_system_deactivate.c **** /**************************************************************************/
+  22:common/src/tx_timer_system_deactivate.c **** 
+  23:common/src/tx_timer_system_deactivate.c **** #define TX_SOURCE_CODE
+  24:common/src/tx_timer_system_deactivate.c **** 
+  25:common/src/tx_timer_system_deactivate.c **** 
+  26:common/src/tx_timer_system_deactivate.c **** /* Include necessary system files.  */
+  27:common/src/tx_timer_system_deactivate.c **** 
+  28:common/src/tx_timer_system_deactivate.c **** #include "tx_api.h"
+  29:common/src/tx_timer_system_deactivate.c **** #include "tx_timer.h"
+ARM GAS  /tmp/ccaNujv5.s 			page 2
+
+
+  30:common/src/tx_timer_system_deactivate.c **** 
+  31:common/src/tx_timer_system_deactivate.c **** 
+  32:common/src/tx_timer_system_deactivate.c **** /**************************************************************************/
+  33:common/src/tx_timer_system_deactivate.c **** /*                                                                        */
+  34:common/src/tx_timer_system_deactivate.c **** /*  FUNCTION                                               RELEASE        */
+  35:common/src/tx_timer_system_deactivate.c **** /*                                                                        */
+  36:common/src/tx_timer_system_deactivate.c **** /*    _tx_timer_system_deactivate                         PORTABLE C      */
+  37:common/src/tx_timer_system_deactivate.c **** /*                                                           6.1          */
+  38:common/src/tx_timer_system_deactivate.c **** /*  AUTHOR                                                                */
+  39:common/src/tx_timer_system_deactivate.c **** /*                                                                        */
+  40:common/src/tx_timer_system_deactivate.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  41:common/src/tx_timer_system_deactivate.c **** /*                                                                        */
+  42:common/src/tx_timer_system_deactivate.c **** /*  DESCRIPTION                                                           */
+  43:common/src/tx_timer_system_deactivate.c **** /*                                                                        */
+  44:common/src/tx_timer_system_deactivate.c **** /*    This function deactivates, or removes the timer from the active     */
+  45:common/src/tx_timer_system_deactivate.c **** /*    timer expiration list.  If the timer is already deactivated, this   */
+  46:common/src/tx_timer_system_deactivate.c **** /*    function just returns.                                              */
+  47:common/src/tx_timer_system_deactivate.c **** /*                                                                        */
+  48:common/src/tx_timer_system_deactivate.c **** /*  INPUT                                                                 */
+  49:common/src/tx_timer_system_deactivate.c **** /*                                                                        */
+  50:common/src/tx_timer_system_deactivate.c **** /*    timer_ptr                         Pointer to timer control block    */
+  51:common/src/tx_timer_system_deactivate.c **** /*                                                                        */
+  52:common/src/tx_timer_system_deactivate.c **** /*  OUTPUT                                                                */
+  53:common/src/tx_timer_system_deactivate.c **** /*                                                                        */
+  54:common/src/tx_timer_system_deactivate.c **** /*    TX_SUCCESS                        Always returns success            */
+  55:common/src/tx_timer_system_deactivate.c **** /*                                                                        */
+  56:common/src/tx_timer_system_deactivate.c **** /*  CALLS                                                                 */
+  57:common/src/tx_timer_system_deactivate.c **** /*                                                                        */
+  58:common/src/tx_timer_system_deactivate.c **** /*    None                                                                */
+  59:common/src/tx_timer_system_deactivate.c **** /*                                                                        */
+  60:common/src/tx_timer_system_deactivate.c **** /*  CALLED BY                                                             */
+  61:common/src/tx_timer_system_deactivate.c **** /*                                                                        */
+  62:common/src/tx_timer_system_deactivate.c **** /*    _tx_thread_system_resume          Thread resume function            */
+  63:common/src/tx_timer_system_deactivate.c **** /*    _tx_timer_thread_entry            Timer thread processing           */
+  64:common/src/tx_timer_system_deactivate.c **** /*                                                                        */
+  65:common/src/tx_timer_system_deactivate.c **** /**************************************************************************/
+  66:common/src/tx_timer_system_deactivate.c **** VOID  _tx_timer_system_deactivate(TX_TIMER_INTERNAL *timer_ptr)
+  67:common/src/tx_timer_system_deactivate.c **** {
+  30              		.loc 1 67 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+  68:common/src/tx_timer_system_deactivate.c **** 
+  69:common/src/tx_timer_system_deactivate.c **** TX_TIMER_INTERNAL   **list_head;
+  35              		.loc 1 69 1 view .LVU1
+  70:common/src/tx_timer_system_deactivate.c **** TX_TIMER_INTERNAL   *next_timer;
+  36              		.loc 1 70 1 view .LVU2
+  71:common/src/tx_timer_system_deactivate.c **** TX_TIMER_INTERNAL   *previous_timer;
+  37              		.loc 1 71 1 view .LVU3
+  72:common/src/tx_timer_system_deactivate.c **** 
+  73:common/src/tx_timer_system_deactivate.c **** 
+  74:common/src/tx_timer_system_deactivate.c ****     /* Pickup the list head pointer.  */
+  75:common/src/tx_timer_system_deactivate.c ****     list_head =  timer_ptr -> tx_timer_internal_list_head;
+  38              		.loc 1 75 5 view .LVU4
+  39              		.loc 1 75 15 is_stmt 0 view .LVU5
+  40 0000 8369     		ldr	r3, [r0, #24]
+ARM GAS  /tmp/ccaNujv5.s 			page 3
+
+
+  41              	.LVL1:
+  76:common/src/tx_timer_system_deactivate.c **** 
+  77:common/src/tx_timer_system_deactivate.c ****     /* Determine if the timer still needs deactivation.  */
+  78:common/src/tx_timer_system_deactivate.c ****     if (list_head != TX_NULL)
+  42              		.loc 1 78 5 is_stmt 1 view .LVU6
+  43              		.loc 1 78 8 is_stmt 0 view .LVU7
+  44 0002 53B1     		cbz	r3, .L1
+  79:common/src/tx_timer_system_deactivate.c ****     {
+  80:common/src/tx_timer_system_deactivate.c **** 
+  81:common/src/tx_timer_system_deactivate.c ****         /* Deactivate the timer.  */
+  82:common/src/tx_timer_system_deactivate.c **** 
+  83:common/src/tx_timer_system_deactivate.c ****         /* Pickup the next active timer.  */
+  84:common/src/tx_timer_system_deactivate.c ****         next_timer =  timer_ptr -> tx_timer_internal_active_next;
+  45              		.loc 1 84 9 is_stmt 1 view .LVU8
+  46              		.loc 1 84 20 is_stmt 0 view .LVU9
+  47 0004 0269     		ldr	r2, [r0, #16]
+  48              	.LVL2:
+  85:common/src/tx_timer_system_deactivate.c **** 
+  86:common/src/tx_timer_system_deactivate.c ****         /* See if this is the only timer in the list.  */
+  87:common/src/tx_timer_system_deactivate.c ****         if (timer_ptr == next_timer)
+  49              		.loc 1 87 9 is_stmt 1 view .LVU10
+  50              		.loc 1 87 12 is_stmt 0 view .LVU11
+  51 0006 9042     		cmp	r0, r2
+  52 0008 08D0     		beq	.L5
+  88:common/src/tx_timer_system_deactivate.c ****         {
+  89:common/src/tx_timer_system_deactivate.c **** 
+  90:common/src/tx_timer_system_deactivate.c ****             /* Yes, the only timer on the list.  */
+  91:common/src/tx_timer_system_deactivate.c **** 
+  92:common/src/tx_timer_system_deactivate.c ****             /* Determine if the head pointer needs to be updated.  */
+  93:common/src/tx_timer_system_deactivate.c ****             if (*(list_head) == timer_ptr)
+  94:common/src/tx_timer_system_deactivate.c ****             {
+  95:common/src/tx_timer_system_deactivate.c **** 
+  96:common/src/tx_timer_system_deactivate.c ****                 /* Update the head pointer.  */
+  97:common/src/tx_timer_system_deactivate.c ****                 *(list_head) =  TX_NULL;
+  98:common/src/tx_timer_system_deactivate.c ****             }
+  99:common/src/tx_timer_system_deactivate.c ****         }
+ 100:common/src/tx_timer_system_deactivate.c ****         else
+ 101:common/src/tx_timer_system_deactivate.c ****         {
+ 102:common/src/tx_timer_system_deactivate.c **** 
+ 103:common/src/tx_timer_system_deactivate.c ****             /* At least one more timer is on the same expiration list.  */
+ 104:common/src/tx_timer_system_deactivate.c **** 
+ 105:common/src/tx_timer_system_deactivate.c ****             /* Update the links of the adjacent timers.  */
+ 106:common/src/tx_timer_system_deactivate.c ****             previous_timer =                                   timer_ptr -> tx_timer_internal_activ
+  53              		.loc 1 106 13 is_stmt 1 view .LVU12
+  54              		.loc 1 106 28 is_stmt 0 view .LVU13
+  55 000a 4169     		ldr	r1, [r0, #20]
+  56              	.LVL3:
+ 107:common/src/tx_timer_system_deactivate.c ****             next_timer -> tx_timer_internal_active_previous =  previous_timer;
+  57              		.loc 1 107 13 is_stmt 1 view .LVU14
+  58              		.loc 1 107 61 is_stmt 0 view .LVU15
+  59 000c 5161     		str	r1, [r2, #20]
+ 108:common/src/tx_timer_system_deactivate.c ****             previous_timer -> tx_timer_internal_active_next =  next_timer;
+  60              		.loc 1 108 13 is_stmt 1 view .LVU16
+  61              		.loc 1 108 61 is_stmt 0 view .LVU17
+  62 000e 0A61     		str	r2, [r1, #16]
+ 109:common/src/tx_timer_system_deactivate.c **** 
+ 110:common/src/tx_timer_system_deactivate.c ****             /* Determine if the head pointer needs to be updated.  */
+ARM GAS  /tmp/ccaNujv5.s 			page 4
+
+
+ 111:common/src/tx_timer_system_deactivate.c ****             if (*(list_head) == timer_ptr)
+  63              		.loc 1 111 13 is_stmt 1 view .LVU18
+  64              		.loc 1 111 17 is_stmt 0 view .LVU19
+  65 0010 1968     		ldr	r1, [r3]
+  66              	.LVL4:
+  67              		.loc 1 111 16 view .LVU20
+  68 0012 8142     		cmp	r1, r0
+  69 0014 08D0     		beq	.L6
+  70              	.LVL5:
+  71              	.L4:
+ 112:common/src/tx_timer_system_deactivate.c ****             {
+ 113:common/src/tx_timer_system_deactivate.c **** 
+ 114:common/src/tx_timer_system_deactivate.c ****                 /* Update the next timer in the list with the list head pointer.  */
+ 115:common/src/tx_timer_system_deactivate.c ****                 next_timer -> tx_timer_internal_list_head =  list_head;
+ 116:common/src/tx_timer_system_deactivate.c **** 
+ 117:common/src/tx_timer_system_deactivate.c ****                 /* Update the head pointer.  */
+ 118:common/src/tx_timer_system_deactivate.c ****                 *(list_head) =  next_timer;
+ 119:common/src/tx_timer_system_deactivate.c ****             }
+ 120:common/src/tx_timer_system_deactivate.c ****         }
+ 121:common/src/tx_timer_system_deactivate.c **** 
+ 122:common/src/tx_timer_system_deactivate.c ****         /* Clear the timer's list head pointer.  */
+ 123:common/src/tx_timer_system_deactivate.c ****         timer_ptr -> tx_timer_internal_list_head =  TX_NULL;
+  72              		.loc 1 123 9 is_stmt 1 view .LVU21
+  73              		.loc 1 123 50 is_stmt 0 view .LVU22
+  74 0016 0023     		movs	r3, #0
+  75              	.LVL6:
+  76              		.loc 1 123 50 view .LVU23
+  77 0018 8361     		str	r3, [r0, #24]
+  78              	.LVL7:
+  79              	.L1:
+ 124:common/src/tx_timer_system_deactivate.c ****     }
+ 125:common/src/tx_timer_system_deactivate.c **** }
+  80              		.loc 1 125 1 view .LVU24
+  81 001a 7047     		bx	lr
+  82              	.LVL8:
+  83              	.L5:
+  93:common/src/tx_timer_system_deactivate.c ****             {
+  84              		.loc 1 93 13 is_stmt 1 view .LVU25
+  93:common/src/tx_timer_system_deactivate.c ****             {
+  85              		.loc 1 93 17 is_stmt 0 view .LVU26
+  86 001c 1A68     		ldr	r2, [r3]
+  87              	.LVL9:
+  93:common/src/tx_timer_system_deactivate.c ****             {
+  88              		.loc 1 93 16 view .LVU27
+  89 001e 8242     		cmp	r2, r0
+  90 0020 F9D1     		bne	.L4
+  97:common/src/tx_timer_system_deactivate.c ****             }
+  91              		.loc 1 97 17 is_stmt 1 view .LVU28
+  97:common/src/tx_timer_system_deactivate.c ****             }
+  92              		.loc 1 97 30 is_stmt 0 view .LVU29
+  93 0022 0022     		movs	r2, #0
+  94 0024 1A60     		str	r2, [r3]
+  95              	.LVL10:
+  97:common/src/tx_timer_system_deactivate.c ****             }
+  96              		.loc 1 97 30 view .LVU30
+  97 0026 F6E7     		b	.L4
+  98              	.LVL11:
+ARM GAS  /tmp/ccaNujv5.s 			page 5
+
+
+  99              	.L6:
+ 115:common/src/tx_timer_system_deactivate.c **** 
+ 100              		.loc 1 115 17 is_stmt 1 view .LVU31
+ 115:common/src/tx_timer_system_deactivate.c **** 
+ 101              		.loc 1 115 59 is_stmt 0 view .LVU32
+ 102 0028 9361     		str	r3, [r2, #24]
+ 118:common/src/tx_timer_system_deactivate.c ****             }
+ 103              		.loc 1 118 17 is_stmt 1 view .LVU33
+ 118:common/src/tx_timer_system_deactivate.c ****             }
+ 104              		.loc 1 118 30 is_stmt 0 view .LVU34
+ 105 002a 1A60     		str	r2, [r3]
+ 106 002c F3E7     		b	.L4
+ 107              		.cfi_endproc
+ 108              	.LFE8:
+ 110              		.text
+ 111              	.Letext0:
+ 112              		.file 2 "common/inc/tx_api.h"
+ 113              		.file 3 "ports/cortex_m4/gnu/inc/tx_port.h"
+ARM GAS  /tmp/ccaNujv5.s 			page 6
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tx_timer_system_deactivate.c
+     /tmp/ccaNujv5.s:21     .text._tx_timer_system_deactivate:00000000 $t
+     /tmp/ccaNujv5.s:27     .text._tx_timer_system_deactivate:00000000 _tx_timer_system_deactivate
+
+NO UNDEFINED SYMBOLS

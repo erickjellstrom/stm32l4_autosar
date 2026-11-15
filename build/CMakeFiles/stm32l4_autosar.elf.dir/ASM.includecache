@@ -1,0 +1,12 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/home/johan/dev/stm32/b-l475e/stm32l4_autosar/src/startup_stm32l475xx.s
+
+/home/johan/dev/stm32/b-l475e/stm32l4_autosar/src/tx_initialize_low_level.S
+

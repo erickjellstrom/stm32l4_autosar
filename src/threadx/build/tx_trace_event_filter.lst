@@ -1,0 +1,164 @@
+ARM GAS  /tmp/ccFgg3sA.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tx_trace_event_filter.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/tx_trace_event_filter.c"
+  20              		.section	.text._tx_trace_event_filter,"ax",%progbits
+  21              		.align	1
+  22              		.global	_tx_trace_event_filter
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_tx_trace_event_filter:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/tx_trace_event_filter.c **** /***************************************************************************
+   2:common/src/tx_trace_event_filter.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/tx_trace_event_filter.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/tx_trace_event_filter.c ****  *
+   5:common/src/tx_trace_event_filter.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/tx_trace_event_filter.c ****  * terms of the MIT License which is available at
+   7:common/src/tx_trace_event_filter.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/tx_trace_event_filter.c ****  *
+   9:common/src/tx_trace_event_filter.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/tx_trace_event_filter.c ****  **************************************************************************/
+  11:common/src/tx_trace_event_filter.c **** 
+  12:common/src/tx_trace_event_filter.c **** 
+  13:common/src/tx_trace_event_filter.c **** /**************************************************************************/
+  14:common/src/tx_trace_event_filter.c **** /**************************************************************************/
+  15:common/src/tx_trace_event_filter.c **** /**                                                                       */
+  16:common/src/tx_trace_event_filter.c **** /** ThreadX Component                                                     */
+  17:common/src/tx_trace_event_filter.c **** /**                                                                       */
+  18:common/src/tx_trace_event_filter.c **** /**   Trace                                                               */
+  19:common/src/tx_trace_event_filter.c **** /**                                                                       */
+  20:common/src/tx_trace_event_filter.c **** /**************************************************************************/
+  21:common/src/tx_trace_event_filter.c **** /**************************************************************************/
+  22:common/src/tx_trace_event_filter.c **** 
+  23:common/src/tx_trace_event_filter.c **** #ifndef TX_SOURCE_CODE
+  24:common/src/tx_trace_event_filter.c **** #define TX_SOURCE_CODE
+  25:common/src/tx_trace_event_filter.c **** #endif
+  26:common/src/tx_trace_event_filter.c **** 
+  27:common/src/tx_trace_event_filter.c **** 
+  28:common/src/tx_trace_event_filter.c **** /* Include necessary system files.  */
+  29:common/src/tx_trace_event_filter.c **** 
+ARM GAS  /tmp/ccFgg3sA.s 			page 2
+
+
+  30:common/src/tx_trace_event_filter.c **** #include "tx_api.h"
+  31:common/src/tx_trace_event_filter.c **** #include "tx_trace.h"
+  32:common/src/tx_trace_event_filter.c **** 
+  33:common/src/tx_trace_event_filter.c **** 
+  34:common/src/tx_trace_event_filter.c **** /**************************************************************************/
+  35:common/src/tx_trace_event_filter.c **** /*                                                                        */
+  36:common/src/tx_trace_event_filter.c **** /*  FUNCTION                                               RELEASE        */
+  37:common/src/tx_trace_event_filter.c **** /*                                                                        */
+  38:common/src/tx_trace_event_filter.c **** /*    _tx_trace_event_filter                              PORTABLE C      */
+  39:common/src/tx_trace_event_filter.c **** /*                                                           6.1          */
+  40:common/src/tx_trace_event_filter.c **** /*  AUTHOR                                                                */
+  41:common/src/tx_trace_event_filter.c **** /*                                                                        */
+  42:common/src/tx_trace_event_filter.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  43:common/src/tx_trace_event_filter.c **** /*                                                                        */
+  44:common/src/tx_trace_event_filter.c **** /*  DESCRIPTION                                                           */
+  45:common/src/tx_trace_event_filter.c **** /*                                                                        */
+  46:common/src/tx_trace_event_filter.c **** /*    This function sets up the event filter, which allows the            */
+  47:common/src/tx_trace_event_filter.c **** /*    application to filter various trace events during run-time.         */
+  48:common/src/tx_trace_event_filter.c **** /*                                                                        */
+  49:common/src/tx_trace_event_filter.c **** /*  INPUT                                                                 */
+  50:common/src/tx_trace_event_filter.c **** /*                                                                        */
+  51:common/src/tx_trace_event_filter.c **** /*    event_filter_bits                     Trace filter event bit(s)     */
+  52:common/src/tx_trace_event_filter.c **** /*                                                                        */
+  53:common/src/tx_trace_event_filter.c **** /*  OUTPUT                                                                */
+  54:common/src/tx_trace_event_filter.c **** /*                                                                        */
+  55:common/src/tx_trace_event_filter.c **** /*    Completion Status                                                   */
+  56:common/src/tx_trace_event_filter.c **** /*                                                                        */
+  57:common/src/tx_trace_event_filter.c **** /*  CALLS                                                                 */
+  58:common/src/tx_trace_event_filter.c **** /*                                                                        */
+  59:common/src/tx_trace_event_filter.c **** /*    None                                                                */
+  60:common/src/tx_trace_event_filter.c **** /*                                                                        */
+  61:common/src/tx_trace_event_filter.c **** /*  CALLED BY                                                             */
+  62:common/src/tx_trace_event_filter.c **** /*                                                                        */
+  63:common/src/tx_trace_event_filter.c **** /*    Application Code                                                    */
+  64:common/src/tx_trace_event_filter.c **** /*                                                                        */
+  65:common/src/tx_trace_event_filter.c **** /**************************************************************************/
+  66:common/src/tx_trace_event_filter.c **** UINT  _tx_trace_event_filter(ULONG event_filter_bits)
+  67:common/src/tx_trace_event_filter.c **** {
+  30              		.loc 1 67 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+  68:common/src/tx_trace_event_filter.c **** 
+  69:common/src/tx_trace_event_filter.c **** #ifdef TX_ENABLE_EVENT_TRACE
+  70:common/src/tx_trace_event_filter.c **** 
+  71:common/src/tx_trace_event_filter.c ****     /* Apply the specified filter by clearing the enable bits.  */
+  72:common/src/tx_trace_event_filter.c ****     _tx_trace_event_enable_bits =  _tx_trace_event_enable_bits & (~event_filter_bits);
+  73:common/src/tx_trace_event_filter.c **** 
+  74:common/src/tx_trace_event_filter.c ****     /* Return success.  */
+  75:common/src/tx_trace_event_filter.c ****     return(TX_SUCCESS);
+  76:common/src/tx_trace_event_filter.c **** 
+  77:common/src/tx_trace_event_filter.c **** #else
+  78:common/src/tx_trace_event_filter.c **** 
+  79:common/src/tx_trace_event_filter.c **** UINT        status;
+  35              		.loc 1 79 1 view .LVU1
+  80:common/src/tx_trace_event_filter.c **** 
+ARM GAS  /tmp/ccFgg3sA.s 			page 3
+
+
+  81:common/src/tx_trace_event_filter.c **** 
+  82:common/src/tx_trace_event_filter.c ****     /* Access input arguments just for the sake of lint, MISRA, etc.  */
+  83:common/src/tx_trace_event_filter.c ****     if (event_filter_bits != ((ULONG) 0))
+  36              		.loc 1 83 5 view .LVU2
+  84:common/src/tx_trace_event_filter.c ****     {
+  85:common/src/tx_trace_event_filter.c **** 
+  86:common/src/tx_trace_event_filter.c ****         /* Trace not enabled, return an error.  */
+  87:common/src/tx_trace_event_filter.c ****         status =  TX_FEATURE_NOT_ENABLED;
+  88:common/src/tx_trace_event_filter.c ****     }
+  89:common/src/tx_trace_event_filter.c ****     else
+  90:common/src/tx_trace_event_filter.c ****     {
+  91:common/src/tx_trace_event_filter.c **** 
+  92:common/src/tx_trace_event_filter.c ****         /* Trace not enabled, return an error.  */
+  93:common/src/tx_trace_event_filter.c ****         status =  TX_FEATURE_NOT_ENABLED;
+  37              		.loc 1 93 9 view .LVU3
+  94:common/src/tx_trace_event_filter.c ****     }
+  95:common/src/tx_trace_event_filter.c **** 
+  96:common/src/tx_trace_event_filter.c ****     /* Return completion status.  */
+  97:common/src/tx_trace_event_filter.c ****     return(status);
+  38              		.loc 1 97 5 view .LVU4
+  98:common/src/tx_trace_event_filter.c **** #endif
+  99:common/src/tx_trace_event_filter.c **** }
+  39              		.loc 1 99 1 is_stmt 0 view .LVU5
+  40 0000 FF20     		movs	r0, #255
+  41              	.LVL1:
+  42              		.loc 1 99 1 view .LVU6
+  43 0002 7047     		bx	lr
+  44              		.cfi_endproc
+  45              	.LFE8:
+  47              		.text
+  48              	.Letext0:
+  49              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+ARM GAS  /tmp/ccFgg3sA.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tx_trace_event_filter.c
+     /tmp/ccFgg3sA.s:21     .text._tx_trace_event_filter:00000000 $t
+     /tmp/ccFgg3sA.s:27     .text._tx_trace_event_filter:00000000 _tx_trace_event_filter
+
+NO UNDEFINED SYMBOLS

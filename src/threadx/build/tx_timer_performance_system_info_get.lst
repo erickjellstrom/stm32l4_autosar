@@ -1,0 +1,255 @@
+ARM GAS  /tmp/ccO07mFx.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tx_timer_performance_system_info_get.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/tx_timer_performance_system_info_get.c"
+  20              		.section	.text._tx_timer_performance_system_info_get,"ax",%progbits
+  21              		.align	1
+  22              		.global	_tx_timer_performance_system_info_get
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_tx_timer_performance_system_info_get:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/tx_timer_performance_system_info_get.c **** /***************************************************************************
+   2:common/src/tx_timer_performance_system_info_get.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/tx_timer_performance_system_info_get.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/tx_timer_performance_system_info_get.c ****  *
+   5:common/src/tx_timer_performance_system_info_get.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/tx_timer_performance_system_info_get.c ****  * terms of the MIT License which is available at
+   7:common/src/tx_timer_performance_system_info_get.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/tx_timer_performance_system_info_get.c ****  *
+   9:common/src/tx_timer_performance_system_info_get.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/tx_timer_performance_system_info_get.c ****  **************************************************************************/
+  11:common/src/tx_timer_performance_system_info_get.c **** 
+  12:common/src/tx_timer_performance_system_info_get.c **** 
+  13:common/src/tx_timer_performance_system_info_get.c **** /**************************************************************************/
+  14:common/src/tx_timer_performance_system_info_get.c **** /**************************************************************************/
+  15:common/src/tx_timer_performance_system_info_get.c **** /**                                                                       */
+  16:common/src/tx_timer_performance_system_info_get.c **** /** ThreadX Component                                                     */
+  17:common/src/tx_timer_performance_system_info_get.c **** /**                                                                       */
+  18:common/src/tx_timer_performance_system_info_get.c **** /**   Timer                                                               */
+  19:common/src/tx_timer_performance_system_info_get.c **** /**                                                                       */
+  20:common/src/tx_timer_performance_system_info_get.c **** /**************************************************************************/
+  21:common/src/tx_timer_performance_system_info_get.c **** /**************************************************************************/
+  22:common/src/tx_timer_performance_system_info_get.c **** 
+  23:common/src/tx_timer_performance_system_info_get.c **** #define TX_SOURCE_CODE
+  24:common/src/tx_timer_performance_system_info_get.c **** 
+  25:common/src/tx_timer_performance_system_info_get.c **** 
+  26:common/src/tx_timer_performance_system_info_get.c **** /* Include necessary system files.  */
+  27:common/src/tx_timer_performance_system_info_get.c **** 
+  28:common/src/tx_timer_performance_system_info_get.c **** #include "tx_api.h"
+  29:common/src/tx_timer_performance_system_info_get.c **** #include "tx_timer.h"
+ARM GAS  /tmp/ccO07mFx.s 			page 2
+
+
+  30:common/src/tx_timer_performance_system_info_get.c **** #ifdef TX_TIMER_ENABLE_PERFORMANCE_INFO
+  31:common/src/tx_timer_performance_system_info_get.c **** #include "tx_trace.h"
+  32:common/src/tx_timer_performance_system_info_get.c **** #endif
+  33:common/src/tx_timer_performance_system_info_get.c **** 
+  34:common/src/tx_timer_performance_system_info_get.c **** 
+  35:common/src/tx_timer_performance_system_info_get.c **** /**************************************************************************/
+  36:common/src/tx_timer_performance_system_info_get.c **** /*                                                                        */
+  37:common/src/tx_timer_performance_system_info_get.c **** /*  FUNCTION                                               RELEASE        */
+  38:common/src/tx_timer_performance_system_info_get.c **** /*                                                                        */
+  39:common/src/tx_timer_performance_system_info_get.c **** /*    _tx_timer_performance_system_info_get               PORTABLE C      */
+  40:common/src/tx_timer_performance_system_info_get.c **** /*                                                           6.1          */
+  41:common/src/tx_timer_performance_system_info_get.c **** /*  AUTHOR                                                                */
+  42:common/src/tx_timer_performance_system_info_get.c **** /*                                                                        */
+  43:common/src/tx_timer_performance_system_info_get.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  44:common/src/tx_timer_performance_system_info_get.c **** /*                                                                        */
+  45:common/src/tx_timer_performance_system_info_get.c **** /*  DESCRIPTION                                                           */
+  46:common/src/tx_timer_performance_system_info_get.c **** /*                                                                        */
+  47:common/src/tx_timer_performance_system_info_get.c **** /*    This function retrieves timer performance information.              */
+  48:common/src/tx_timer_performance_system_info_get.c **** /*                                                                        */
+  49:common/src/tx_timer_performance_system_info_get.c **** /*  INPUT                                                                 */
+  50:common/src/tx_timer_performance_system_info_get.c **** /*                                                                        */
+  51:common/src/tx_timer_performance_system_info_get.c **** /*    activates                         Destination for total number of   */
+  52:common/src/tx_timer_performance_system_info_get.c **** /*                                        activations                     */
+  53:common/src/tx_timer_performance_system_info_get.c **** /*    reactivates                       Destination for total number of   */
+  54:common/src/tx_timer_performance_system_info_get.c **** /*                                        reactivations                   */
+  55:common/src/tx_timer_performance_system_info_get.c **** /*    deactivates                       Destination for total number of   */
+  56:common/src/tx_timer_performance_system_info_get.c **** /*                                        deactivations                   */
+  57:common/src/tx_timer_performance_system_info_get.c **** /*    expirations                       Destination for total number of   */
+  58:common/src/tx_timer_performance_system_info_get.c **** /*                                        expirations                     */
+  59:common/src/tx_timer_performance_system_info_get.c **** /*    expiration_adjusts                Destination for total number of   */
+  60:common/src/tx_timer_performance_system_info_get.c **** /*                                        expiration adjustments          */
+  61:common/src/tx_timer_performance_system_info_get.c **** /*                                                                        */
+  62:common/src/tx_timer_performance_system_info_get.c **** /*  OUTPUT                                                                */
+  63:common/src/tx_timer_performance_system_info_get.c **** /*                                                                        */
+  64:common/src/tx_timer_performance_system_info_get.c **** /*    status                            Completion status                 */
+  65:common/src/tx_timer_performance_system_info_get.c **** /*                                                                        */
+  66:common/src/tx_timer_performance_system_info_get.c **** /*  CALLS                                                                 */
+  67:common/src/tx_timer_performance_system_info_get.c **** /*                                                                        */
+  68:common/src/tx_timer_performance_system_info_get.c **** /*    None                                                                */
+  69:common/src/tx_timer_performance_system_info_get.c **** /*                                                                        */
+  70:common/src/tx_timer_performance_system_info_get.c **** /*  CALLED BY                                                             */
+  71:common/src/tx_timer_performance_system_info_get.c **** /*                                                                        */
+  72:common/src/tx_timer_performance_system_info_get.c **** /*    Application Code                                                    */
+  73:common/src/tx_timer_performance_system_info_get.c **** /*                                                                        */
+  74:common/src/tx_timer_performance_system_info_get.c **** /**************************************************************************/
+  75:common/src/tx_timer_performance_system_info_get.c **** UINT  _tx_timer_performance_system_info_get(ULONG *activates, ULONG *reactivates,
+  76:common/src/tx_timer_performance_system_info_get.c ****                     ULONG *deactivates, ULONG *expirations, ULONG *expiration_adjusts)
+  77:common/src/tx_timer_performance_system_info_get.c **** {
+  30              		.loc 1 77 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 4, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+  78:common/src/tx_timer_performance_system_info_get.c **** 
+  79:common/src/tx_timer_performance_system_info_get.c **** #ifdef TX_TIMER_ENABLE_PERFORMANCE_INFO
+  80:common/src/tx_timer_performance_system_info_get.c **** 
+  81:common/src/tx_timer_performance_system_info_get.c **** TX_INTERRUPT_SAVE_AREA
+ARM GAS  /tmp/ccO07mFx.s 			page 3
+
+
+  82:common/src/tx_timer_performance_system_info_get.c **** 
+  83:common/src/tx_timer_performance_system_info_get.c **** 
+  84:common/src/tx_timer_performance_system_info_get.c ****     /* Disable interrupts.  */
+  85:common/src/tx_timer_performance_system_info_get.c ****     TX_DISABLE
+  86:common/src/tx_timer_performance_system_info_get.c **** 
+  87:common/src/tx_timer_performance_system_info_get.c ****     /* If trace is enabled, insert this event into the trace buffer.  */
+  88:common/src/tx_timer_performance_system_info_get.c ****     TX_TRACE_IN_LINE_INSERT(TX_TRACE_TIMER_PERFORMANCE_SYSTEM_INFO_GET, 0, 0, 0, 0, TX_TRACE_TIMER_
+  89:common/src/tx_timer_performance_system_info_get.c **** 
+  90:common/src/tx_timer_performance_system_info_get.c ****     /* Log this kernel call.  */
+  91:common/src/tx_timer_performance_system_info_get.c ****     TX_EL_TIMER_PERFORMANCE_SYSTEM_INFO_GET_INSERT
+  92:common/src/tx_timer_performance_system_info_get.c **** 
+  93:common/src/tx_timer_performance_system_info_get.c ****     /* Retrieve the total number of timer activations.  */
+  94:common/src/tx_timer_performance_system_info_get.c ****     if (activates != TX_NULL)
+  95:common/src/tx_timer_performance_system_info_get.c ****     {
+  96:common/src/tx_timer_performance_system_info_get.c **** 
+  97:common/src/tx_timer_performance_system_info_get.c ****         *activates =  _tx_timer_performance_activate_count;
+  98:common/src/tx_timer_performance_system_info_get.c ****     }
+  99:common/src/tx_timer_performance_system_info_get.c **** 
+ 100:common/src/tx_timer_performance_system_info_get.c ****     /* Retrieve the total number of timer reactivations.  */
+ 101:common/src/tx_timer_performance_system_info_get.c ****     if (reactivates != TX_NULL)
+ 102:common/src/tx_timer_performance_system_info_get.c ****     {
+ 103:common/src/tx_timer_performance_system_info_get.c **** 
+ 104:common/src/tx_timer_performance_system_info_get.c ****         *reactivates =  _tx_timer_performance_reactivate_count;
+ 105:common/src/tx_timer_performance_system_info_get.c ****     }
+ 106:common/src/tx_timer_performance_system_info_get.c **** 
+ 107:common/src/tx_timer_performance_system_info_get.c ****     /* Retrieve the total number of timer deactivations.  */
+ 108:common/src/tx_timer_performance_system_info_get.c ****     if (deactivates != TX_NULL)
+ 109:common/src/tx_timer_performance_system_info_get.c ****     {
+ 110:common/src/tx_timer_performance_system_info_get.c **** 
+ 111:common/src/tx_timer_performance_system_info_get.c ****         *deactivates =  _tx_timer_performance_deactivate_count;
+ 112:common/src/tx_timer_performance_system_info_get.c ****     }
+ 113:common/src/tx_timer_performance_system_info_get.c **** 
+ 114:common/src/tx_timer_performance_system_info_get.c ****     /* Retrieve the total number of timer expirations.  */
+ 115:common/src/tx_timer_performance_system_info_get.c ****     if (expirations != TX_NULL)
+ 116:common/src/tx_timer_performance_system_info_get.c ****     {
+ 117:common/src/tx_timer_performance_system_info_get.c **** 
+ 118:common/src/tx_timer_performance_system_info_get.c ****         *expirations =  _tx_timer_performance_expiration_count;
+ 119:common/src/tx_timer_performance_system_info_get.c ****     }
+ 120:common/src/tx_timer_performance_system_info_get.c **** 
+ 121:common/src/tx_timer_performance_system_info_get.c ****     /* Retrieve the total number of timer expiration adjustments.  */
+ 122:common/src/tx_timer_performance_system_info_get.c ****     if (expiration_adjusts != TX_NULL)
+ 123:common/src/tx_timer_performance_system_info_get.c ****     {
+ 124:common/src/tx_timer_performance_system_info_get.c **** 
+ 125:common/src/tx_timer_performance_system_info_get.c ****         *expiration_adjusts =  _tx_timer_performance__expiration_adjust_count;
+ 126:common/src/tx_timer_performance_system_info_get.c ****     }
+ 127:common/src/tx_timer_performance_system_info_get.c **** 
+ 128:common/src/tx_timer_performance_system_info_get.c ****     /* Restore interrupts.  */
+ 129:common/src/tx_timer_performance_system_info_get.c ****     TX_RESTORE
+ 130:common/src/tx_timer_performance_system_info_get.c **** 
+ 131:common/src/tx_timer_performance_system_info_get.c ****     /* Return completion status.  */
+ 132:common/src/tx_timer_performance_system_info_get.c ****     return(TX_SUCCESS);
+ 133:common/src/tx_timer_performance_system_info_get.c **** 
+ 134:common/src/tx_timer_performance_system_info_get.c **** #else
+ 135:common/src/tx_timer_performance_system_info_get.c **** 
+ 136:common/src/tx_timer_performance_system_info_get.c **** UINT        status;
+  35              		.loc 1 136 1 view .LVU1
+ 137:common/src/tx_timer_performance_system_info_get.c **** 
+ARM GAS  /tmp/ccO07mFx.s 			page 4
+
+
+ 138:common/src/tx_timer_performance_system_info_get.c **** 
+ 139:common/src/tx_timer_performance_system_info_get.c ****     /* Access input arguments just for the sake of lint, MISRA, etc.  */
+ 140:common/src/tx_timer_performance_system_info_get.c ****     if (activates != TX_NULL)
+  36              		.loc 1 140 5 view .LVU2
+ 141:common/src/tx_timer_performance_system_info_get.c ****     {
+ 142:common/src/tx_timer_performance_system_info_get.c **** 
+ 143:common/src/tx_timer_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 144:common/src/tx_timer_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 145:common/src/tx_timer_performance_system_info_get.c ****     }
+ 146:common/src/tx_timer_performance_system_info_get.c ****     else if (reactivates != TX_NULL)
+  37              		.loc 1 146 10 view .LVU3
+ 147:common/src/tx_timer_performance_system_info_get.c ****     {
+ 148:common/src/tx_timer_performance_system_info_get.c **** 
+ 149:common/src/tx_timer_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 150:common/src/tx_timer_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 151:common/src/tx_timer_performance_system_info_get.c ****     }
+ 152:common/src/tx_timer_performance_system_info_get.c ****     else if (deactivates != TX_NULL)
+  38              		.loc 1 152 10 view .LVU4
+ 153:common/src/tx_timer_performance_system_info_get.c ****     {
+ 154:common/src/tx_timer_performance_system_info_get.c **** 
+ 155:common/src/tx_timer_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 156:common/src/tx_timer_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 157:common/src/tx_timer_performance_system_info_get.c ****     }
+ 158:common/src/tx_timer_performance_system_info_get.c ****     else if (expirations != TX_NULL)
+  39              		.loc 1 158 10 view .LVU5
+ 159:common/src/tx_timer_performance_system_info_get.c ****     {
+ 160:common/src/tx_timer_performance_system_info_get.c **** 
+ 161:common/src/tx_timer_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 162:common/src/tx_timer_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 163:common/src/tx_timer_performance_system_info_get.c ****     }
+ 164:common/src/tx_timer_performance_system_info_get.c ****     else if (expiration_adjusts != TX_NULL)
+  40              		.loc 1 164 10 view .LVU6
+ 165:common/src/tx_timer_performance_system_info_get.c ****     {
+ 166:common/src/tx_timer_performance_system_info_get.c **** 
+ 167:common/src/tx_timer_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 168:common/src/tx_timer_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 169:common/src/tx_timer_performance_system_info_get.c ****     }
+ 170:common/src/tx_timer_performance_system_info_get.c ****     else
+ 171:common/src/tx_timer_performance_system_info_get.c ****     {
+ 172:common/src/tx_timer_performance_system_info_get.c **** 
+ 173:common/src/tx_timer_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 174:common/src/tx_timer_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+  41              		.loc 1 174 9 view .LVU7
+ 175:common/src/tx_timer_performance_system_info_get.c ****     }
+ 176:common/src/tx_timer_performance_system_info_get.c **** 
+ 177:common/src/tx_timer_performance_system_info_get.c ****     /* Return completion status.  */
+ 178:common/src/tx_timer_performance_system_info_get.c ****     return(status);
+  42              		.loc 1 178 5 view .LVU8
+ 179:common/src/tx_timer_performance_system_info_get.c **** #endif
+ 180:common/src/tx_timer_performance_system_info_get.c **** }
+  43              		.loc 1 180 1 is_stmt 0 view .LVU9
+  44 0000 FF20     		movs	r0, #255
+  45              	.LVL1:
+  46              		.loc 1 180 1 view .LVU10
+  47 0002 7047     		bx	lr
+  48              		.cfi_endproc
+  49              	.LFE8:
+ARM GAS  /tmp/ccO07mFx.s 			page 5
+
+
+  51              		.text
+  52              	.Letext0:
+  53              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+ARM GAS  /tmp/ccO07mFx.s 			page 6
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tx_timer_performance_system_info_get.c
+     /tmp/ccO07mFx.s:21     .text._tx_timer_performance_system_info_get:00000000 $t
+     /tmp/ccO07mFx.s:27     .text._tx_timer_performance_system_info_get:00000000 _tx_timer_performance_system_info_get
+
+NO UNDEFINED SYMBOLS

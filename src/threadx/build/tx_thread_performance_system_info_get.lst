@@ -1,0 +1,364 @@
+ARM GAS  /tmp/ccKYO5v3.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tx_thread_performance_system_info_get.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/tx_thread_performance_system_info_get.c"
+  20              		.section	.text._tx_thread_performance_system_info_get,"ax",%progbits
+  21              		.align	1
+  22              		.global	_tx_thread_performance_system_info_get
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_tx_thread_performance_system_info_get:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/tx_thread_performance_system_info_get.c **** /***************************************************************************
+   2:common/src/tx_thread_performance_system_info_get.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/tx_thread_performance_system_info_get.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/tx_thread_performance_system_info_get.c ****  *
+   5:common/src/tx_thread_performance_system_info_get.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/tx_thread_performance_system_info_get.c ****  * terms of the MIT License which is available at
+   7:common/src/tx_thread_performance_system_info_get.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/tx_thread_performance_system_info_get.c ****  *
+   9:common/src/tx_thread_performance_system_info_get.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/tx_thread_performance_system_info_get.c ****  **************************************************************************/
+  11:common/src/tx_thread_performance_system_info_get.c **** 
+  12:common/src/tx_thread_performance_system_info_get.c **** 
+  13:common/src/tx_thread_performance_system_info_get.c **** /**************************************************************************/
+  14:common/src/tx_thread_performance_system_info_get.c **** /**************************************************************************/
+  15:common/src/tx_thread_performance_system_info_get.c **** /**                                                                       */
+  16:common/src/tx_thread_performance_system_info_get.c **** /** ThreadX Component                                                     */
+  17:common/src/tx_thread_performance_system_info_get.c **** /**                                                                       */
+  18:common/src/tx_thread_performance_system_info_get.c **** /**   Thread                                                              */
+  19:common/src/tx_thread_performance_system_info_get.c **** /**                                                                       */
+  20:common/src/tx_thread_performance_system_info_get.c **** /**************************************************************************/
+  21:common/src/tx_thread_performance_system_info_get.c **** /**************************************************************************/
+  22:common/src/tx_thread_performance_system_info_get.c **** 
+  23:common/src/tx_thread_performance_system_info_get.c **** #define TX_SOURCE_CODE
+  24:common/src/tx_thread_performance_system_info_get.c **** 
+  25:common/src/tx_thread_performance_system_info_get.c **** 
+  26:common/src/tx_thread_performance_system_info_get.c **** /* Include necessary system files.  */
+  27:common/src/tx_thread_performance_system_info_get.c **** 
+  28:common/src/tx_thread_performance_system_info_get.c **** #include "tx_api.h"
+  29:common/src/tx_thread_performance_system_info_get.c **** #include "tx_thread.h"
+ARM GAS  /tmp/ccKYO5v3.s 			page 2
+
+
+  30:common/src/tx_thread_performance_system_info_get.c **** #ifdef TX_THREAD_ENABLE_PERFORMANCE_INFO
+  31:common/src/tx_thread_performance_system_info_get.c **** #include "tx_trace.h"
+  32:common/src/tx_thread_performance_system_info_get.c **** #endif
+  33:common/src/tx_thread_performance_system_info_get.c **** 
+  34:common/src/tx_thread_performance_system_info_get.c **** 
+  35:common/src/tx_thread_performance_system_info_get.c **** /**************************************************************************/
+  36:common/src/tx_thread_performance_system_info_get.c **** /*                                                                        */
+  37:common/src/tx_thread_performance_system_info_get.c **** /*  FUNCTION                                               RELEASE        */
+  38:common/src/tx_thread_performance_system_info_get.c **** /*                                                                        */
+  39:common/src/tx_thread_performance_system_info_get.c **** /*    _tx_thread_performance_system_info_get              PORTABLE C      */
+  40:common/src/tx_thread_performance_system_info_get.c **** /*                                                           6.1          */
+  41:common/src/tx_thread_performance_system_info_get.c **** /*  AUTHOR                                                                */
+  42:common/src/tx_thread_performance_system_info_get.c **** /*                                                                        */
+  43:common/src/tx_thread_performance_system_info_get.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  44:common/src/tx_thread_performance_system_info_get.c **** /*                                                                        */
+  45:common/src/tx_thread_performance_system_info_get.c **** /*  DESCRIPTION                                                           */
+  46:common/src/tx_thread_performance_system_info_get.c **** /*                                                                        */
+  47:common/src/tx_thread_performance_system_info_get.c **** /*    This function retrieves thread system performance information.      */
+  48:common/src/tx_thread_performance_system_info_get.c **** /*                                                                        */
+  49:common/src/tx_thread_performance_system_info_get.c **** /*  INPUT                                                                 */
+  50:common/src/tx_thread_performance_system_info_get.c **** /*                                                                        */
+  51:common/src/tx_thread_performance_system_info_get.c **** /*    resumptions                       Destination for total number of   */
+  52:common/src/tx_thread_performance_system_info_get.c **** /*                                        thread resumptions              */
+  53:common/src/tx_thread_performance_system_info_get.c **** /*    suspensions                       Destination for total number of   */
+  54:common/src/tx_thread_performance_system_info_get.c **** /*                                        thread suspensions              */
+  55:common/src/tx_thread_performance_system_info_get.c **** /*    solicited_preemptions             Destination for total number of   */
+  56:common/src/tx_thread_performance_system_info_get.c **** /*                                        thread preemption from thread   */
+  57:common/src/tx_thread_performance_system_info_get.c **** /*                                        API calls                       */
+  58:common/src/tx_thread_performance_system_info_get.c **** /*    interrupt_preemptions             Destination for total number of   */
+  59:common/src/tx_thread_performance_system_info_get.c **** /*                                        thread preemptions as a result  */
+  60:common/src/tx_thread_performance_system_info_get.c **** /*                                        of threads made ready inside of */
+  61:common/src/tx_thread_performance_system_info_get.c **** /*                                        Interrupt Service Routines      */
+  62:common/src/tx_thread_performance_system_info_get.c **** /*    priority_inversions               Destination for total number of   */
+  63:common/src/tx_thread_performance_system_info_get.c **** /*                                        priority inversions             */
+  64:common/src/tx_thread_performance_system_info_get.c **** /*    time_slices                       Destination for total number of   */
+  65:common/src/tx_thread_performance_system_info_get.c **** /*                                        time-slices                     */
+  66:common/src/tx_thread_performance_system_info_get.c **** /*    relinquishes                      Destination for total number of   */
+  67:common/src/tx_thread_performance_system_info_get.c **** /*                                        relinquishes                    */
+  68:common/src/tx_thread_performance_system_info_get.c **** /*    timeouts                          Destination for total number of   */
+  69:common/src/tx_thread_performance_system_info_get.c **** /*                                        timeouts                        */
+  70:common/src/tx_thread_performance_system_info_get.c **** /*    wait_aborts                       Destination for total number of   */
+  71:common/src/tx_thread_performance_system_info_get.c **** /*                                        wait aborts                     */
+  72:common/src/tx_thread_performance_system_info_get.c **** /*    non_idle_returns                  Destination for total number of   */
+  73:common/src/tx_thread_performance_system_info_get.c **** /*                                        times threads return when       */
+  74:common/src/tx_thread_performance_system_info_get.c **** /*                                        another thread is ready         */
+  75:common/src/tx_thread_performance_system_info_get.c **** /*    idle_returns                      Destination for total number of   */
+  76:common/src/tx_thread_performance_system_info_get.c **** /*                                        times threads return when no    */
+  77:common/src/tx_thread_performance_system_info_get.c **** /*                                        other thread is ready           */
+  78:common/src/tx_thread_performance_system_info_get.c **** /*                                                                        */
+  79:common/src/tx_thread_performance_system_info_get.c **** /*  OUTPUT                                                                */
+  80:common/src/tx_thread_performance_system_info_get.c **** /*                                                                        */
+  81:common/src/tx_thread_performance_system_info_get.c **** /*    status                            Completion status                 */
+  82:common/src/tx_thread_performance_system_info_get.c **** /*                                                                        */
+  83:common/src/tx_thread_performance_system_info_get.c **** /*  CALLS                                                                 */
+  84:common/src/tx_thread_performance_system_info_get.c **** /*                                                                        */
+  85:common/src/tx_thread_performance_system_info_get.c **** /*    None                                                                */
+  86:common/src/tx_thread_performance_system_info_get.c **** /*                                                                        */
+ARM GAS  /tmp/ccKYO5v3.s 			page 3
+
+
+  87:common/src/tx_thread_performance_system_info_get.c **** /*  CALLED BY                                                             */
+  88:common/src/tx_thread_performance_system_info_get.c **** /*                                                                        */
+  89:common/src/tx_thread_performance_system_info_get.c **** /*    Application Code                                                    */
+  90:common/src/tx_thread_performance_system_info_get.c **** /*                                                                        */
+  91:common/src/tx_thread_performance_system_info_get.c **** /**************************************************************************/
+  92:common/src/tx_thread_performance_system_info_get.c **** UINT  _tx_thread_performance_system_info_get(ULONG *resumptions, ULONG *suspensions,
+  93:common/src/tx_thread_performance_system_info_get.c ****                 ULONG *solicited_preemptions, ULONG *interrupt_preemptions, ULONG *priority_inversi
+  94:common/src/tx_thread_performance_system_info_get.c ****                 ULONG *time_slices, ULONG *relinquishes, ULONG *timeouts, ULONG *wait_aborts,
+  95:common/src/tx_thread_performance_system_info_get.c ****                 ULONG *non_idle_returns, ULONG *idle_returns)
+  96:common/src/tx_thread_performance_system_info_get.c **** {
+  30              		.loc 1 96 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 28, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+  97:common/src/tx_thread_performance_system_info_get.c **** 
+  98:common/src/tx_thread_performance_system_info_get.c **** #ifdef TX_THREAD_ENABLE_PERFORMANCE_INFO
+  99:common/src/tx_thread_performance_system_info_get.c **** 
+ 100:common/src/tx_thread_performance_system_info_get.c **** TX_INTERRUPT_SAVE_AREA
+ 101:common/src/tx_thread_performance_system_info_get.c **** 
+ 102:common/src/tx_thread_performance_system_info_get.c **** 
+ 103:common/src/tx_thread_performance_system_info_get.c ****     /* Disable interrupts.  */
+ 104:common/src/tx_thread_performance_system_info_get.c ****     TX_DISABLE
+ 105:common/src/tx_thread_performance_system_info_get.c **** 
+ 106:common/src/tx_thread_performance_system_info_get.c ****     /* If trace is enabled, insert this event into the trace buffer.  */
+ 107:common/src/tx_thread_performance_system_info_get.c ****     TX_TRACE_IN_LINE_INSERT(TX_TRACE_THREAD_PERFORMANCE_SYSTEM_INFO_GET, 0, 0, 0, 0, TX_TRACE_THREA
+ 108:common/src/tx_thread_performance_system_info_get.c **** 
+ 109:common/src/tx_thread_performance_system_info_get.c ****     /* Log this kernel call.  */
+ 110:common/src/tx_thread_performance_system_info_get.c ****     TX_EL_THREAD_PERFORMANCE_SYSTEM_INFO_GET_INSERT
+ 111:common/src/tx_thread_performance_system_info_get.c **** 
+ 112:common/src/tx_thread_performance_system_info_get.c ****     /* Retrieve all the pertinent information and return it in the supplied
+ 113:common/src/tx_thread_performance_system_info_get.c ****        destinations.  */
+ 114:common/src/tx_thread_performance_system_info_get.c **** 
+ 115:common/src/tx_thread_performance_system_info_get.c ****     /* Retrieve total number of thread resumptions.  */
+ 116:common/src/tx_thread_performance_system_info_get.c ****     if (resumptions != TX_NULL)
+ 117:common/src/tx_thread_performance_system_info_get.c ****     {
+ 118:common/src/tx_thread_performance_system_info_get.c **** 
+ 119:common/src/tx_thread_performance_system_info_get.c ****         *resumptions =  _tx_thread_performance_resume_count;
+ 120:common/src/tx_thread_performance_system_info_get.c ****     }
+ 121:common/src/tx_thread_performance_system_info_get.c **** 
+ 122:common/src/tx_thread_performance_system_info_get.c ****     /* Retrieve total number of thread suspensions.  */
+ 123:common/src/tx_thread_performance_system_info_get.c ****     if (suspensions != TX_NULL)
+ 124:common/src/tx_thread_performance_system_info_get.c ****     {
+ 125:common/src/tx_thread_performance_system_info_get.c **** 
+ 126:common/src/tx_thread_performance_system_info_get.c ****         *suspensions =  _tx_thread_performance_suspend_count;
+ 127:common/src/tx_thread_performance_system_info_get.c ****     }
+ 128:common/src/tx_thread_performance_system_info_get.c **** 
+ 129:common/src/tx_thread_performance_system_info_get.c ****     /* Retrieve total number of solicited thread preemptions.  */
+ 130:common/src/tx_thread_performance_system_info_get.c ****     if (solicited_preemptions != TX_NULL)
+ 131:common/src/tx_thread_performance_system_info_get.c ****     {
+ 132:common/src/tx_thread_performance_system_info_get.c **** 
+ 133:common/src/tx_thread_performance_system_info_get.c ****         *solicited_preemptions =  _tx_thread_performance_solicited_preemption_count;
+ 134:common/src/tx_thread_performance_system_info_get.c ****     }
+ 135:common/src/tx_thread_performance_system_info_get.c **** 
+ 136:common/src/tx_thread_performance_system_info_get.c ****     /* Retrieve total number of interrupt thread preemptions.  */
+ 137:common/src/tx_thread_performance_system_info_get.c ****     if (interrupt_preemptions != TX_NULL)
+ 138:common/src/tx_thread_performance_system_info_get.c ****     {
+ARM GAS  /tmp/ccKYO5v3.s 			page 4
+
+
+ 139:common/src/tx_thread_performance_system_info_get.c **** 
+ 140:common/src/tx_thread_performance_system_info_get.c ****         *interrupt_preemptions =  _tx_thread_performance_interrupt_preemption_count;
+ 141:common/src/tx_thread_performance_system_info_get.c ****     }
+ 142:common/src/tx_thread_performance_system_info_get.c **** 
+ 143:common/src/tx_thread_performance_system_info_get.c ****     /* Retrieve total number of thread priority inversions.  */
+ 144:common/src/tx_thread_performance_system_info_get.c ****     if (priority_inversions != TX_NULL)
+ 145:common/src/tx_thread_performance_system_info_get.c ****     {
+ 146:common/src/tx_thread_performance_system_info_get.c **** 
+ 147:common/src/tx_thread_performance_system_info_get.c ****         *priority_inversions =  _tx_thread_performance_priority_inversion_count;
+ 148:common/src/tx_thread_performance_system_info_get.c ****     }
+ 149:common/src/tx_thread_performance_system_info_get.c **** 
+ 150:common/src/tx_thread_performance_system_info_get.c ****     /* Retrieve total number of thread time-slices.  */
+ 151:common/src/tx_thread_performance_system_info_get.c ****     if (time_slices != TX_NULL)
+ 152:common/src/tx_thread_performance_system_info_get.c ****     {
+ 153:common/src/tx_thread_performance_system_info_get.c **** 
+ 154:common/src/tx_thread_performance_system_info_get.c ****         *time_slices =  _tx_thread_performance_time_slice_count;
+ 155:common/src/tx_thread_performance_system_info_get.c ****     }
+ 156:common/src/tx_thread_performance_system_info_get.c **** 
+ 157:common/src/tx_thread_performance_system_info_get.c ****     /* Retrieve total number of thread relinquishes.  */
+ 158:common/src/tx_thread_performance_system_info_get.c ****     if (relinquishes != TX_NULL)
+ 159:common/src/tx_thread_performance_system_info_get.c ****     {
+ 160:common/src/tx_thread_performance_system_info_get.c **** 
+ 161:common/src/tx_thread_performance_system_info_get.c ****         *relinquishes =  _tx_thread_performance_relinquish_count;
+ 162:common/src/tx_thread_performance_system_info_get.c ****     }
+ 163:common/src/tx_thread_performance_system_info_get.c **** 
+ 164:common/src/tx_thread_performance_system_info_get.c ****     /* Retrieve total number of thread timeouts.  */
+ 165:common/src/tx_thread_performance_system_info_get.c ****     if (timeouts != TX_NULL)
+ 166:common/src/tx_thread_performance_system_info_get.c ****     {
+ 167:common/src/tx_thread_performance_system_info_get.c **** 
+ 168:common/src/tx_thread_performance_system_info_get.c ****         *timeouts =  _tx_thread_performance_timeout_count;
+ 169:common/src/tx_thread_performance_system_info_get.c ****     }
+ 170:common/src/tx_thread_performance_system_info_get.c **** 
+ 171:common/src/tx_thread_performance_system_info_get.c ****     /* Retrieve total number of thread wait aborts.  */
+ 172:common/src/tx_thread_performance_system_info_get.c ****     if (wait_aborts != TX_NULL)
+ 173:common/src/tx_thread_performance_system_info_get.c ****     {
+ 174:common/src/tx_thread_performance_system_info_get.c **** 
+ 175:common/src/tx_thread_performance_system_info_get.c ****         *wait_aborts =  _tx_thread_performance_wait_abort_count;
+ 176:common/src/tx_thread_performance_system_info_get.c ****     }
+ 177:common/src/tx_thread_performance_system_info_get.c **** 
+ 178:common/src/tx_thread_performance_system_info_get.c ****     /* Retrieve total number of thread non-idle system returns.  */
+ 179:common/src/tx_thread_performance_system_info_get.c ****     if (non_idle_returns != TX_NULL)
+ 180:common/src/tx_thread_performance_system_info_get.c ****     {
+ 181:common/src/tx_thread_performance_system_info_get.c **** 
+ 182:common/src/tx_thread_performance_system_info_get.c ****         *non_idle_returns =  _tx_thread_performance_non_idle_return_count;
+ 183:common/src/tx_thread_performance_system_info_get.c ****     }
+ 184:common/src/tx_thread_performance_system_info_get.c **** 
+ 185:common/src/tx_thread_performance_system_info_get.c ****     /* Retrieve total number of thread idle system returns.  */
+ 186:common/src/tx_thread_performance_system_info_get.c ****     if (idle_returns != TX_NULL)
+ 187:common/src/tx_thread_performance_system_info_get.c ****     {
+ 188:common/src/tx_thread_performance_system_info_get.c **** 
+ 189:common/src/tx_thread_performance_system_info_get.c ****         *idle_returns =  _tx_thread_performance_idle_return_count;
+ 190:common/src/tx_thread_performance_system_info_get.c ****     }
+ 191:common/src/tx_thread_performance_system_info_get.c **** 
+ 192:common/src/tx_thread_performance_system_info_get.c ****     /* Restore interrupts.  */
+ 193:common/src/tx_thread_performance_system_info_get.c ****     TX_RESTORE
+ 194:common/src/tx_thread_performance_system_info_get.c **** 
+ 195:common/src/tx_thread_performance_system_info_get.c ****     /* Return completion status.  */
+ARM GAS  /tmp/ccKYO5v3.s 			page 5
+
+
+ 196:common/src/tx_thread_performance_system_info_get.c ****     return(TX_SUCCESS);
+ 197:common/src/tx_thread_performance_system_info_get.c **** 
+ 198:common/src/tx_thread_performance_system_info_get.c **** #else
+ 199:common/src/tx_thread_performance_system_info_get.c **** 
+ 200:common/src/tx_thread_performance_system_info_get.c **** UINT        status;
+  35              		.loc 1 200 1 view .LVU1
+ 201:common/src/tx_thread_performance_system_info_get.c **** 
+ 202:common/src/tx_thread_performance_system_info_get.c **** 
+ 203:common/src/tx_thread_performance_system_info_get.c ****     /* Access input arguments just for the sake of lint, MISRA, etc.  */
+ 204:common/src/tx_thread_performance_system_info_get.c ****     if (resumptions != TX_NULL)
+  36              		.loc 1 204 5 view .LVU2
+ 205:common/src/tx_thread_performance_system_info_get.c ****     {
+ 206:common/src/tx_thread_performance_system_info_get.c **** 
+ 207:common/src/tx_thread_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 208:common/src/tx_thread_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 209:common/src/tx_thread_performance_system_info_get.c ****     }
+ 210:common/src/tx_thread_performance_system_info_get.c ****     else if (suspensions != TX_NULL)
+  37              		.loc 1 210 10 view .LVU3
+ 211:common/src/tx_thread_performance_system_info_get.c ****     {
+ 212:common/src/tx_thread_performance_system_info_get.c **** 
+ 213:common/src/tx_thread_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 214:common/src/tx_thread_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 215:common/src/tx_thread_performance_system_info_get.c ****     }
+ 216:common/src/tx_thread_performance_system_info_get.c ****     else if (solicited_preemptions != TX_NULL)
+  38              		.loc 1 216 10 view .LVU4
+ 217:common/src/tx_thread_performance_system_info_get.c ****     {
+ 218:common/src/tx_thread_performance_system_info_get.c **** 
+ 219:common/src/tx_thread_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 220:common/src/tx_thread_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 221:common/src/tx_thread_performance_system_info_get.c ****     }
+ 222:common/src/tx_thread_performance_system_info_get.c ****     else if (interrupt_preemptions != TX_NULL)
+  39              		.loc 1 222 10 view .LVU5
+ 223:common/src/tx_thread_performance_system_info_get.c ****     {
+ 224:common/src/tx_thread_performance_system_info_get.c **** 
+ 225:common/src/tx_thread_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 226:common/src/tx_thread_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 227:common/src/tx_thread_performance_system_info_get.c ****     }
+ 228:common/src/tx_thread_performance_system_info_get.c ****     else if (priority_inversions != TX_NULL)
+  40              		.loc 1 228 10 view .LVU6
+ 229:common/src/tx_thread_performance_system_info_get.c ****     {
+ 230:common/src/tx_thread_performance_system_info_get.c **** 
+ 231:common/src/tx_thread_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 232:common/src/tx_thread_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 233:common/src/tx_thread_performance_system_info_get.c ****     }
+ 234:common/src/tx_thread_performance_system_info_get.c ****     else if (time_slices != TX_NULL)
+  41              		.loc 1 234 10 view .LVU7
+ 235:common/src/tx_thread_performance_system_info_get.c ****     {
+ 236:common/src/tx_thread_performance_system_info_get.c **** 
+ 237:common/src/tx_thread_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 238:common/src/tx_thread_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 239:common/src/tx_thread_performance_system_info_get.c ****     }
+ 240:common/src/tx_thread_performance_system_info_get.c ****     else if (relinquishes != TX_NULL)
+  42              		.loc 1 240 10 view .LVU8
+ 241:common/src/tx_thread_performance_system_info_get.c ****     {
+ 242:common/src/tx_thread_performance_system_info_get.c **** 
+ 243:common/src/tx_thread_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 244:common/src/tx_thread_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ARM GAS  /tmp/ccKYO5v3.s 			page 6
+
+
+ 245:common/src/tx_thread_performance_system_info_get.c ****     }
+ 246:common/src/tx_thread_performance_system_info_get.c ****     else if (timeouts != TX_NULL)
+  43              		.loc 1 246 10 view .LVU9
+ 247:common/src/tx_thread_performance_system_info_get.c ****     {
+ 248:common/src/tx_thread_performance_system_info_get.c **** 
+ 249:common/src/tx_thread_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 250:common/src/tx_thread_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 251:common/src/tx_thread_performance_system_info_get.c ****     }
+ 252:common/src/tx_thread_performance_system_info_get.c ****     else if (wait_aborts != TX_NULL)
+  44              		.loc 1 252 10 view .LVU10
+ 253:common/src/tx_thread_performance_system_info_get.c ****     {
+ 254:common/src/tx_thread_performance_system_info_get.c **** 
+ 255:common/src/tx_thread_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 256:common/src/tx_thread_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 257:common/src/tx_thread_performance_system_info_get.c ****     }
+ 258:common/src/tx_thread_performance_system_info_get.c ****     else if (non_idle_returns != TX_NULL)
+  45              		.loc 1 258 10 view .LVU11
+ 259:common/src/tx_thread_performance_system_info_get.c ****     {
+ 260:common/src/tx_thread_performance_system_info_get.c **** 
+ 261:common/src/tx_thread_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 262:common/src/tx_thread_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 263:common/src/tx_thread_performance_system_info_get.c ****     }
+ 264:common/src/tx_thread_performance_system_info_get.c ****     else if (idle_returns != TX_NULL)
+  46              		.loc 1 264 10 view .LVU12
+ 265:common/src/tx_thread_performance_system_info_get.c ****     {
+ 266:common/src/tx_thread_performance_system_info_get.c **** 
+ 267:common/src/tx_thread_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 268:common/src/tx_thread_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+ 269:common/src/tx_thread_performance_system_info_get.c ****     }
+ 270:common/src/tx_thread_performance_system_info_get.c ****     else
+ 271:common/src/tx_thread_performance_system_info_get.c ****     {
+ 272:common/src/tx_thread_performance_system_info_get.c **** 
+ 273:common/src/tx_thread_performance_system_info_get.c ****         /* Not enabled, return error.  */
+ 274:common/src/tx_thread_performance_system_info_get.c ****         status =  TX_FEATURE_NOT_ENABLED;
+  47              		.loc 1 274 9 view .LVU13
+ 275:common/src/tx_thread_performance_system_info_get.c ****     }
+ 276:common/src/tx_thread_performance_system_info_get.c **** 
+ 277:common/src/tx_thread_performance_system_info_get.c ****     /* Return completion status.  */
+ 278:common/src/tx_thread_performance_system_info_get.c ****     return(status);
+  48              		.loc 1 278 5 view .LVU14
+ 279:common/src/tx_thread_performance_system_info_get.c **** #endif
+ 280:common/src/tx_thread_performance_system_info_get.c **** }
+  49              		.loc 1 280 1 is_stmt 0 view .LVU15
+  50 0000 FF20     		movs	r0, #255
+  51              	.LVL1:
+  52              		.loc 1 280 1 view .LVU16
+  53 0002 7047     		bx	lr
+  54              		.cfi_endproc
+  55              	.LFE8:
+  57              		.text
+  58              	.Letext0:
+  59              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+ARM GAS  /tmp/ccKYO5v3.s 			page 7
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tx_thread_performance_system_info_get.c
+     /tmp/ccKYO5v3.s:21     .text._tx_thread_performance_system_info_get:00000000 $t
+     /tmp/ccKYO5v3.s:27     .text._tx_thread_performance_system_info_get:00000000 _tx_thread_performance_system_info_get
+
+NO UNDEFINED SYMBOLS

@@ -1,0 +1,259 @@
+ARM GAS  /tmp/cc6iUwQr.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"txe_block_release.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/txe_block_release.c"
+  20              		.section	.text._txe_block_release,"ax",%progbits
+  21              		.align	1
+  22              		.global	_txe_block_release
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_txe_block_release:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/txe_block_release.c **** /***************************************************************************
+   2:common/src/txe_block_release.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/txe_block_release.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/txe_block_release.c ****  *
+   5:common/src/txe_block_release.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/txe_block_release.c ****  * terms of the MIT License which is available at
+   7:common/src/txe_block_release.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/txe_block_release.c ****  *
+   9:common/src/txe_block_release.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/txe_block_release.c ****  **************************************************************************/
+  11:common/src/txe_block_release.c **** 
+  12:common/src/txe_block_release.c **** 
+  13:common/src/txe_block_release.c **** /**************************************************************************/
+  14:common/src/txe_block_release.c **** /**************************************************************************/
+  15:common/src/txe_block_release.c **** /**                                                                       */
+  16:common/src/txe_block_release.c **** /** ThreadX Component                                                     */
+  17:common/src/txe_block_release.c **** /**                                                                       */
+  18:common/src/txe_block_release.c **** /**   Block Pool                                                          */
+  19:common/src/txe_block_release.c **** /**                                                                       */
+  20:common/src/txe_block_release.c **** /**************************************************************************/
+  21:common/src/txe_block_release.c **** /**************************************************************************/
+  22:common/src/txe_block_release.c **** 
+  23:common/src/txe_block_release.c **** #define TX_SOURCE_CODE
+  24:common/src/txe_block_release.c **** 
+  25:common/src/txe_block_release.c **** 
+  26:common/src/txe_block_release.c **** /* Include necessary system files.  */
+  27:common/src/txe_block_release.c **** 
+  28:common/src/txe_block_release.c **** #include "tx_api.h"
+  29:common/src/txe_block_release.c **** #include "tx_block_pool.h"
+ARM GAS  /tmp/cc6iUwQr.s 			page 2
+
+
+  30:common/src/txe_block_release.c **** 
+  31:common/src/txe_block_release.c **** 
+  32:common/src/txe_block_release.c **** /**************************************************************************/
+  33:common/src/txe_block_release.c **** /*                                                                        */
+  34:common/src/txe_block_release.c **** /*  FUNCTION                                               RELEASE        */
+  35:common/src/txe_block_release.c **** /*                                                                        */
+  36:common/src/txe_block_release.c **** /*    _txe_block_release                                  PORTABLE C      */
+  37:common/src/txe_block_release.c **** /*                                                           6.1          */
+  38:common/src/txe_block_release.c **** /*  AUTHOR                                                                */
+  39:common/src/txe_block_release.c **** /*                                                                        */
+  40:common/src/txe_block_release.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  41:common/src/txe_block_release.c **** /*                                                                        */
+  42:common/src/txe_block_release.c **** /*  DESCRIPTION                                                           */
+  43:common/src/txe_block_release.c **** /*                                                                        */
+  44:common/src/txe_block_release.c **** /*    This function checks for errors in the block release function call. */
+  45:common/src/txe_block_release.c **** /*                                                                        */
+  46:common/src/txe_block_release.c **** /*  INPUT                                                                 */
+  47:common/src/txe_block_release.c **** /*                                                                        */
+  48:common/src/txe_block_release.c **** /*    block_ptr                         Pointer to memory block           */
+  49:common/src/txe_block_release.c **** /*                                                                        */
+  50:common/src/txe_block_release.c **** /*  OUTPUT                                                                */
+  51:common/src/txe_block_release.c **** /*                                                                        */
+  52:common/src/txe_block_release.c **** /*    TX_PTR_ERROR                      Invalid memory block pointer      */
+  53:common/src/txe_block_release.c **** /*    status                            Actual completion status          */
+  54:common/src/txe_block_release.c **** /*                                                                        */
+  55:common/src/txe_block_release.c **** /*  CALLS                                                                 */
+  56:common/src/txe_block_release.c **** /*                                                                        */
+  57:common/src/txe_block_release.c **** /*    _tx_block_release                 Actual block release function     */
+  58:common/src/txe_block_release.c **** /*                                                                        */
+  59:common/src/txe_block_release.c **** /*  CALLED BY                                                             */
+  60:common/src/txe_block_release.c **** /*                                                                        */
+  61:common/src/txe_block_release.c **** /*    Application Code                                                    */
+  62:common/src/txe_block_release.c **** /*                                                                        */
+  63:common/src/txe_block_release.c **** /**************************************************************************/
+  64:common/src/txe_block_release.c **** UINT  _txe_block_release(VOID *block_ptr)
+  65:common/src/txe_block_release.c **** {
+  30              		.loc 1 65 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  66:common/src/txe_block_release.c **** 
+  67:common/src/txe_block_release.c **** UINT                status;
+  34              		.loc 1 67 1 view .LVU1
+  68:common/src/txe_block_release.c **** TX_BLOCK_POOL       *pool_ptr;
+  35              		.loc 1 68 1 view .LVU2
+  69:common/src/txe_block_release.c **** UCHAR               **indirect_ptr;
+  36              		.loc 1 69 1 view .LVU3
+  70:common/src/txe_block_release.c **** UCHAR               *work_ptr;
+  37              		.loc 1 70 1 view .LVU4
+  71:common/src/txe_block_release.c **** 
+  72:common/src/txe_block_release.c **** 
+  73:common/src/txe_block_release.c ****     /* First check the supplied pointer.  */
+  74:common/src/txe_block_release.c ****     if (block_ptr == TX_NULL)
+  38              		.loc 1 74 5 view .LVU5
+  39              		.loc 1 74 8 is_stmt 0 view .LVU6
+  40 0000 60B1     		cbz	r0, .L3
+  65:common/src/txe_block_release.c **** 
+ARM GAS  /tmp/cc6iUwQr.s 			page 3
+
+
+  41              		.loc 1 65 1 view .LVU7
+  42 0002 08B5     		push	{r3, lr}
+  43              		.cfi_def_cfa_offset 8
+  44              		.cfi_offset 3, -8
+  45              		.cfi_offset 14, -4
+  75:common/src/txe_block_release.c ****     {
+  76:common/src/txe_block_release.c **** 
+  77:common/src/txe_block_release.c ****         /* The block pointer is invalid, return appropriate status.  */
+  78:common/src/txe_block_release.c ****         status =  TX_PTR_ERROR;
+  79:common/src/txe_block_release.c ****     }
+  80:common/src/txe_block_release.c ****     else
+  81:common/src/txe_block_release.c ****     {
+  82:common/src/txe_block_release.c **** 
+  83:common/src/txe_block_release.c ****         /* Pickup the pool pointer which is just previous to the starting
+  84:common/src/txe_block_release.c ****            address of block that the caller sees.  */
+  85:common/src/txe_block_release.c ****         work_ptr =      TX_VOID_TO_UCHAR_POINTER_CONVERT(block_ptr);
+  46              		.loc 1 85 9 is_stmt 1 view .LVU8
+  47              	.LVL1:
+  86:common/src/txe_block_release.c ****         work_ptr =      TX_UCHAR_POINTER_SUB(work_ptr, (sizeof(UCHAR *)));
+  48              		.loc 1 86 9 view .LVU9
+  87:common/src/txe_block_release.c ****         indirect_ptr =  TX_UCHAR_TO_INDIRECT_UCHAR_POINTER_CONVERT(work_ptr);
+  49              		.loc 1 87 9 view .LVU10
+  88:common/src/txe_block_release.c ****         work_ptr =      *indirect_ptr;
+  50              		.loc 1 88 9 view .LVU11
+  51              		.loc 1 88 18 is_stmt 0 view .LVU12
+  52 0004 50F8043C 		ldr	r3, [r0, #-4]
+  53              	.LVL2:
+  89:common/src/txe_block_release.c ****         pool_ptr =      TX_UCHAR_TO_BLOCK_POOL_POINTER_CONVERT(work_ptr);
+  54              		.loc 1 89 9 is_stmt 1 view .LVU13
+  90:common/src/txe_block_release.c **** 
+  91:common/src/txe_block_release.c ****         /* Check for an invalid pool pointer.  */
+  92:common/src/txe_block_release.c ****         if (pool_ptr == TX_NULL)
+  55              		.loc 1 92 9 view .LVU14
+  56              		.loc 1 92 12 is_stmt 0 view .LVU15
+  57 0008 53B1     		cbz	r3, .L4
+  93:common/src/txe_block_release.c ****         {
+  94:common/src/txe_block_release.c **** 
+  95:common/src/txe_block_release.c ****             /* Pool pointer is invalid, return appropriate error code.  */
+  96:common/src/txe_block_release.c ****             status =  TX_PTR_ERROR;
+  97:common/src/txe_block_release.c ****         }
+  98:common/src/txe_block_release.c **** 
+  99:common/src/txe_block_release.c ****         /* Now check for invalid pool ID.  */
+ 100:common/src/txe_block_release.c ****         else if  (pool_ptr -> tx_block_pool_id != TX_BLOCK_POOL_ID)
+  58              		.loc 1 100 14 is_stmt 1 view .LVU16
+  59              		.loc 1 100 28 is_stmt 0 view .LVU17
+  60 000a 1968     		ldr	r1, [r3]
+  61              		.loc 1 100 18 view .LVU18
+  62 000c 054B     		ldr	r3, .L11
+  63              	.LVL3:
+  64              		.loc 1 100 18 view .LVU19
+  65 000e 9942     		cmp	r1, r3
+  66 0010 01D0     		beq	.L10
+ 101:common/src/txe_block_release.c ****         {
+ 102:common/src/txe_block_release.c **** 
+ 103:common/src/txe_block_release.c ****             /* Pool pointer is invalid, return appropriate error code.  */
+ 104:common/src/txe_block_release.c ****             status =  TX_PTR_ERROR;
+  67              		.loc 1 104 20 view .LVU20
+ARM GAS  /tmp/cc6iUwQr.s 			page 4
+
+
+  68 0012 0320     		movs	r0, #3
+  69              	.LVL4:
+ 105:common/src/txe_block_release.c ****         }
+ 106:common/src/txe_block_release.c ****         else
+ 107:common/src/txe_block_release.c ****         {
+ 108:common/src/txe_block_release.c **** 
+ 109:common/src/txe_block_release.c ****             /* Call actual block release function.  */
+ 110:common/src/txe_block_release.c ****             status =  _tx_block_release(block_ptr);
+ 111:common/src/txe_block_release.c ****         }
+ 112:common/src/txe_block_release.c ****     }
+ 113:common/src/txe_block_release.c **** 
+ 114:common/src/txe_block_release.c ****     /* Return completion status.  */
+ 115:common/src/txe_block_release.c ****     return(status);
+  70              		.loc 1 115 5 is_stmt 1 view .LVU21
+  71              	.L1:
+ 116:common/src/txe_block_release.c **** }
+  72              		.loc 1 116 1 is_stmt 0 view .LVU22
+  73 0014 08BD     		pop	{r3, pc}
+  74              	.LVL5:
+  75              	.L10:
+ 110:common/src/txe_block_release.c ****         }
+  76              		.loc 1 110 13 is_stmt 1 view .LVU23
+ 110:common/src/txe_block_release.c ****         }
+  77              		.loc 1 110 23 is_stmt 0 view .LVU24
+  78 0016 FFF7FEFF 		bl	_tx_block_release
+  79              	.LVL6:
+ 110:common/src/txe_block_release.c ****         }
+  80              		.loc 1 110 23 view .LVU25
+  81 001a FBE7     		b	.L1
+  82              	.LVL7:
+  83              	.L3:
+  84              		.cfi_def_cfa_offset 0
+  85              		.cfi_restore 3
+  86              		.cfi_restore 14
+  78:common/src/txe_block_release.c ****     }
+  87              		.loc 1 78 16 view .LVU26
+  88 001c 0320     		movs	r0, #3
+  89              	.LVL8:
+  90              		.loc 1 116 1 view .LVU27
+  91 001e 7047     		bx	lr
+  92              	.LVL9:
+  93              	.L4:
+  94              		.cfi_def_cfa_offset 8
+  95              		.cfi_offset 3, -8
+  96              		.cfi_offset 14, -4
+  96:common/src/txe_block_release.c ****         }
+  97              		.loc 1 96 20 view .LVU28
+  98 0020 0320     		movs	r0, #3
+  99              	.LVL10:
+  96:common/src/txe_block_release.c ****         }
+ 100              		.loc 1 96 20 view .LVU29
+ 101 0022 F7E7     		b	.L1
+ 102              	.L12:
+ 103              		.align	2
+ 104              	.L11:
+ 105 0024 434F4C42 		.word	1112297283
+ 106              		.cfi_endproc
+ARM GAS  /tmp/cc6iUwQr.s 			page 5
+
+
+ 107              	.LFE8:
+ 109              		.text
+ 110              	.Letext0:
+ 111              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+ 112              		.file 3 "common/inc/tx_api.h"
+ARM GAS  /tmp/cc6iUwQr.s 			page 6
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 txe_block_release.c
+     /tmp/cc6iUwQr.s:21     .text._txe_block_release:00000000 $t
+     /tmp/cc6iUwQr.s:27     .text._txe_block_release:00000000 _txe_block_release
+     /tmp/cc6iUwQr.s:105    .text._txe_block_release:00000024 $d
+
+UNDEFINED SYMBOLS
+_tx_block_release

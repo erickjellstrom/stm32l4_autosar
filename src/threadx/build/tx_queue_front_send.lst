@@ -1,0 +1,1710 @@
+ARM GAS  /tmp/ccLxM405.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tx_queue_front_send.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/src/tx_queue_front_send.c"
+  20              		.section	.text._tx_queue_front_send,"ax",%progbits
+  21              		.align	1
+  22              		.global	_tx_queue_front_send
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_tx_queue_front_send:
+  28              	.LVL0:
+  29              	.LFB8:
+   1:common/src/tx_queue_front_send.c **** /***************************************************************************
+   2:common/src/tx_queue_front_send.c ****  * Copyright (c) 2024 Microsoft Corporation
+   3:common/src/tx_queue_front_send.c ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:common/src/tx_queue_front_send.c ****  *
+   5:common/src/tx_queue_front_send.c ****  * This program and the accompanying materials are made available under the
+   6:common/src/tx_queue_front_send.c ****  * terms of the MIT License which is available at
+   7:common/src/tx_queue_front_send.c ****  * https://opensource.org/licenses/MIT.
+   8:common/src/tx_queue_front_send.c ****  *
+   9:common/src/tx_queue_front_send.c ****  * SPDX-License-Identifier: MIT
+  10:common/src/tx_queue_front_send.c ****  **************************************************************************/
+  11:common/src/tx_queue_front_send.c **** 
+  12:common/src/tx_queue_front_send.c **** 
+  13:common/src/tx_queue_front_send.c **** /**************************************************************************/
+  14:common/src/tx_queue_front_send.c **** /**************************************************************************/
+  15:common/src/tx_queue_front_send.c **** /**                                                                       */
+  16:common/src/tx_queue_front_send.c **** /** ThreadX Component                                                     */
+  17:common/src/tx_queue_front_send.c **** /**                                                                       */
+  18:common/src/tx_queue_front_send.c **** /**   Queue                                                               */
+  19:common/src/tx_queue_front_send.c **** /**                                                                       */
+  20:common/src/tx_queue_front_send.c **** /**************************************************************************/
+  21:common/src/tx_queue_front_send.c **** /**************************************************************************/
+  22:common/src/tx_queue_front_send.c **** 
+  23:common/src/tx_queue_front_send.c **** #define TX_SOURCE_CODE
+  24:common/src/tx_queue_front_send.c **** 
+  25:common/src/tx_queue_front_send.c **** 
+  26:common/src/tx_queue_front_send.c **** /* Include necessary system files.  */
+  27:common/src/tx_queue_front_send.c **** 
+  28:common/src/tx_queue_front_send.c **** #include "tx_api.h"
+  29:common/src/tx_queue_front_send.c **** #include "tx_trace.h"
+ARM GAS  /tmp/ccLxM405.s 			page 2
+
+
+  30:common/src/tx_queue_front_send.c **** #include "tx_thread.h"
+  31:common/src/tx_queue_front_send.c **** #include "tx_queue.h"
+  32:common/src/tx_queue_front_send.c **** 
+  33:common/src/tx_queue_front_send.c **** 
+  34:common/src/tx_queue_front_send.c **** /**************************************************************************/
+  35:common/src/tx_queue_front_send.c **** /*                                                                        */
+  36:common/src/tx_queue_front_send.c **** /*  FUNCTION                                               RELEASE        */
+  37:common/src/tx_queue_front_send.c **** /*                                                                        */
+  38:common/src/tx_queue_front_send.c **** /*    _tx_queue_front_send                                PORTABLE C      */
+  39:common/src/tx_queue_front_send.c **** /*                                                           6.1          */
+  40:common/src/tx_queue_front_send.c **** /*  AUTHOR                                                                */
+  41:common/src/tx_queue_front_send.c **** /*                                                                        */
+  42:common/src/tx_queue_front_send.c **** /*    William E. Lamie, Microsoft Corporation                             */
+  43:common/src/tx_queue_front_send.c **** /*                                                                        */
+  44:common/src/tx_queue_front_send.c **** /*  DESCRIPTION                                                           */
+  45:common/src/tx_queue_front_send.c **** /*                                                                        */
+  46:common/src/tx_queue_front_send.c **** /*    This function places a message at the front of the specified queue. */
+  47:common/src/tx_queue_front_send.c **** /*    If there is no room in the queue, this function returns the         */
+  48:common/src/tx_queue_front_send.c **** /*    queue full status.                                                  */
+  49:common/src/tx_queue_front_send.c **** /*                                                                        */
+  50:common/src/tx_queue_front_send.c **** /*  INPUT                                                                 */
+  51:common/src/tx_queue_front_send.c **** /*                                                                        */
+  52:common/src/tx_queue_front_send.c **** /*    queue_ptr                         Pointer to queue control block    */
+  53:common/src/tx_queue_front_send.c **** /*    source_ptr                        Pointer to message source         */
+  54:common/src/tx_queue_front_send.c **** /*    wait_option                       Suspension option                 */
+  55:common/src/tx_queue_front_send.c **** /*                                                                        */
+  56:common/src/tx_queue_front_send.c **** /*  OUTPUT                                                                */
+  57:common/src/tx_queue_front_send.c **** /*                                                                        */
+  58:common/src/tx_queue_front_send.c **** /*    status                            Completion status                 */
+  59:common/src/tx_queue_front_send.c **** /*                                                                        */
+  60:common/src/tx_queue_front_send.c **** /*  CALLS                                                                 */
+  61:common/src/tx_queue_front_send.c **** /*                                                                        */
+  62:common/src/tx_queue_front_send.c **** /*    _tx_thread_system_resume          Resume thread routine             */
+  63:common/src/tx_queue_front_send.c **** /*    _tx_thread_system_ni_resume       Non-interruptable resume thread   */
+  64:common/src/tx_queue_front_send.c **** /*    _tx_thread_system_suspend         Suspend thread routine            */
+  65:common/src/tx_queue_front_send.c **** /*    _tx_thread_system_ni_suspend      Non-interruptable suspend thread  */
+  66:common/src/tx_queue_front_send.c **** /*                                                                        */
+  67:common/src/tx_queue_front_send.c **** /*  CALLED BY                                                             */
+  68:common/src/tx_queue_front_send.c **** /*                                                                        */
+  69:common/src/tx_queue_front_send.c **** /*    Application Code                                                    */
+  70:common/src/tx_queue_front_send.c **** /*                                                                        */
+  71:common/src/tx_queue_front_send.c **** /**************************************************************************/
+  72:common/src/tx_queue_front_send.c **** UINT  _tx_queue_front_send(TX_QUEUE *queue_ptr, VOID *source_ptr, ULONG wait_option)
+  73:common/src/tx_queue_front_send.c **** {
+  30              		.loc 1 73 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		.loc 1 73 1 is_stmt 0 view .LVU1
+  35 0000 70B5     		push	{r4, r5, r6, lr}
+  36              		.cfi_def_cfa_offset 16
+  37              		.cfi_offset 4, -16
+  38              		.cfi_offset 5, -12
+  39              		.cfi_offset 6, -8
+  40              		.cfi_offset 14, -4
+  41 0002 0446     		mov	r4, r0
+  74:common/src/tx_queue_front_send.c **** 
+ARM GAS  /tmp/ccLxM405.s 			page 3
+
+
+  75:common/src/tx_queue_front_send.c **** TX_INTERRUPT_SAVE_AREA
+  42              		.loc 1 75 1 is_stmt 1 view .LVU2
+  76:common/src/tx_queue_front_send.c **** 
+  77:common/src/tx_queue_front_send.c **** TX_THREAD       *thread_ptr;
+  43              		.loc 1 77 1 view .LVU3
+  78:common/src/tx_queue_front_send.c **** ULONG           *source;
+  44              		.loc 1 78 1 view .LVU4
+  79:common/src/tx_queue_front_send.c **** ULONG           *destination;
+  45              		.loc 1 79 1 view .LVU5
+  80:common/src/tx_queue_front_send.c **** UINT            size;
+  46              		.loc 1 80 1 view .LVU6
+  81:common/src/tx_queue_front_send.c **** UINT            suspended_count;
+  47              		.loc 1 81 1 view .LVU7
+  82:common/src/tx_queue_front_send.c **** TX_THREAD       *next_thread;
+  48              		.loc 1 82 1 view .LVU8
+  83:common/src/tx_queue_front_send.c **** TX_THREAD       *previous_thread;
+  49              		.loc 1 83 1 view .LVU9
+  84:common/src/tx_queue_front_send.c **** UINT            status;
+  50              		.loc 1 84 1 view .LVU10
+  85:common/src/tx_queue_front_send.c **** #ifndef TX_DISABLE_NOTIFY_CALLBACKS
+  86:common/src/tx_queue_front_send.c **** VOID            (*queue_send_notify)(struct TX_QUEUE_STRUCT *notify_queue_ptr);
+  51              		.loc 1 86 1 view .LVU11
+  87:common/src/tx_queue_front_send.c **** #endif
+  88:common/src/tx_queue_front_send.c **** 
+  89:common/src/tx_queue_front_send.c **** 
+  90:common/src/tx_queue_front_send.c ****     /* Default the status to TX_SUCCESS.  */
+  91:common/src/tx_queue_front_send.c ****     status =  TX_SUCCESS;
+  52              		.loc 1 91 5 view .LVU12
+  53              	.LVL1:
+  92:common/src/tx_queue_front_send.c **** 
+  93:common/src/tx_queue_front_send.c ****     /* Disable interrupts to place message in the queue.  */
+  94:common/src/tx_queue_front_send.c ****     TX_DISABLE
+  54              		.loc 1 94 5 view .LVU13
+  55              	.LBB18:
+  56              	.LBI18:
+  57              		.file 2 "ports/cortex_m4/gnu/inc/tx_port.h"
+   1:ports/cortex_m4/gnu/inc/tx_port.h **** /***************************************************************************
+   2:ports/cortex_m4/gnu/inc/tx_port.h ****  * Copyright (c) 2024 Microsoft Corporation
+   3:ports/cortex_m4/gnu/inc/tx_port.h ****  * Copyright (c) 2026-present Eclipse ThreadX contributors
+   4:ports/cortex_m4/gnu/inc/tx_port.h ****  *
+   5:ports/cortex_m4/gnu/inc/tx_port.h ****  * This program and the accompanying materials are made available under the
+   6:ports/cortex_m4/gnu/inc/tx_port.h ****  * terms of the MIT License which is available at
+   7:ports/cortex_m4/gnu/inc/tx_port.h ****  * https://opensource.org/licenses/MIT.
+   8:ports/cortex_m4/gnu/inc/tx_port.h ****  *
+   9:ports/cortex_m4/gnu/inc/tx_port.h ****  * SPDX-License-Identifier: MIT
+  10:ports/cortex_m4/gnu/inc/tx_port.h ****  **************************************************************************/
+  11:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  12:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  13:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  14:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  15:ports/cortex_m4/gnu/inc/tx_port.h **** /**                                                                       */
+  16:ports/cortex_m4/gnu/inc/tx_port.h **** /** ThreadX Component                                                     */
+  17:ports/cortex_m4/gnu/inc/tx_port.h **** /**                                                                       */
+  18:ports/cortex_m4/gnu/inc/tx_port.h **** /**   Port Specific                                                       */
+  19:ports/cortex_m4/gnu/inc/tx_port.h **** /**                                                                       */
+  20:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  21:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+ARM GAS  /tmp/ccLxM405.s 			page 4
+
+
+  22:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  23:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  24:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  25:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  26:ports/cortex_m4/gnu/inc/tx_port.h **** /*  PORT SPECIFIC C INFORMATION                            RELEASE        */
+  27:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  28:ports/cortex_m4/gnu/inc/tx_port.h **** /*    tx_port.h                                         Cortex-M4/GNU     */
+  29:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                           6.1.12       */
+  30:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  31:ports/cortex_m4/gnu/inc/tx_port.h **** /*  AUTHOR                                                                */
+  32:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  33:ports/cortex_m4/gnu/inc/tx_port.h **** /*    Scott Larson, Microsoft Corporation                                 */
+  34:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  35:ports/cortex_m4/gnu/inc/tx_port.h **** /*  DESCRIPTION                                                           */
+  36:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  37:ports/cortex_m4/gnu/inc/tx_port.h **** /*    This file contains data type definitions that make the ThreadX      */
+  38:ports/cortex_m4/gnu/inc/tx_port.h **** /*    real-time kernel function identically on a variety of different     */
+  39:ports/cortex_m4/gnu/inc/tx_port.h **** /*    processor architectures.  For example, the size or number of bits   */
+  40:ports/cortex_m4/gnu/inc/tx_port.h **** /*    in an "int" data type vary between microprocessor architectures and */
+  41:ports/cortex_m4/gnu/inc/tx_port.h **** /*    even C compilers for the same microprocessor.  ThreadX does not     */
+  42:ports/cortex_m4/gnu/inc/tx_port.h **** /*    directly use native C data types.  Instead, ThreadX creates its     */
+  43:ports/cortex_m4/gnu/inc/tx_port.h **** /*    own special types that can be mapped to actual data types by this   */
+  44:ports/cortex_m4/gnu/inc/tx_port.h **** /*    file to guarantee consistency in the interface and functionality.   */
+  45:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  46:ports/cortex_m4/gnu/inc/tx_port.h **** /*    This file replaces the previous Cortex-M3/M4/M7 files. It unifies   */
+  47:ports/cortex_m4/gnu/inc/tx_port.h **** /*    the ARMv7-M architecture and compilers into one common file.        */
+  48:ports/cortex_m4/gnu/inc/tx_port.h **** /*                                                                        */
+  49:ports/cortex_m4/gnu/inc/tx_port.h **** /**************************************************************************/
+  50:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  51:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_PORT_H
+  52:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_H
+  53:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  54:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  55:ports/cortex_m4/gnu/inc/tx_port.h **** /* Determine if the optional ThreadX user define file should be used.  */
+  56:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  57:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_INCLUDE_USER_DEFINE_FILE
+  58:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  59:ports/cortex_m4/gnu/inc/tx_port.h **** /* Yes, include the user defines in tx_user.h. The defines in this file may
+  60:ports/cortex_m4/gnu/inc/tx_port.h ****    alternately be defined on the command line.  */
+  61:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  62:ports/cortex_m4/gnu/inc/tx_port.h **** #include "tx_user.h"
+  63:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  64:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  65:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  66:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define compiler library include files.  */
+  67:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  68:ports/cortex_m4/gnu/inc/tx_port.h **** #include <stdlib.h>
+  69:ports/cortex_m4/gnu/inc/tx_port.h **** #include <string.h>
+  70:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  71:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __ICCARM__
+  72:ports/cortex_m4/gnu/inc/tx_port.h **** #include <intrinsics.h>                     /* IAR Intrinsics */
+  73:ports/cortex_m4/gnu/inc/tx_port.h **** #define __asm__ __asm                       /* Define to make all inline asm look similar */
+  74:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef  TX_ENABLE_IAR_LIBRARY_SUPPORT
+  75:ports/cortex_m4/gnu/inc/tx_port.h **** #include <yvals.h>
+  76:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  77:ports/cortex_m4/gnu/inc/tx_port.h **** #endif /* __ICCARM__ */
+  78:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ARM GAS  /tmp/ccLxM405.s 			page 5
+
+
+  79:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __ghs__
+  80:ports/cortex_m4/gnu/inc/tx_port.h **** #include <arm_ghs.h>
+  81:ports/cortex_m4/gnu/inc/tx_port.h **** #include "tx_ghs.h"
+  82:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* __ghs__ */
+  83:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  84:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  85:ports/cortex_m4/gnu/inc/tx_port.h **** #if !defined(__GNUC__) && !defined(__CC_ARM)
+  86:ports/cortex_m4/gnu/inc/tx_port.h **** #define __get_control_value __get_CONTROL
+  87:ports/cortex_m4/gnu/inc/tx_port.h **** #define __set_control_value __set_CONTROL
+  88:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  89:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  90:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef __GNUC__
+  91:ports/cortex_m4/gnu/inc/tx_port.h **** #define __get_ipsr_value __get_IPSR
+  92:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  93:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  94:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define ThreadX basic types for this port.  */
+  95:ports/cortex_m4/gnu/inc/tx_port.h **** 
+  96:ports/cortex_m4/gnu/inc/tx_port.h **** #define VOID                                    void
+  97:ports/cortex_m4/gnu/inc/tx_port.h **** typedef char                                    CHAR;
+  98:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned char                           UCHAR;
+  99:ports/cortex_m4/gnu/inc/tx_port.h **** typedef int                                     INT;
+ 100:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned int                            UINT;
+ 101:ports/cortex_m4/gnu/inc/tx_port.h **** typedef long                                    LONG;
+ 102:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned long                           ULONG;
+ 103:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned long long                      ULONG64;
+ 104:ports/cortex_m4/gnu/inc/tx_port.h **** typedef short                                   SHORT;
+ 105:ports/cortex_m4/gnu/inc/tx_port.h **** typedef unsigned short                          USHORT;
+ 106:ports/cortex_m4/gnu/inc/tx_port.h **** #define ULONG64_DEFINED
+ 107:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 108:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the priority levels for ThreadX.  Legal values range
+ 109:ports/cortex_m4/gnu/inc/tx_port.h ****    from 32 to 1024 and MUST be evenly divisible by 32.  */
+ 110:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 111:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MAX_PRIORITIES
+ 112:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MAX_PRIORITIES                       32
+ 113:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 114:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 115:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 116:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the minimum stack for a ThreadX thread on this processor. If the size supplied during
+ 117:ports/cortex_m4/gnu/inc/tx_port.h ****    thread creation is less than this value, the thread create call will return an error.  */
+ 118:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 119:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MINIMUM_STACK
+ 120:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MINIMUM_STACK                        200         /* Minimum stack size for this port  */
+ 121:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 122:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 123:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 124:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the system timer thread's default stack size and priority.  These are only applicable
+ 125:ports/cortex_m4/gnu/inc/tx_port.h ****    if TX_TIMER_PROCESS_IN_ISR is not defined.  */
+ 126:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 127:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_TIMER_THREAD_STACK_SIZE
+ 128:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_THREAD_STACK_SIZE              1024        /* Default timer thread stack size  */
+ 129:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 130:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 131:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_TIMER_THREAD_PRIORITY
+ 132:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_THREAD_PRIORITY                0           /* Default timer thread priority    */
+ 133:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 134:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 135:ports/cortex_m4/gnu/inc/tx_port.h **** /* By default, ThreadX for Cortex-M uses the PRIMASK register to enable/disable interrupts.
+ARM GAS  /tmp/ccLxM405.s 			page 6
+
+
+ 136:ports/cortex_m4/gnu/inc/tx_port.h **** If using BASEPRI is desired, define the following two symbols for both c and assembly files:
+ 137:ports/cortex_m4/gnu/inc/tx_port.h **** TX_PORT_USE_BASEPRI - This tells ThreadX to use BASEPRI instead of PRIMASK.
+ 138:ports/cortex_m4/gnu/inc/tx_port.h **** TX_PORT_BASEPRI = (priority_mask << (8 - number_priority_bits)) - this defines the maximum priority
+ 139:ports/cortex_m4/gnu/inc/tx_port.h **** Any interrupt with a higher priority than priority_mask will not be masked, thus the interrupt will
+ 140:ports/cortex_m4/gnu/inc/tx_port.h **** */
+ 141:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 142:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define various constants for the ThreadX Cortex-M port.  */
+ 143:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 144:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_INT_DISABLE                          1           /* Disable interrupts               */
+ 145:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_INT_ENABLE                           0           /* Enable interrupts                */
+ 146:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 147:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 148:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the clock source for trace event entry time stamp. The following two item are port specif
+ 149:ports/cortex_m4/gnu/inc/tx_port.h ****    For example, if the time source is at the address 0x0a800024 and is 16-bits in size, the clock
+ 150:ports/cortex_m4/gnu/inc/tx_port.h ****    source constants would be:
+ 151:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 152:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_SOURCE                    *((volatile ULONG *) 0x0a800024)
+ 153:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_MASK                      0x0000FFFFUL
+ 154:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 155:ports/cortex_m4/gnu/inc/tx_port.h **** */
+ 156:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 157:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 158:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_TRACE_TIME_SOURCE
+ 159:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_SOURCE                    *((volatile ULONG *) 0xE0001004)
+ 160:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 161:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 162:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG   _tx_misra_time_stamp_get(VOID);
+ 163:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_SOURCE                    _tx_misra_time_stamp_get()
+ 164:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 165:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 166:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_TRACE_TIME_MASK
+ 167:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TRACE_TIME_MASK                      0xFFFFFFFFUL
+ 168:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 169:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 170:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __ghs__
+ 171:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define constants for Green Hills EventAnalyzer.  */
+ 172:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 173:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the number of ticks per second. This informs the EventAnalyzer what the timestamps
+ 174:ports/cortex_m4/gnu/inc/tx_port.h ****    represent.  By default, this is set to 1,000,000 i.e., one tick every microsecond. */
+ 175:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 176:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_EL_TICKS_PER_SECOND                  1000000
+ 177:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 178:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the method of how to get the upper and lower 32-bits of the time stamp. By default, simpl
+ 179:ports/cortex_m4/gnu/inc/tx_port.h ****    simulate the time-stamp source with a counter.  */
+ 180:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 181:ports/cortex_m4/gnu/inc/tx_port.h **** #define read_tbu()                              _tx_el_time_base_upper
+ 182:ports/cortex_m4/gnu/inc/tx_port.h **** #define read_tbl()                              ++_tx_el_time_base_lower
+ 183:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* __ghs__ */
+ 184:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 185:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the port specific options for the _tx_build_options variable. This variable indicates
+ 186:ports/cortex_m4/gnu/inc/tx_port.h ****    how the ThreadX library was built.  */
+ 187:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 188:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_SPECIFIC_BUILD_OPTIONS          (0)
+ 189:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 190:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 191:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the in-line initialization constant so that modules with in-line
+ 192:ports/cortex_m4/gnu/inc/tx_port.h ****    initialization capabilities can prevent their initialization from being
+ARM GAS  /tmp/ccLxM405.s 			page 7
+
+
+ 193:ports/cortex_m4/gnu/inc/tx_port.h ****    a function call.  */
+ 194:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 195:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_MISRA_ENABLE
+ 196:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_DISABLE_INLINE
+ 197:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 198:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_INLINE_INITIALIZATION
+ 199:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 200:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 201:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 202:ports/cortex_m4/gnu/inc/tx_port.h **** /* Determine whether or not stack checking is enabled. By default, ThreadX stack checking is
+ 203:ports/cortex_m4/gnu/inc/tx_port.h ****    disabled. When the following is defined, ThreadX thread stack checking is enabled.  If stack
+ 204:ports/cortex_m4/gnu/inc/tx_port.h ****    checking is enabled (TX_ENABLE_STACK_CHECKING is defined), the TX_DISABLE_STACK_FILLING
+ 205:ports/cortex_m4/gnu/inc/tx_port.h ****    define is negated, thereby forcing the stack fill which is necessary for the stack checking
+ 206:ports/cortex_m4/gnu/inc/tx_port.h ****    logic.  */
+ 207:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 208:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 209:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_ENABLE_STACK_CHECKING
+ 210:ports/cortex_m4/gnu/inc/tx_port.h **** #undef TX_DISABLE_STACK_FILLING
+ 211:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 212:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 213:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 214:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 215:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the TX_THREAD control block extensions for this port. The main reason
+ 216:ports/cortex_m4/gnu/inc/tx_port.h ****    for the multiple macros is so that backward compatibility can be maintained with
+ 217:ports/cortex_m4/gnu/inc/tx_port.h ****    existing ThreadX kernel awareness modules.  */
+ 218:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 219:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_0
+ 220:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_1
+ 221:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef  TX_ENABLE_IAR_LIBRARY_SUPPORT
+ 222:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_2           VOID    *tx_thread_iar_tls_pointer;
+ 223:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__ghs__)
+ 224:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_2           VOID *  tx_thread_eh_globals;                           \
+ 225:ports/cortex_m4/gnu/inc/tx_port.h ****                                         int     Errno;             /* errno.  */                \
+ 226:ports/cortex_m4/gnu/inc/tx_port.h ****                                         char *  strtok_saved_pos;  /* strtok() position.  */
+ 227:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 228:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_2
+ 229:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 230:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 231:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 232:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_EXTENSION_3
+ 233:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 234:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 235:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 236:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the port extensions of the remaining ThreadX objects.  */
+ 237:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 238:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BLOCK_POOL_EXTENSION
+ 239:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BYTE_POOL_EXTENSION
+ 240:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_EVENT_FLAGS_GROUP_EXTENSION
+ 241:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MUTEX_EXTENSION
+ 242:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_QUEUE_EXTENSION
+ 243:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_SEMAPHORE_EXTENSION
+ 244:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_EXTENSION
+ 245:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 246:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 247:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the user extension field of the thread control block.  Nothing
+ 248:ports/cortex_m4/gnu/inc/tx_port.h ****    additional is needed for this port so it is defined as white space.  */
+ 249:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ARM GAS  /tmp/ccLxM405.s 			page 8
+
+
+ 250:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_THREAD_USER_EXTENSION
+ 251:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_USER_EXTENSION
+ 252:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 253:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 254:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 255:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the macros for processing extensions in tx_thread_create, tx_thread_delete,
+ 256:ports/cortex_m4/gnu/inc/tx_port.h ****    tx_thread_shell_entry, and tx_thread_terminate.  */
+ 257:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 258:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 259:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef  TX_ENABLE_IAR_LIBRARY_SUPPORT
+ 260:ports/cortex_m4/gnu/inc/tx_port.h **** #if (__VER__ < 8000000)
+ 261:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_CREATE_EXTENSION(thread_ptr)                      thread_ptr -> tx_thread_iar_tls
+ 262:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_DELETE_EXTENSION(thread_ptr)                      __iar_dlib_perthread_deallocate
+ 263:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     thread_ptr -> tx_thread_iar_tls
+ 264:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_SPECIFIC_PRE_SCHEDULER_INITIALIZATION               __iar_dlib_perthread_access(0);
+ 265:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 266:ports/cortex_m4/gnu/inc/tx_port.h **** void    *_tx_iar_create_per_thread_tls_area(void);
+ 267:ports/cortex_m4/gnu/inc/tx_port.h **** void    _tx_iar_destroy_per_thread_tls_area(void *tls_ptr);
+ 268:ports/cortex_m4/gnu/inc/tx_port.h **** void    __iar_Initlocks(void);
+ 269:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 270:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_CREATE_EXTENSION(thread_ptr)                      thread_ptr -> tx_thread_iar_tls
+ 271:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_DELETE_EXTENSION(thread_ptr)                      do {_tx_iar_destroy_per_thread_
+ 272:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                         thread_ptr -> tx_thread_iar
+ 273:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_SPECIFIC_PRE_SCHEDULER_INITIALIZATION               do {__iar_Initlocks();} while(0
+ 274:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 275:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 276:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_CREATE_EXTENSION(thread_ptr)
+ 277:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_DELETE_EXTENSION(thread_ptr)
+ 278:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 279:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 280:ports/cortex_m4/gnu/inc/tx_port.h **** #if defined(__ARMVFP__) || defined(__ARM_PCS_VFP) || defined(__ARM_FP) || defined(__TARGET_FPU_VFP)
+ 281:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 282:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_MISRA_ENABLE
+ 283:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 284:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG  _tx_misra_control_get(void);
+ 285:ports/cortex_m4/gnu/inc/tx_port.h **** void   _tx_misra_control_set(ULONG value);
+ 286:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG  _tx_misra_fpccr_get(void);
+ 287:ports/cortex_m4/gnu/inc/tx_port.h **** void   _tx_misra_vfp_touch(void);
+ 288:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 289:ports/cortex_m4/gnu/inc/tx_port.h **** #else   /* TX_MISRA_ENABLE not defined */
+ 290:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 291:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define some helper functions (these are intrinsics in some compilers). */
+ 292:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __GNUC__ /* GCC and ARM Compiler 6 */
+ 293:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 294:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline ULONG __get_control_value(void)
+ 295:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 296:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG  control_value;
+ 297:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 298:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile (" MRS  %0,CONTROL ": "=r" (control_value) );
+ 299:ports/cortex_m4/gnu/inc/tx_port.h ****     return(control_value);
+ 300:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 301:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 302:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline void __set_control_value(ULONG control_value)
+ 303:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 304:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile (" MSR  CONTROL,%0": : "r" (control_value): "memory" );
+ 305:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 306:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ARM GAS  /tmp/ccLxM405.s 			page 9
+
+
+ 307:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_VFP_TOUCH()  __asm__ volatile ("VMOV.F32 s0, s0");
+ 308:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 309:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__CC_ARM) /* ARM Compiler 5 */
+ 310:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 311:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) ULONG __get_control_value(void)
+ 312:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 313:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG  control_value;
+ 314:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 315:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm volatile ("MRS control_value,CONTROL");
+ 316:ports/cortex_m4/gnu/inc/tx_port.h ****     return(control_value);
+ 317:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 318:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 319:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) void __set_control_value(ULONG control_value)
+ 320:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 321:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MSR CONTROL,control_value");
+ 322:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 323:ports/cortex_m4/gnu/inc/tx_port.h **** /* Can't access VFP registers with inline asm, so define this in tx_thread_schedule.  */
+ 324:ports/cortex_m4/gnu/inc/tx_port.h **** void _tx_vfp_access(void);
+ 325:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_VFP_TOUCH()  _tx_vfp_access();
+ 326:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 327:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__ICCARM__)  /* IAR */
+ 328:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_VFP_TOUCH()  __asm__ volatile ("VMOV.F32 s0, s0");
+ 329:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* Helper functions for different compilers */
+ 330:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 331:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* TX_MISRA_ENABLE */
+ 332:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 333:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 334:ports/cortex_m4/gnu/inc/tx_port.h **** /* A completed thread falls into _thread_shell_entry and we can simply deactivate the FPU via CONTR
+ 335:ports/cortex_m4/gnu/inc/tx_port.h ****    in order to ensure no lazy stacking will occur. */
+ 336:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 337:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 338:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 339:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_COMPLETED_EXTENSION(thread_ptr)   {                                              
+ 340:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     ULONG  _tx_vfp_state;                          
+ 341:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_vfp_state =  __get_control_value();    
+ 342:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_vfp_state =  _tx_vfp_state & ~((ULONG) 
+ 343:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         __set_control_value(_tx_vfp_state);        
+ 344:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     }
+ 345:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 346:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 347:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_COMPLETED_EXTENSION(thread_ptr)   {                                              
+ 348:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     ULONG  _tx_vfp_state;                          
+ 349:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_vfp_state =  _tx_misra_control_get();  
+ 350:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_vfp_state =  _tx_vfp_state & ~((ULONG) 
+ 351:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_misra_control_set(_tx_vfp_state);      
+ 352:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     }
+ 353:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 354:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 355:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 356:ports/cortex_m4/gnu/inc/tx_port.h **** /* A thread can be terminated by another thread, so we first check if it's self-terminating and not
+ 357:ports/cortex_m4/gnu/inc/tx_port.h ****    If so, deactivate the FPU via CONTROL.FPCA. Otherwise we are in an interrupt or another thread i
+ 358:ports/cortex_m4/gnu/inc/tx_port.h ****    this one, so if the FPCCR.LSPACT bit is set, we need to save the CONTROL.FPCA state, touch the F
+ 359:ports/cortex_m4/gnu/inc/tx_port.h ****    the lazy FPU save, then restore the CONTROL.FPCA state. */
+ 360:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 361:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 362:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 363:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_TERMINATED_EXTENSION(thread_ptr)  {                                              
+ARM GAS  /tmp/ccLxM405.s 			page 10
+
+
+ 364:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     ULONG  _tx_system_state;                       
+ 365:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_system_state =  TX_THREAD_GET_SYSTEM_ST
+ 366:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         if ((_tx_system_state == ((ULONG) 0)) && ((
+ 367:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         {                                          
+ 368:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         ULONG  _tx_vfp_state;                      
+ 369:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_vfp_state =  __get_control_value();
+ 370:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_vfp_state =  _tx_vfp_state & ~((ULO
+ 371:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             __set_control_value(_tx_vfp_state);    
+ 372:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         }                                          
+ 373:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         else                                       
+ 374:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         {                                          
+ 375:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         ULONG  _tx_fpccr;                          
+ 376:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_fpccr =  *((volatile ULONG *) 0xE00
+ 377:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_fpccr =  _tx_fpccr & ((ULONG) 0x01)
+ 378:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             if (_tx_fpccr == ((ULONG) 0x01))       
+ 379:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             {                                      
+ 380:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             ULONG _tx_vfp_state;                   
+ 381:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_vfp_state = __get_control_value
+ 382:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_vfp_state =  _tx_vfp_state & ((
+ 383:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 TX_VFP_TOUCH();                    
+ 384:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 if (_tx_vfp_state == ((ULONG) 0))  
+ 385:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 {                                  
+ 386:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_vfp_state =  __get_control_
+ 387:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_vfp_state =  _tx_vfp_state 
+ 388:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     __set_control_value(_tx_vfp_sta
+ 389:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 }                                  
+ 390:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             }                                      
+ 391:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         }                                          
+ 392:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     }
+ 393:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 394:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 395:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_TERMINATED_EXTENSION(thread_ptr)  {                                              
+ 396:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     ULONG  _tx_system_state;                       
+ 397:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         _tx_system_state =  TX_THREAD_GET_SYSTEM_ST
+ 398:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         if ((_tx_system_state == ((ULONG) 0)) && ((
+ 399:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         {                                          
+ 400:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         ULONG  _tx_vfp_state;                      
+ 401:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_vfp_state =  _tx_misra_control_get(
+ 402:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_vfp_state =  _tx_vfp_state & ~((ULO
+ 403:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_misra_control_set(_tx_vfp_state);  
+ 404:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         }                                          
+ 405:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         else                                       
+ 406:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         {                                          
+ 407:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         ULONG  _tx_fpccr;                          
+ 408:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_fpccr =  _tx_misra_fpccr_get();    
+ 409:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             _tx_fpccr =  _tx_fpccr & ((ULONG) 0x01)
+ 410:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             if (_tx_fpccr == ((ULONG) 0x01))       
+ 411:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             {                                      
+ 412:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             ULONG _tx_vfp_state;                   
+ 413:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_vfp_state = _tx_misra_control_g
+ 414:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_vfp_state =  _tx_vfp_state & ((
+ 415:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 _tx_misra_vfp_touch();             
+ 416:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 if (_tx_vfp_state == ((ULONG) 0))  
+ 417:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 {                                  
+ 418:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_vfp_state =  _tx_misra_cont
+ 419:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_vfp_state =  _tx_vfp_state 
+ 420:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                     _tx_misra_control_set(_tx_vfp_s
+ARM GAS  /tmp/ccLxM405.s 			page 11
+
+
+ 421:ports/cortex_m4/gnu/inc/tx_port.h ****                                                                 }                                  
+ 422:ports/cortex_m4/gnu/inc/tx_port.h ****                                                             }                                      
+ 423:ports/cortex_m4/gnu/inc/tx_port.h ****                                                         }                                          
+ 424:ports/cortex_m4/gnu/inc/tx_port.h ****                                                     }
+ 425:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 426:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 427:ports/cortex_m4/gnu/inc/tx_port.h **** #else   /* No VFP in use */
+ 428:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 429:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_COMPLETED_EXTENSION(thread_ptr)
+ 430:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_TERMINATED_EXTENSION(thread_ptr)
+ 431:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 432:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* defined(__ARMVFP__) || defined(__ARM_PCS_VFP) || defined(__ARM_FP) || defined(__TARGET_F
+ 433:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 434:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 435:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the ThreadX object creation extensions for the remaining objects.  */
+ 436:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 437:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BLOCK_POOL_CREATE_EXTENSION(pool_ptr)
+ 438:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BYTE_POOL_CREATE_EXTENSION(pool_ptr)
+ 439:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_EVENT_FLAGS_GROUP_CREATE_EXTENSION(group_ptr)
+ 440:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MUTEX_CREATE_EXTENSION(mutex_ptr)
+ 441:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_QUEUE_CREATE_EXTENSION(queue_ptr)
+ 442:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_SEMAPHORE_CREATE_EXTENSION(semaphore_ptr)
+ 443:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_CREATE_EXTENSION(timer_ptr)
+ 444:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 445:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 446:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the ThreadX object deletion extensions for the remaining objects.  */
+ 447:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 448:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BLOCK_POOL_DELETE_EXTENSION(pool_ptr)
+ 449:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_BYTE_POOL_DELETE_EXTENSION(pool_ptr)
+ 450:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_EVENT_FLAGS_GROUP_DELETE_EXTENSION(group_ptr)
+ 451:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_MUTEX_DELETE_EXTENSION(mutex_ptr)
+ 452:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_QUEUE_DELETE_EXTENSION(queue_ptr)
+ 453:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_SEMAPHORE_DELETE_EXTENSION(semaphore_ptr)
+ 454:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_TIMER_DELETE_EXTENSION(timer_ptr)
+ 455:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 456:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 457:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the get system state macro.  */
+ 458:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 459:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_THREAD_GET_SYSTEM_STATE
+ 460:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_MISRA_ENABLE
+ 461:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 462:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __CC_ARM /* ARM Compiler 5 */
+ 463:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 464:ports/cortex_m4/gnu/inc/tx_port.h **** register unsigned int _ipsr __asm("ipsr");
+ 465:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_GET_SYSTEM_STATE()        (_tx_thread_system_state | _ipsr)
+ 466:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 467:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__GNUC__) /* GCC and ARM Compiler 6 */
+ 468:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 469:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline unsigned int __get_ipsr_value(void)
+ 470:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 471:ports/cortex_m4/gnu/inc/tx_port.h **** unsigned int  ipsr_value;
+ 472:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile (" MRS  %0,IPSR ": "=r" (ipsr_value) );
+ 473:ports/cortex_m4/gnu/inc/tx_port.h ****     return(ipsr_value);
+ 474:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 475:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 476:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_GET_SYSTEM_STATE()        (_tx_thread_system_state | __get_ipsr_value())
+ 477:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ARM GAS  /tmp/ccLxM405.s 			page 12
+
+
+ 478:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__ICCARM__)   /* IAR */
+ 479:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 480:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_GET_SYSTEM_STATE()        (_tx_thread_system_state | __get_IPSR())
+ 481:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 482:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* TX_THREAD_GET_SYSTEM_STATE for different compilers */
+ 483:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 484:ports/cortex_m4/gnu/inc/tx_port.h **** #else   /* TX_MISRA_ENABLE is defined, use MISRA function. */
+ 485:ports/cortex_m4/gnu/inc/tx_port.h **** ULONG   _tx_misra_ipsr_get(VOID);
+ 486:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_GET_SYSTEM_STATE()        (_tx_thread_system_state | _tx_misra_ipsr_get())
+ 487:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* TX_MISRA_ENABLE */
+ 488:ports/cortex_m4/gnu/inc/tx_port.h **** #endif  /* TX_THREAD_GET_SYSTEM_STATE */
+ 489:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 490:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 491:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the check for whether or not to call the _tx_thread_system_return function.  A non-zero v
+ 492:ports/cortex_m4/gnu/inc/tx_port.h ****    indicates that _tx_thread_system_return should not be called. This overrides the definition in t
+ 493:ports/cortex_m4/gnu/inc/tx_port.h ****    for Cortex-M since so we don't waste time checking the _tx_thread_system_state variable that is 
+ 494:ports/cortex_m4/gnu/inc/tx_port.h ****    zero after initialization for Cortex-M ports. */
+ 495:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 496:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_THREAD_SYSTEM_RETURN_CHECK
+ 497:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_THREAD_SYSTEM_RETURN_CHECK(c)    (c) = ((ULONG) _tx_thread_preempt_disable);
+ 498:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 499:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 500:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the macro to ensure _tx_thread_preempt_disable is set early in initialization in order to
+ 501:ports/cortex_m4/gnu/inc/tx_port.h ****    prevent early scheduling on Cortex-M parts.  */
+ 502:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 503:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_PORT_SPECIFIC_POST_INITIALIZATION    _tx_thread_preempt_disable++;
+ 504:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 505:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 506:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 507:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 508:ports/cortex_m4/gnu/inc/tx_port.h **** #ifndef TX_DISABLE_INLINE
+ 509:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 510:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the TX_LOWEST_SET_BIT_CALCULATE macro for each compiler. */
+ 511:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef __ICCARM__       /* IAR Compiler */
+ 512:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_LOWEST_SET_BIT_CALCULATE(m, b)       (b) = (UINT) __CLZ(__RBIT((m)));
+ 513:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__CC_ARM) /* AC5 Compiler */
+ 514:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_LOWEST_SET_BIT_CALCULATE(m, b)       (b) = (UINT) __clz(__rbit((m)));
+ 515:ports/cortex_m4/gnu/inc/tx_port.h **** #elif defined(__GNUC__) /* GCC and AC6 Compiler */
+ 516:ports/cortex_m4/gnu/inc/tx_port.h **** #define TX_LOWEST_SET_BIT_CALCULATE(m, b)       __asm__ volatile (" RBIT %0,%1 ": "=r" (m) : "r" (m
+ 517:ports/cortex_m4/gnu/inc/tx_port.h ****                                                 __asm__ volatile (" CLZ  %0,%1 ": "=r" (b) : "r" (m
+ 518:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 519:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 520:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 521:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 522:ports/cortex_m4/gnu/inc/tx_port.h **** /* Define the interrupt disable/restore macros for each compiler. */
+ 523:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 524:ports/cortex_m4/gnu/inc/tx_port.h **** #if defined(__GNUC__) || defined(__ICCARM__)
+ 525:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 526:ports/cortex_m4/gnu/inc/tx_port.h **** /*** GCC/AC6 and IAR ***/
+ 527:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 528:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline unsigned int __get_interrupt_posture(void)
+ 529:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 530:ports/cortex_m4/gnu/inc/tx_port.h **** unsigned int posture;
+ 531:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 532:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MRS  %0, BASEPRI ": "=r" (posture));
+ 533:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 534:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MRS  %0, PRIMASK ": "=r" (posture));
+ARM GAS  /tmp/ccLxM405.s 			page 13
+
+
+ 535:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 536:ports/cortex_m4/gnu/inc/tx_port.h ****     return(posture);
+ 537:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 538:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 539:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 540:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline void __set_basepri_value(unsigned int basepri_valu
+ 541:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 542:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MSR  BASEPRI,%0 ": : "r" (basepri_value));
+ 543:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 544:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 545:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline void __enable_interrupts(void)
+ 546:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 547:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("CPSIE  i": : : "memory");
+ 548:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 549:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 550:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline void __restore_interrupt(unsigned int int_posture)
+ 552:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 553:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 554:ports/cortex_m4/gnu/inc/tx_port.h ****     __set_basepri_value(int_posture);
+ 555:ports/cortex_m4/gnu/inc/tx_port.h ****     //__asm__ volatile ("MSR  BASEPRI,%0": : "r" (int_posture): "memory");
+ 556:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 557:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("MSR  PRIMASK,%0": : "r" (int_posture): "memory");
+ 558:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 559:ports/cortex_m4/gnu/inc/tx_port.h **** }
+ 560:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 561:ports/cortex_m4/gnu/inc/tx_port.h **** __attribute__( ( always_inline ) ) static inline unsigned int __disable_interrupts(void)
+  58              		.loc 2 561 63 view .LVU14
+  59              	.LBB19:
+ 562:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 563:ports/cortex_m4/gnu/inc/tx_port.h **** unsigned int int_posture;
+  60              		.loc 2 563 1 view .LVU15
+ 564:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 565:ports/cortex_m4/gnu/inc/tx_port.h ****     int_posture = __get_interrupt_posture();
+  61              		.loc 2 565 5 view .LVU16
+  62              	.LBB20:
+  63              	.LBI20:
+ 528:ports/cortex_m4/gnu/inc/tx_port.h **** {
+  64              		.loc 2 528 63 view .LVU17
+  65              	.LBB21:
+ 530:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+  66              		.loc 2 530 1 view .LVU18
+ 534:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+  67              		.loc 2 534 5 view .LVU19
+  68              		.syntax unified
+  69              	@ 534 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+  70 0004 EFF3108C 		MRS  ip, PRIMASK 
+  71              	@ 0 "" 2
+  72              	.LVL2:
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+  73              		.loc 2 536 5 view .LVU20
+ 536:ports/cortex_m4/gnu/inc/tx_port.h **** }
+  74              		.loc 2 536 5 is_stmt 0 view .LVU21
+  75              		.thumb
+  76              		.syntax unified
+  77              	.LBE21:
+  78              	.LBE20:
+ARM GAS  /tmp/ccLxM405.s 			page 14
+
+
+ 566:ports/cortex_m4/gnu/inc/tx_port.h **** 
+ 567:ports/cortex_m4/gnu/inc/tx_port.h **** #ifdef TX_PORT_USE_BASEPRI
+ 568:ports/cortex_m4/gnu/inc/tx_port.h ****     __set_basepri_value(TX_PORT_BASEPRI);
+ 569:ports/cortex_m4/gnu/inc/tx_port.h **** #else
+ 570:ports/cortex_m4/gnu/inc/tx_port.h ****     __asm__ volatile ("CPSID i" : : : "memory");
+  79              		.loc 2 570 5 is_stmt 1 view .LVU22
+  80              		.syntax unified
+  81              	@ 570 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+  82 0008 72B6     		CPSID i
+  83              	@ 0 "" 2
+ 571:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 572:ports/cortex_m4/gnu/inc/tx_port.h ****     return(int_posture);
+  84              		.loc 2 572 5 view .LVU23
+  85              	.LVL3:
+  86              		.loc 2 572 5 is_stmt 0 view .LVU24
+  87              		.thumb
+  88              		.syntax unified
+  89              	.LBE19:
+  90              	.LBE18:
+  95:common/src/tx_queue_front_send.c **** 
+  96:common/src/tx_queue_front_send.c **** #ifdef TX_QUEUE_ENABLE_PERFORMANCE_INFO
+  97:common/src/tx_queue_front_send.c **** 
+  98:common/src/tx_queue_front_send.c ****     /* Increment the total messages sent counter.  */
+  99:common/src/tx_queue_front_send.c ****     _tx_queue_performance_messages_sent_count++;
+ 100:common/src/tx_queue_front_send.c **** 
+ 101:common/src/tx_queue_front_send.c ****     /* Increment the number of messages sent to this queue.  */
+ 102:common/src/tx_queue_front_send.c ****     queue_ptr -> tx_queue_performance_messages_sent_count++;
+ 103:common/src/tx_queue_front_send.c **** #endif
+ 104:common/src/tx_queue_front_send.c **** 
+ 105:common/src/tx_queue_front_send.c ****     /* If trace is enabled, insert this event into the trace buffer.  */
+ 106:common/src/tx_queue_front_send.c ****     TX_TRACE_IN_LINE_INSERT(TX_TRACE_QUEUE_FRONT_SEND, queue_ptr, TX_POINTER_TO_ULONG_CONVERT(sourc
+ 107:common/src/tx_queue_front_send.c **** 
+ 108:common/src/tx_queue_front_send.c ****     /* Log this kernel call.  */
+ 109:common/src/tx_queue_front_send.c ****     TX_EL_QUEUE_FRONT_SEND_INSERT
+ 110:common/src/tx_queue_front_send.c **** 
+ 111:common/src/tx_queue_front_send.c ****     /* Pickup the suspended count.  */
+ 112:common/src/tx_queue_front_send.c ****     suspended_count =  queue_ptr -> tx_queue_suspended_count;
+  91              		.loc 1 112 5 is_stmt 1 view .LVU25
+  92              		.loc 1 112 21 is_stmt 0 view .LVU26
+  93 000a C56A     		ldr	r5, [r0, #44]
+  94              	.LVL4:
+ 113:common/src/tx_queue_front_send.c **** 
+ 114:common/src/tx_queue_front_send.c ****     /* Now check for room in the queue for placing the new message in front.  */
+ 115:common/src/tx_queue_front_send.c ****     if (queue_ptr -> tx_queue_available_storage != ((UINT) 0))
+  95              		.loc 1 115 5 is_stmt 1 view .LVU27
+  96              		.loc 1 115 19 is_stmt 0 view .LVU28
+  97 000c 4369     		ldr	r3, [r0, #20]
+  98              		.loc 1 115 8 view .LVU29
+  99 000e 002B     		cmp	r3, #0
+ 100 0010 59D0     		beq	.L2
+ 116:common/src/tx_queue_front_send.c ****     {
+ 117:common/src/tx_queue_front_send.c **** 
+ 118:common/src/tx_queue_front_send.c ****         /* Yes there is room in the queue. Now determine if there is a thread waiting
+ 119:common/src/tx_queue_front_send.c ****            for a message.  */
+ 120:common/src/tx_queue_front_send.c ****         if (suspended_count == TX_NO_SUSPENSIONS)
+ 101              		.loc 1 120 9 is_stmt 1 view .LVU30
+ 102              		.loc 1 120 12 is_stmt 0 view .LVU31
+ARM GAS  /tmp/ccLxM405.s 			page 15
+
+
+ 103 0012 4DBB     		cbnz	r5, .L3
+ 121:common/src/tx_queue_front_send.c ****         {
+ 122:common/src/tx_queue_front_send.c **** 
+ 123:common/src/tx_queue_front_send.c ****             /* No thread suspended while waiting for a message from
+ 124:common/src/tx_queue_front_send.c ****                this queue.  */
+ 125:common/src/tx_queue_front_send.c **** 
+ 126:common/src/tx_queue_front_send.c ****             /* Adjust the read pointer since we are adding to the front of the
+ 127:common/src/tx_queue_front_send.c ****                queue.  */
+ 128:common/src/tx_queue_front_send.c **** 
+ 129:common/src/tx_queue_front_send.c ****             /* See if the read pointer is at the beginning of the queue area.  */
+ 130:common/src/tx_queue_front_send.c ****             if (queue_ptr -> tx_queue_read == queue_ptr -> tx_queue_start)
+ 104              		.loc 1 130 13 is_stmt 1 view .LVU32
+ 105              		.loc 1 130 27 is_stmt 0 view .LVU33
+ 106 0014 026A     		ldr	r2, [r0, #32]
+ 107              	.LVL5:
+ 108              		.loc 1 130 57 view .LVU34
+ 109 0016 8069     		ldr	r0, [r0, #24]
+ 110              	.LVL6:
+ 111              		.loc 1 130 16 view .LVU35
+ 112 0018 8242     		cmp	r2, r0
+ 113 001a 11D0     		beq	.L22
+ 131:common/src/tx_queue_front_send.c ****             {
+ 132:common/src/tx_queue_front_send.c **** 
+ 133:common/src/tx_queue_front_send.c ****                 /* Adjust the read pointer to the last message at the end of the
+ 134:common/src/tx_queue_front_send.c ****                    queue.  */
+ 135:common/src/tx_queue_front_send.c ****                 queue_ptr -> tx_queue_read =  TX_ULONG_POINTER_SUB(queue_ptr -> tx_queue_end, queue
+ 136:common/src/tx_queue_front_send.c ****             }
+ 137:common/src/tx_queue_front_send.c ****             else
+ 138:common/src/tx_queue_front_send.c ****             {
+ 139:common/src/tx_queue_front_send.c **** 
+ 140:common/src/tx_queue_front_send.c ****                 /* Not at the beginning of the queue, just move back one message.  */
+ 141:common/src/tx_queue_front_send.c ****                 queue_ptr -> tx_queue_read =  TX_ULONG_POINTER_SUB(queue_ptr -> tx_queue_read, queu
+ 114              		.loc 1 141 17 is_stmt 1 view .LVU36
+ 115              		.loc 1 141 47 is_stmt 0 view .LVU37
+ 116 001c A068     		ldr	r0, [r4, #8]
+ 117 001e A2EB8002 		sub	r2, r2, r0, lsl #2
+ 118              		.loc 1 141 44 view .LVU38
+ 119 0022 2262     		str	r2, [r4, #32]
+ 120              	.L5:
+ 142:common/src/tx_queue_front_send.c ****             }
+ 143:common/src/tx_queue_front_send.c **** 
+ 144:common/src/tx_queue_front_send.c ****             /* Simply place the message in the queue.  */
+ 145:common/src/tx_queue_front_send.c **** 
+ 146:common/src/tx_queue_front_send.c ****             /* Reduce the amount of available storage.  */
+ 147:common/src/tx_queue_front_send.c ****             queue_ptr -> tx_queue_available_storage--;
+ 121              		.loc 1 147 13 is_stmt 1 view .LVU39
+ 122              		.loc 1 147 52 is_stmt 0 view .LVU40
+ 123 0024 013B     		subs	r3, r3, #1
+ 124 0026 6361     		str	r3, [r4, #20]
+ 148:common/src/tx_queue_front_send.c **** 
+ 149:common/src/tx_queue_front_send.c ****             /* Increase the enqueued count.  */
+ 150:common/src/tx_queue_front_send.c ****             queue_ptr -> tx_queue_enqueued++;
+ 125              		.loc 1 150 13 is_stmt 1 view .LVU41
+ 126              		.loc 1 150 23 is_stmt 0 view .LVU42
+ 127 0028 2369     		ldr	r3, [r4, #16]
+ 128              		.loc 1 150 43 view .LVU43
+ 129 002a 0133     		adds	r3, r3, #1
+ARM GAS  /tmp/ccLxM405.s 			page 16
+
+
+ 130 002c 2361     		str	r3, [r4, #16]
+ 151:common/src/tx_queue_front_send.c **** 
+ 152:common/src/tx_queue_front_send.c ****             /* Setup source and destination pointers.  */
+ 153:common/src/tx_queue_front_send.c ****             source =       TX_VOID_TO_ULONG_POINTER_CONVERT(source_ptr);
+ 131              		.loc 1 153 13 is_stmt 1 view .LVU44
+ 132              	.LVL7:
+ 154:common/src/tx_queue_front_send.c ****             destination =  queue_ptr -> tx_queue_read;
+ 133              		.loc 1 154 13 view .LVU45
+ 155:common/src/tx_queue_front_send.c ****             size =         queue_ptr -> tx_queue_message_size;
+ 134              		.loc 1 155 13 view .LVU46
+ 135              		.loc 1 155 18 is_stmt 0 view .LVU47
+ 136 002e A268     		ldr	r2, [r4, #8]
+ 137              	.LVL8:
+ 156:common/src/tx_queue_front_send.c **** 
+ 157:common/src/tx_queue_front_send.c ****             /* Copy message. Note that the source and destination pointers are
+ 158:common/src/tx_queue_front_send.c ****                incremented by the macro.  */
+ 159:common/src/tx_queue_front_send.c ****             TX_QUEUE_MESSAGE_COPY(source, destination, size)
+ 138              		.loc 1 159 13 is_stmt 1 view .LVU48
+ 139              		.loc 1 159 13 is_stmt 0 view .LVU49
+ 140 0030 236A     		ldr	r3, [r4, #32]
+ 141              	.LVL9:
+ 142              		.loc 1 159 13 view .LVU50
+ 143 0032 51F8040B 		ldr	r0, [r1], #4
+ 144              	.LVL10:
+ 145              		.loc 1 159 13 view .LVU51
+ 146 0036 43F8040B 		str	r0, [r3], #4
+ 147              	.LVL11:
+ 148              		.loc 1 159 13 is_stmt 1 view .LVU52
+ 149 003a 012A     		cmp	r2, #1
+ 150 003c 0AD8     		bhi	.L6
+ 151 003e 0BE0     		b	.L7
+ 152              	.LVL12:
+ 153              	.L22:
+ 135:common/src/tx_queue_front_send.c ****             }
+ 154              		.loc 1 135 17 view .LVU53
+ 135:common/src/tx_queue_front_send.c ****             }
+ 155              		.loc 1 135 47 is_stmt 0 view .LVU54
+ 156 0040 E269     		ldr	r2, [r4, #28]
+ 157 0042 A068     		ldr	r0, [r4, #8]
+ 158 0044 A2EB8002 		sub	r2, r2, r0, lsl #2
+ 135:common/src/tx_queue_front_send.c ****             }
+ 159              		.loc 1 135 44 view .LVU55
+ 160 0048 2262     		str	r2, [r4, #32]
+ 161 004a EBE7     		b	.L5
+ 162              	.LVL13:
+ 163              	.L8:
+ 164              		.loc 1 159 13 is_stmt 1 discriminator 3 view .LVU56
+ 165              		.loc 1 159 13 is_stmt 0 discriminator 3 view .LVU57
+ 166 004c 51F8040B 		ldr	r0, [r1], #4
+ 167              	.LVL14:
+ 168              		.loc 1 159 13 discriminator 3 view .LVU58
+ 169 0050 43F8040B 		str	r0, [r3], #4
+ 170              	.LVL15:
+ 171              	.L6:
+ 172              		.loc 1 159 13 is_stmt 1 discriminator 2 view .LVU59
+ 173              		.loc 1 159 13 is_stmt 0 discriminator 2 view .LVU60
+ 174 0054 013A     		subs	r2, r2, #1
+ARM GAS  /tmp/ccLxM405.s 			page 17
+
+
+ 175              	.LVL16:
+ 176              		.loc 1 159 13 discriminator 2 view .LVU61
+ 177 0056 F9D1     		bne	.L8
+ 178              	.L7:
+ 160:common/src/tx_queue_front_send.c **** 
+ 161:common/src/tx_queue_front_send.c **** #ifndef TX_DISABLE_NOTIFY_CALLBACKS
+ 162:common/src/tx_queue_front_send.c **** 
+ 163:common/src/tx_queue_front_send.c ****             /* Pickup the notify callback routine for this queue.  */
+ 164:common/src/tx_queue_front_send.c ****             queue_send_notify =  queue_ptr -> tx_queue_send_notify;
+ 179              		.loc 1 164 13 is_stmt 1 view .LVU62
+ 180              		.loc 1 164 31 is_stmt 0 view .LVU63
+ 181 0058 A36B     		ldr	r3, [r4, #56]
+ 182              	.LVL17:
+ 165:common/src/tx_queue_front_send.c **** #endif
+ 166:common/src/tx_queue_front_send.c **** 
+ 167:common/src/tx_queue_front_send.c ****             /* Restore interrupts.  */
+ 168:common/src/tx_queue_front_send.c ****             TX_RESTORE
+ 183              		.loc 1 168 13 is_stmt 1 view .LVU64
+ 184              	.LBB22:
+ 185              	.LBI22:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 186              		.loc 2 551 55 view .LVU65
+ 187              	.LBB23:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 188              		.loc 2 557 5 view .LVU66
+ 189              		.syntax unified
+ 190              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 191 005a 8CF31088 		MSR  PRIMASK,ip
+ 192              	@ 0 "" 2
+ 193              	.LVL18:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 194              		.loc 2 557 5 is_stmt 0 view .LVU67
+ 195              		.thumb
+ 196              		.syntax unified
+ 197              	.LBE23:
+ 198              	.LBE22:
+ 169:common/src/tx_queue_front_send.c **** 
+ 170:common/src/tx_queue_front_send.c **** #ifndef TX_DISABLE_NOTIFY_CALLBACKS
+ 171:common/src/tx_queue_front_send.c **** 
+ 172:common/src/tx_queue_front_send.c ****             /* Determine if a notify callback is required.  */
+ 173:common/src/tx_queue_front_send.c ****             if (queue_send_notify != TX_NULL)
+ 199              		.loc 1 173 13 is_stmt 1 view .LVU68
+ 200              		.loc 1 173 16 is_stmt 0 view .LVU69
+ 201 005e 002B     		cmp	r3, #0
+ 202 0060 61D0     		beq	.L1
+ 174:common/src/tx_queue_front_send.c ****             {
+ 175:common/src/tx_queue_front_send.c **** 
+ 176:common/src/tx_queue_front_send.c ****                 /* Call application queue send notification.  */
+ 177:common/src/tx_queue_front_send.c ****                 (queue_send_notify)(queue_ptr);
+ 203              		.loc 1 177 17 is_stmt 1 view .LVU70
+ 204 0062 2046     		mov	r0, r4
+ 205 0064 9847     		blx	r3
+ 206              	.LVL19:
+ 207              		.loc 1 177 17 is_stmt 0 view .LVU71
+ 208 0066 5EE0     		b	.L1
+ 209              	.LVL20:
+ 210              	.L3:
+ARM GAS  /tmp/ccLxM405.s 			page 18
+
+
+ 178:common/src/tx_queue_front_send.c ****             }
+ 179:common/src/tx_queue_front_send.c **** #endif
+ 180:common/src/tx_queue_front_send.c ****         }
+ 181:common/src/tx_queue_front_send.c ****         else
+ 182:common/src/tx_queue_front_send.c ****         {
+ 183:common/src/tx_queue_front_send.c **** 
+ 184:common/src/tx_queue_front_send.c ****             /* Thread suspended waiting for a message.  Remove it and copy this message
+ 185:common/src/tx_queue_front_send.c ****                into its storage area.  */
+ 186:common/src/tx_queue_front_send.c ****             thread_ptr =  queue_ptr -> tx_queue_suspension_list;
+ 211              		.loc 1 186 13 is_stmt 1 view .LVU72
+ 212              		.loc 1 186 24 is_stmt 0 view .LVU73
+ 213 0068 806A     		ldr	r0, [r0, #40]
+ 214              	.LVL21:
+ 187:common/src/tx_queue_front_send.c **** 
+ 188:common/src/tx_queue_front_send.c ****             /* See if this is the only suspended thread on the list.  */
+ 189:common/src/tx_queue_front_send.c ****             suspended_count--;
+ 215              		.loc 1 189 13 is_stmt 1 view .LVU74
+ 190:common/src/tx_queue_front_send.c ****             if (suspended_count == TX_NO_SUSPENSIONS)
+ 216              		.loc 1 190 13 view .LVU75
+ 217              		.loc 1 190 16 is_stmt 0 view .LVU76
+ 218 006a 013D     		subs	r5, r5, #1
+ 219              	.LVL22:
+ 220              		.loc 1 190 16 view .LVU77
+ 221 006c 0ED1     		bne	.L10
+ 191:common/src/tx_queue_front_send.c ****             {
+ 192:common/src/tx_queue_front_send.c **** 
+ 193:common/src/tx_queue_front_send.c ****                 /* Yes, the only suspended thread.  */
+ 194:common/src/tx_queue_front_send.c **** 
+ 195:common/src/tx_queue_front_send.c ****                 /* Update the head pointer.  */
+ 196:common/src/tx_queue_front_send.c ****                 queue_ptr -> tx_queue_suspension_list =  TX_NULL;
+ 222              		.loc 1 196 17 is_stmt 1 view .LVU78
+ 223              		.loc 1 196 55 is_stmt 0 view .LVU79
+ 224 006e 0023     		movs	r3, #0
+ 225 0070 A362     		str	r3, [r4, #40]
+ 226              	.LVL23:
+ 227              	.L11:
+ 197:common/src/tx_queue_front_send.c ****             }
+ 198:common/src/tx_queue_front_send.c ****             else
+ 199:common/src/tx_queue_front_send.c ****             {
+ 200:common/src/tx_queue_front_send.c **** 
+ 201:common/src/tx_queue_front_send.c ****                 /* At least one more thread is on the same expiration list.  */
+ 202:common/src/tx_queue_front_send.c **** 
+ 203:common/src/tx_queue_front_send.c ****                 /* Update the list head pointer.  */
+ 204:common/src/tx_queue_front_send.c ****                 queue_ptr -> tx_queue_suspension_list =  thread_ptr -> tx_thread_suspended_next;
+ 205:common/src/tx_queue_front_send.c **** 
+ 206:common/src/tx_queue_front_send.c ****                 /* Update the links of the adjacent threads.  */
+ 207:common/src/tx_queue_front_send.c ****                 next_thread =                            thread_ptr -> tx_thread_suspended_next;
+ 208:common/src/tx_queue_front_send.c ****                 queue_ptr -> tx_queue_suspension_list =  next_thread;
+ 209:common/src/tx_queue_front_send.c **** 
+ 210:common/src/tx_queue_front_send.c ****                 /* Update the links of the adjacent threads.  */
+ 211:common/src/tx_queue_front_send.c ****                 previous_thread =                               thread_ptr -> tx_thread_suspended_p
+ 212:common/src/tx_queue_front_send.c ****                 next_thread -> tx_thread_suspended_previous =   previous_thread;
+ 213:common/src/tx_queue_front_send.c ****                 previous_thread -> tx_thread_suspended_next =   next_thread;
+ 214:common/src/tx_queue_front_send.c ****             }
+ 215:common/src/tx_queue_front_send.c **** 
+ 216:common/src/tx_queue_front_send.c ****             /* Decrement the suspension count.  */
+ 217:common/src/tx_queue_front_send.c ****             queue_ptr -> tx_queue_suspended_count =  suspended_count;
+ARM GAS  /tmp/ccLxM405.s 			page 19
+
+
+ 228              		.loc 1 217 13 is_stmt 1 view .LVU80
+ 229              		.loc 1 217 51 is_stmt 0 view .LVU81
+ 230 0072 E562     		str	r5, [r4, #44]
+ 218:common/src/tx_queue_front_send.c **** 
+ 219:common/src/tx_queue_front_send.c ****             /* Prepare for resumption of the thread.  */
+ 220:common/src/tx_queue_front_send.c **** 
+ 221:common/src/tx_queue_front_send.c ****             /* Clear cleanup routine to avoid timeout.  */
+ 222:common/src/tx_queue_front_send.c ****             thread_ptr -> tx_thread_suspend_cleanup =  TX_NULL;
+ 231              		.loc 1 222 13 is_stmt 1 view .LVU82
+ 232              		.loc 1 222 53 is_stmt 0 view .LVU83
+ 233 0074 0023     		movs	r3, #0
+ 234 0076 8366     		str	r3, [r0, #104]
+ 223:common/src/tx_queue_front_send.c **** 
+ 224:common/src/tx_queue_front_send.c **** 
+ 225:common/src/tx_queue_front_send.c **** #ifndef TX_DISABLE_NOTIFY_CALLBACKS
+ 226:common/src/tx_queue_front_send.c **** 
+ 227:common/src/tx_queue_front_send.c ****             /* Pickup the notify callback routine for this queue.  */
+ 228:common/src/tx_queue_front_send.c ****             queue_send_notify =  queue_ptr -> tx_queue_send_notify;
+ 235              		.loc 1 228 13 is_stmt 1 view .LVU84
+ 236              		.loc 1 228 31 is_stmt 0 view .LVU85
+ 237 0078 A56B     		ldr	r5, [r4, #56]
+ 238              	.LVL24:
+ 229:common/src/tx_queue_front_send.c **** #endif
+ 230:common/src/tx_queue_front_send.c **** 
+ 231:common/src/tx_queue_front_send.c ****             /* Setup source and destination pointers.  */
+ 232:common/src/tx_queue_front_send.c ****             source =       TX_VOID_TO_ULONG_POINTER_CONVERT(source_ptr);
+ 239              		.loc 1 232 13 is_stmt 1 view .LVU86
+ 233:common/src/tx_queue_front_send.c ****             destination =  TX_VOID_TO_ULONG_POINTER_CONVERT(thread_ptr -> tx_thread_additional_susp
+ 240              		.loc 1 233 13 view .LVU87
+ 234:common/src/tx_queue_front_send.c ****             size =         queue_ptr -> tx_queue_message_size;
+ 241              		.loc 1 234 13 view .LVU88
+ 242              		.loc 1 234 18 is_stmt 0 view .LVU89
+ 243 007a A268     		ldr	r2, [r4, #8]
+ 244              	.LVL25:
+ 235:common/src/tx_queue_front_send.c **** 
+ 236:common/src/tx_queue_front_send.c ****             /* Copy message. Note that the source and destination pointers are
+ 237:common/src/tx_queue_front_send.c ****                incremented by the macro.  */
+ 238:common/src/tx_queue_front_send.c ****             TX_QUEUE_MESSAGE_COPY(source, destination, size)
+ 245              		.loc 1 238 13 is_stmt 1 view .LVU90
+ 246              		.loc 1 238 13 is_stmt 0 view .LVU91
+ 247 007c C36F     		ldr	r3, [r0, #124]
+ 248              	.LVL26:
+ 249              		.loc 1 238 13 view .LVU92
+ 250 007e 51F8046B 		ldr	r6, [r1], #4
+ 251              	.LVL27:
+ 252              		.loc 1 238 13 view .LVU93
+ 253 0082 43F8046B 		str	r6, [r3], #4
+ 254              	.LVL28:
+ 255              		.loc 1 238 13 is_stmt 1 view .LVU94
+ 256 0086 012A     		cmp	r2, #1
+ 257 0088 0AD8     		bhi	.L12
+ 258 008a 0BE0     		b	.L13
+ 259              	.LVL29:
+ 260              	.L10:
+ 204:common/src/tx_queue_front_send.c **** 
+ 261              		.loc 1 204 17 view .LVU95
+ 204:common/src/tx_queue_front_send.c **** 
+ARM GAS  /tmp/ccLxM405.s 			page 20
+
+
+ 262              		.loc 1 204 69 is_stmt 0 view .LVU96
+ 263 008c 036F     		ldr	r3, [r0, #112]
+ 204:common/src/tx_queue_front_send.c **** 
+ 264              		.loc 1 204 55 view .LVU97
+ 265 008e A362     		str	r3, [r4, #40]
+ 207:common/src/tx_queue_front_send.c ****                 queue_ptr -> tx_queue_suspension_list =  next_thread;
+ 266              		.loc 1 207 17 is_stmt 1 view .LVU98
+ 267              	.LVL30:
+ 208:common/src/tx_queue_front_send.c **** 
+ 268              		.loc 1 208 17 view .LVU99
+ 211:common/src/tx_queue_front_send.c ****                 next_thread -> tx_thread_suspended_previous =   previous_thread;
+ 269              		.loc 1 211 17 view .LVU100
+ 211:common/src/tx_queue_front_send.c ****                 next_thread -> tx_thread_suspended_previous =   previous_thread;
+ 270              		.loc 1 211 33 is_stmt 0 view .LVU101
+ 271 0090 426F     		ldr	r2, [r0, #116]
+ 272              	.LVL31:
+ 212:common/src/tx_queue_front_send.c ****                 previous_thread -> tx_thread_suspended_next =   next_thread;
+ 273              		.loc 1 212 17 is_stmt 1 view .LVU102
+ 212:common/src/tx_queue_front_send.c ****                 previous_thread -> tx_thread_suspended_next =   next_thread;
+ 274              		.loc 1 212 61 is_stmt 0 view .LVU103
+ 275 0092 5A67     		str	r2, [r3, #116]
+ 213:common/src/tx_queue_front_send.c ****             }
+ 276              		.loc 1 213 17 is_stmt 1 view .LVU104
+ 213:common/src/tx_queue_front_send.c ****             }
+ 277              		.loc 1 213 61 is_stmt 0 view .LVU105
+ 278 0094 1367     		str	r3, [r2, #112]
+ 279 0096 ECE7     		b	.L11
+ 280              	.LVL32:
+ 281              	.L14:
+ 282              		.loc 1 238 13 is_stmt 1 discriminator 3 view .LVU106
+ 283              		.loc 1 238 13 is_stmt 0 discriminator 3 view .LVU107
+ 284 0098 51F8046B 		ldr	r6, [r1], #4
+ 285              	.LVL33:
+ 286              		.loc 1 238 13 discriminator 3 view .LVU108
+ 287 009c 43F8046B 		str	r6, [r3], #4
+ 288              	.LVL34:
+ 289              	.L12:
+ 290              		.loc 1 238 13 is_stmt 1 discriminator 2 view .LVU109
+ 291              		.loc 1 238 13 is_stmt 0 discriminator 2 view .LVU110
+ 292 00a0 013A     		subs	r2, r2, #1
+ 293              	.LVL35:
+ 294              		.loc 1 238 13 discriminator 2 view .LVU111
+ 295 00a2 F9D1     		bne	.L14
+ 296              	.L13:
+ 239:common/src/tx_queue_front_send.c **** 
+ 240:common/src/tx_queue_front_send.c ****             /* Put return status into the thread control block.  */
+ 241:common/src/tx_queue_front_send.c ****             thread_ptr -> tx_thread_suspend_status =  TX_SUCCESS;
+ 297              		.loc 1 241 13 is_stmt 1 view .LVU112
+ 298              		.loc 1 241 52 is_stmt 0 view .LVU113
+ 299 00a4 0023     		movs	r3, #0
+ 300              	.LVL36:
+ 301              		.loc 1 241 52 view .LVU114
+ 302 00a6 C0F88430 		str	r3, [r0, #132]
+ 242:common/src/tx_queue_front_send.c **** 
+ 243:common/src/tx_queue_front_send.c **** #ifdef TX_NOT_INTERRUPTABLE
+ 244:common/src/tx_queue_front_send.c **** 
+ 245:common/src/tx_queue_front_send.c ****             /* Resume the thread!  */
+ARM GAS  /tmp/ccLxM405.s 			page 21
+
+
+ 246:common/src/tx_queue_front_send.c ****             _tx_thread_system_ni_resume(thread_ptr);
+ 247:common/src/tx_queue_front_send.c **** 
+ 248:common/src/tx_queue_front_send.c ****             /* Restore interrupts.  */
+ 249:common/src/tx_queue_front_send.c ****             TX_RESTORE
+ 250:common/src/tx_queue_front_send.c **** #else
+ 251:common/src/tx_queue_front_send.c **** 
+ 252:common/src/tx_queue_front_send.c ****             /* Temporarily disable preemption.  */
+ 253:common/src/tx_queue_front_send.c ****             _tx_thread_preempt_disable++;
+ 303              		.loc 1 253 13 is_stmt 1 view .LVU115
+ 304              		.loc 1 253 39 is_stmt 0 view .LVU116
+ 305 00aa 294A     		ldr	r2, .L24
+ 306              	.LVL37:
+ 307              		.loc 1 253 39 view .LVU117
+ 308 00ac 1368     		ldr	r3, [r2]
+ 309 00ae 0133     		adds	r3, r3, #1
+ 310 00b0 1360     		str	r3, [r2]
+ 254:common/src/tx_queue_front_send.c **** 
+ 255:common/src/tx_queue_front_send.c ****             /* Restore interrupts.  */
+ 256:common/src/tx_queue_front_send.c ****             TX_RESTORE
+ 311              		.loc 1 256 13 is_stmt 1 view .LVU118
+ 312              	.LVL38:
+ 313              	.LBB24:
+ 314              	.LBI24:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 315              		.loc 2 551 55 view .LVU119
+ 316              	.LBB25:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 317              		.loc 2 557 5 view .LVU120
+ 318              		.syntax unified
+ 319              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 320 00b2 8CF31088 		MSR  PRIMASK,ip
+ 321              	@ 0 "" 2
+ 322              	.LVL39:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 323              		.loc 2 557 5 is_stmt 0 view .LVU121
+ 324              		.thumb
+ 325              		.syntax unified
+ 326              	.LBE25:
+ 327              	.LBE24:
+ 257:common/src/tx_queue_front_send.c **** 
+ 258:common/src/tx_queue_front_send.c ****             /* Resume thread.  */
+ 259:common/src/tx_queue_front_send.c ****             _tx_thread_system_resume(thread_ptr);
+ 328              		.loc 1 259 13 is_stmt 1 view .LVU122
+ 329 00b6 FFF7FEFF 		bl	_tx_thread_system_resume
+ 330              	.LVL40:
+ 260:common/src/tx_queue_front_send.c **** #endif
+ 261:common/src/tx_queue_front_send.c **** 
+ 262:common/src/tx_queue_front_send.c **** #ifndef TX_DISABLE_NOTIFY_CALLBACKS
+ 263:common/src/tx_queue_front_send.c **** 
+ 264:common/src/tx_queue_front_send.c ****             /* Determine if a notify callback is required.  */
+ 265:common/src/tx_queue_front_send.c ****             if (queue_send_notify != TX_NULL)
+ 331              		.loc 1 265 13 view .LVU123
+ 332              		.loc 1 265 16 is_stmt 0 view .LVU124
+ 333 00ba 002D     		cmp	r5, #0
+ 334 00bc 45D0     		beq	.L20
+ 266:common/src/tx_queue_front_send.c ****             {
+ 267:common/src/tx_queue_front_send.c **** 
+ARM GAS  /tmp/ccLxM405.s 			page 22
+
+
+ 268:common/src/tx_queue_front_send.c ****                 /* Call application queue send notification.  */
+ 269:common/src/tx_queue_front_send.c ****                 (queue_send_notify)(queue_ptr);
+ 335              		.loc 1 269 17 is_stmt 1 view .LVU125
+ 336 00be 2046     		mov	r0, r4
+ 337 00c0 A847     		blx	r5
+ 338              	.LVL41:
+  91:common/src/tx_queue_front_send.c **** 
+ 339              		.loc 1 91 12 is_stmt 0 view .LVU126
+ 340 00c2 0025     		movs	r5, #0
+ 341              	.LVL42:
+  91:common/src/tx_queue_front_send.c **** 
+ 342              		.loc 1 91 12 view .LVU127
+ 343 00c4 2FE0     		b	.L1
+ 344              	.LVL43:
+ 345              	.L2:
+ 270:common/src/tx_queue_front_send.c ****             }
+ 271:common/src/tx_queue_front_send.c **** #endif
+ 272:common/src/tx_queue_front_send.c ****         }
+ 273:common/src/tx_queue_front_send.c ****     }
+ 274:common/src/tx_queue_front_send.c **** 
+ 275:common/src/tx_queue_front_send.c ****     /* Determine if the caller has requested suspension.  */
+ 276:common/src/tx_queue_front_send.c ****     else if (wait_option != TX_NO_WAIT)
+ 346              		.loc 1 276 10 is_stmt 1 view .LVU128
+ 347              		.loc 1 276 13 is_stmt 0 view .LVU129
+ 348 00c6 002A     		cmp	r2, #0
+ 349 00c8 3BD0     		beq	.L15
+ 277:common/src/tx_queue_front_send.c ****     {
+ 278:common/src/tx_queue_front_send.c **** 
+ 279:common/src/tx_queue_front_send.c ****         /* Determine if the preempt disable flag is non-zero.  */
+ 280:common/src/tx_queue_front_send.c ****         if (_tx_thread_preempt_disable != ((UINT) 0))
+ 350              		.loc 1 280 9 is_stmt 1 view .LVU130
+ 351              		.loc 1 280 40 is_stmt 0 view .LVU131
+ 352 00ca 214B     		ldr	r3, .L24
+ 353 00cc 1B68     		ldr	r3, [r3]
+ 354              		.loc 1 280 12 view .LVU132
+ 355 00ce 63BB     		cbnz	r3, .L23
+ 281:common/src/tx_queue_front_send.c ****         {
+ 282:common/src/tx_queue_front_send.c **** 
+ 283:common/src/tx_queue_front_send.c ****             /* Restore interrupts.  */
+ 284:common/src/tx_queue_front_send.c ****             TX_RESTORE
+ 285:common/src/tx_queue_front_send.c **** 
+ 286:common/src/tx_queue_front_send.c ****             /* Suspension is not allowed if the preempt disable flag is non-zero at this point - re
+ 287:common/src/tx_queue_front_send.c ****             status =  TX_QUEUE_FULL;
+ 288:common/src/tx_queue_front_send.c ****         }
+ 289:common/src/tx_queue_front_send.c ****         else
+ 290:common/src/tx_queue_front_send.c ****         {
+ 291:common/src/tx_queue_front_send.c **** 
+ 292:common/src/tx_queue_front_send.c ****             /* Yes, suspension is requested.  */
+ 293:common/src/tx_queue_front_send.c **** 
+ 294:common/src/tx_queue_front_send.c ****             /* Prepare for suspension of this thread.  */
+ 295:common/src/tx_queue_front_send.c **** 
+ 296:common/src/tx_queue_front_send.c ****             /* Pickup thread pointer.  */
+ 297:common/src/tx_queue_front_send.c ****             TX_THREAD_GET_CURRENT(thread_ptr)
+ 356              		.loc 1 297 13 is_stmt 1 view .LVU133
+ 357 00d0 204B     		ldr	r3, .L24+4
+ 358 00d2 1E68     		ldr	r6, [r3]
+ 359              	.LVL44:
+ARM GAS  /tmp/ccLxM405.s 			page 23
+
+
+ 298:common/src/tx_queue_front_send.c **** 
+ 299:common/src/tx_queue_front_send.c ****             /* Setup cleanup routine pointer.  */
+ 300:common/src/tx_queue_front_send.c ****             thread_ptr -> tx_thread_suspend_cleanup =  &(_tx_queue_cleanup);
+ 360              		.loc 1 300 13 view .LVU134
+ 361              		.loc 1 300 53 is_stmt 0 view .LVU135
+ 362 00d4 204B     		ldr	r3, .L24+8
+ 363 00d6 B366     		str	r3, [r6, #104]
+ 301:common/src/tx_queue_front_send.c **** 
+ 302:common/src/tx_queue_front_send.c ****             /* Setup cleanup information, i.e. this queue control
+ 303:common/src/tx_queue_front_send.c ****                block and the source pointer.  */
+ 304:common/src/tx_queue_front_send.c ****             thread_ptr -> tx_thread_suspend_control_block =    (VOID *) queue_ptr;
+ 364              		.loc 1 304 13 is_stmt 1 view .LVU136
+ 365              		.loc 1 304 59 is_stmt 0 view .LVU137
+ 366 00d8 F066     		str	r0, [r6, #108]
+ 305:common/src/tx_queue_front_send.c ****             thread_ptr -> tx_thread_additional_suspend_info =  (VOID *) source_ptr;
+ 367              		.loc 1 305 13 is_stmt 1 view .LVU138
+ 368              		.loc 1 305 61 is_stmt 0 view .LVU139
+ 369 00da F167     		str	r1, [r6, #124]
+ 306:common/src/tx_queue_front_send.c **** 
+ 307:common/src/tx_queue_front_send.c ****             /* Set the flag to true to indicate a queue front send suspension.  */
+ 308:common/src/tx_queue_front_send.c ****             thread_ptr -> tx_thread_suspend_option =           TX_TRUE;
+ 370              		.loc 1 308 13 is_stmt 1 view .LVU140
+ 371              		.loc 1 308 52 is_stmt 0 view .LVU141
+ 372 00dc 0123     		movs	r3, #1
+ 373 00de C6F88030 		str	r3, [r6, #128]
+ 309:common/src/tx_queue_front_send.c **** 
+ 310:common/src/tx_queue_front_send.c **** #ifndef TX_NOT_INTERRUPTABLE
+ 311:common/src/tx_queue_front_send.c **** 
+ 312:common/src/tx_queue_front_send.c ****             /* Increment the suspension sequence number, which is used to identify
+ 313:common/src/tx_queue_front_send.c ****                this suspension event.  */
+ 314:common/src/tx_queue_front_send.c ****             thread_ptr -> tx_thread_suspension_sequence++;
+ 374              		.loc 1 314 13 is_stmt 1 view .LVU142
+ 375              		.loc 1 314 24 is_stmt 0 view .LVU143
+ 376 00e2 D6F8B030 		ldr	r3, [r6, #176]
+ 377              		.loc 1 314 56 view .LVU144
+ 378 00e6 0133     		adds	r3, r3, #1
+ 379 00e8 C6F8B030 		str	r3, [r6, #176]
+ 315:common/src/tx_queue_front_send.c **** #endif
+ 316:common/src/tx_queue_front_send.c **** 
+ 317:common/src/tx_queue_front_send.c ****             /* Place this thread at the front of the suspension list, since it is a
+ 318:common/src/tx_queue_front_send.c ****                queue front send suspension.  */
+ 319:common/src/tx_queue_front_send.c ****             if (suspended_count == TX_NO_SUSPENSIONS)
+ 380              		.loc 1 319 13 is_stmt 1 view .LVU145
+ 381              		.loc 1 319 16 is_stmt 0 view .LVU146
+ 382 00ec 0DBB     		cbnz	r5, .L17
+ 320:common/src/tx_queue_front_send.c ****             {
+ 321:common/src/tx_queue_front_send.c **** 
+ 322:common/src/tx_queue_front_send.c ****                 /* No other threads are suspended.  Setup the head pointer and
+ 323:common/src/tx_queue_front_send.c ****                    just setup this threads pointers to itself.  */
+ 324:common/src/tx_queue_front_send.c ****                 queue_ptr -> tx_queue_suspension_list =         thread_ptr;
+ 383              		.loc 1 324 17 is_stmt 1 view .LVU147
+ 384              		.loc 1 324 55 is_stmt 0 view .LVU148
+ 385 00ee 8662     		str	r6, [r0, #40]
+ 325:common/src/tx_queue_front_send.c ****                 thread_ptr -> tx_thread_suspended_next =        thread_ptr;
+ 386              		.loc 1 325 17 is_stmt 1 view .LVU149
+ 387              		.loc 1 325 56 is_stmt 0 view .LVU150
+ 388 00f0 3667     		str	r6, [r6, #112]
+ARM GAS  /tmp/ccLxM405.s 			page 24
+
+
+ 326:common/src/tx_queue_front_send.c ****                 thread_ptr -> tx_thread_suspended_previous =    thread_ptr;
+ 389              		.loc 1 326 17 is_stmt 1 view .LVU151
+ 390              		.loc 1 326 60 is_stmt 0 view .LVU152
+ 391 00f2 7667     		str	r6, [r6, #116]
+ 392              	.LVL45:
+ 393              	.L18:
+ 327:common/src/tx_queue_front_send.c ****             }
+ 328:common/src/tx_queue_front_send.c ****             else
+ 329:common/src/tx_queue_front_send.c ****             {
+ 330:common/src/tx_queue_front_send.c **** 
+ 331:common/src/tx_queue_front_send.c ****                 /* This list is not NULL, add current thread to the end. */
+ 332:common/src/tx_queue_front_send.c ****                 next_thread =                                   queue_ptr -> tx_queue_suspension_li
+ 333:common/src/tx_queue_front_send.c ****                 thread_ptr -> tx_thread_suspended_next =        next_thread;
+ 334:common/src/tx_queue_front_send.c ****                 previous_thread =                               next_thread -> tx_thread_suspended_
+ 335:common/src/tx_queue_front_send.c ****                 thread_ptr -> tx_thread_suspended_previous =    previous_thread;
+ 336:common/src/tx_queue_front_send.c ****                 previous_thread -> tx_thread_suspended_next =   thread_ptr;
+ 337:common/src/tx_queue_front_send.c ****                 next_thread -> tx_thread_suspended_previous =   thread_ptr;
+ 338:common/src/tx_queue_front_send.c **** 
+ 339:common/src/tx_queue_front_send.c ****                 /* Update the suspension list to put this thread in front, which will put
+ 340:common/src/tx_queue_front_send.c ****                    the message that was removed in the proper relative order when room is
+ 341:common/src/tx_queue_front_send.c ****                    made in the queue.  */
+ 342:common/src/tx_queue_front_send.c ****                 queue_ptr -> tx_queue_suspension_list =         thread_ptr;
+ 343:common/src/tx_queue_front_send.c ****             }
+ 344:common/src/tx_queue_front_send.c **** 
+ 345:common/src/tx_queue_front_send.c ****             /* Increment the suspended thread count.  */
+ 346:common/src/tx_queue_front_send.c ****             queue_ptr -> tx_queue_suspended_count =  suspended_count + ((UINT) 1);
+ 394              		.loc 1 346 13 is_stmt 1 view .LVU153
+ 395              		.loc 1 346 70 is_stmt 0 view .LVU154
+ 396 00f4 0135     		adds	r5, r5, #1
+ 397              	.LVL46:
+ 398              		.loc 1 346 51 view .LVU155
+ 399 00f6 E562     		str	r5, [r4, #44]
+ 347:common/src/tx_queue_front_send.c **** 
+ 348:common/src/tx_queue_front_send.c ****             /* Set the state to suspended.  */
+ 349:common/src/tx_queue_front_send.c ****             thread_ptr -> tx_thread_state =    TX_QUEUE_SUSP;
+ 400              		.loc 1 349 13 is_stmt 1 view .LVU156
+ 401              		.loc 1 349 43 is_stmt 0 view .LVU157
+ 402 00f8 0523     		movs	r3, #5
+ 403 00fa 3363     		str	r3, [r6, #48]
+ 350:common/src/tx_queue_front_send.c **** 
+ 351:common/src/tx_queue_front_send.c **** #ifndef TX_DISABLE_NOTIFY_CALLBACKS
+ 352:common/src/tx_queue_front_send.c **** 
+ 353:common/src/tx_queue_front_send.c ****             /* Pickup the notify callback routine for this queue.  */
+ 354:common/src/tx_queue_front_send.c ****             queue_send_notify =  queue_ptr -> tx_queue_send_notify;
+ 404              		.loc 1 354 13 is_stmt 1 view .LVU158
+ 405              		.loc 1 354 31 is_stmt 0 view .LVU159
+ 406 00fc A56B     		ldr	r5, [r4, #56]
+ 407              	.LVL47:
+ 355:common/src/tx_queue_front_send.c **** #endif
+ 356:common/src/tx_queue_front_send.c **** 
+ 357:common/src/tx_queue_front_send.c **** #ifdef TX_NOT_INTERRUPTABLE
+ 358:common/src/tx_queue_front_send.c **** 
+ 359:common/src/tx_queue_front_send.c ****             /* Call actual non-interruptable thread suspension routine.  */
+ 360:common/src/tx_queue_front_send.c ****             _tx_thread_system_ni_suspend(thread_ptr, wait_option);
+ 361:common/src/tx_queue_front_send.c **** 
+ 362:common/src/tx_queue_front_send.c ****             /* Restore interrupts.  */
+ 363:common/src/tx_queue_front_send.c ****             TX_RESTORE
+ARM GAS  /tmp/ccLxM405.s 			page 25
+
+
+ 364:common/src/tx_queue_front_send.c **** #else
+ 365:common/src/tx_queue_front_send.c **** 
+ 366:common/src/tx_queue_front_send.c ****             /* Set the suspending flag.  */
+ 367:common/src/tx_queue_front_send.c ****             thread_ptr -> tx_thread_suspending =  TX_TRUE;
+ 408              		.loc 1 367 13 is_stmt 1 view .LVU160
+ 409              		.loc 1 367 48 is_stmt 0 view .LVU161
+ 410 00fe 0123     		movs	r3, #1
+ 411 0100 B363     		str	r3, [r6, #56]
+ 368:common/src/tx_queue_front_send.c **** 
+ 369:common/src/tx_queue_front_send.c ****             /* Setup the timeout period.  */
+ 370:common/src/tx_queue_front_send.c ****             thread_ptr -> tx_thread_timer.tx_timer_internal_remaining_ticks =  wait_option;
+ 412              		.loc 1 370 13 is_stmt 1 view .LVU162
+ 413              		.loc 1 370 77 is_stmt 0 view .LVU163
+ 414 0102 F264     		str	r2, [r6, #76]
+ 371:common/src/tx_queue_front_send.c **** 
+ 372:common/src/tx_queue_front_send.c ****             /* Temporarily disable preemption.  */
+ 373:common/src/tx_queue_front_send.c ****             _tx_thread_preempt_disable++;
+ 415              		.loc 1 373 13 is_stmt 1 view .LVU164
+ 416              		.loc 1 373 39 is_stmt 0 view .LVU165
+ 417 0104 124A     		ldr	r2, .L24
+ 418              	.LVL48:
+ 419              		.loc 1 373 39 view .LVU166
+ 420 0106 1368     		ldr	r3, [r2]
+ 421 0108 0133     		adds	r3, r3, #1
+ 422 010a 1360     		str	r3, [r2]
+ 374:common/src/tx_queue_front_send.c **** 
+ 375:common/src/tx_queue_front_send.c ****             /* Restore interrupts.  */
+ 376:common/src/tx_queue_front_send.c ****             TX_RESTORE
+ 423              		.loc 1 376 13 is_stmt 1 view .LVU167
+ 424              	.LVL49:
+ 425              	.LBB26:
+ 426              	.LBI26:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 427              		.loc 2 551 55 view .LVU168
+ 428              	.LBB27:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 429              		.loc 2 557 5 view .LVU169
+ 430              		.syntax unified
+ 431              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 432 010c 8CF31088 		MSR  PRIMASK,ip
+ 433              	@ 0 "" 2
+ 434              	.LVL50:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 435              		.loc 2 557 5 is_stmt 0 view .LVU170
+ 436              		.thumb
+ 437              		.syntax unified
+ 438              	.LBE27:
+ 439              	.LBE26:
+ 377:common/src/tx_queue_front_send.c **** 
+ 378:common/src/tx_queue_front_send.c ****             /* Call actual thread suspension routine.  */
+ 379:common/src/tx_queue_front_send.c ****             _tx_thread_system_suspend(thread_ptr);
+ 440              		.loc 1 379 13 is_stmt 1 view .LVU171
+ 441 0110 3046     		mov	r0, r6
+ 442              	.LVL51:
+ 443              		.loc 1 379 13 is_stmt 0 view .LVU172
+ 444 0112 FFF7FEFF 		bl	_tx_thread_system_suspend
+ 445              	.LVL52:
+ARM GAS  /tmp/ccLxM405.s 			page 26
+
+
+ 380:common/src/tx_queue_front_send.c **** #endif
+ 381:common/src/tx_queue_front_send.c **** 
+ 382:common/src/tx_queue_front_send.c **** #ifndef TX_DISABLE_NOTIFY_CALLBACKS
+ 383:common/src/tx_queue_front_send.c **** 
+ 384:common/src/tx_queue_front_send.c ****             /* Determine if a notify callback is required.  */
+ 385:common/src/tx_queue_front_send.c ****             if (thread_ptr -> tx_thread_suspend_status == TX_SUCCESS)
+ 446              		.loc 1 385 13 is_stmt 1 view .LVU173
+ 447              		.loc 1 385 28 is_stmt 0 view .LVU174
+ 448 0116 D6F88430 		ldr	r3, [r6, #132]
+ 449              		.loc 1 385 16 view .LVU175
+ 450 011a 13B9     		cbnz	r3, .L19
+ 386:common/src/tx_queue_front_send.c ****             {
+ 387:common/src/tx_queue_front_send.c **** 
+ 388:common/src/tx_queue_front_send.c ****                 /* Check for a notify callback.  */
+ 389:common/src/tx_queue_front_send.c ****                 if (queue_send_notify != TX_NULL)
+ 451              		.loc 1 389 17 is_stmt 1 view .LVU176
+ 452              		.loc 1 389 20 is_stmt 0 view .LVU177
+ 453 011c 0DB1     		cbz	r5, .L19
+ 390:common/src/tx_queue_front_send.c ****                 {
+ 391:common/src/tx_queue_front_send.c **** 
+ 392:common/src/tx_queue_front_send.c ****                     /* Call application queue send notification.  */
+ 393:common/src/tx_queue_front_send.c ****                     (queue_send_notify)(queue_ptr);
+ 454              		.loc 1 393 21 is_stmt 1 view .LVU178
+ 455 011e 2046     		mov	r0, r4
+ 456 0120 A847     		blx	r5
+ 457              	.LVL53:
+ 458              	.L19:
+ 394:common/src/tx_queue_front_send.c ****                 }
+ 395:common/src/tx_queue_front_send.c ****             }
+ 396:common/src/tx_queue_front_send.c **** #endif
+ 397:common/src/tx_queue_front_send.c **** 
+ 398:common/src/tx_queue_front_send.c ****             /* Return the completion status.  */
+ 399:common/src/tx_queue_front_send.c ****             status =  thread_ptr -> tx_thread_suspend_status;
+ 459              		.loc 1 399 13 view .LVU179
+ 460              		.loc 1 399 20 is_stmt 0 view .LVU180
+ 461 0122 D6F88450 		ldr	r5, [r6, #132]
+ 462              	.LVL54:
+ 463              	.L1:
+ 400:common/src/tx_queue_front_send.c ****         }
+ 401:common/src/tx_queue_front_send.c ****     }
+ 402:common/src/tx_queue_front_send.c ****     else
+ 403:common/src/tx_queue_front_send.c ****     {
+ 404:common/src/tx_queue_front_send.c **** 
+ 405:common/src/tx_queue_front_send.c ****         /* Restore interrupts.  */
+ 406:common/src/tx_queue_front_send.c ****         TX_RESTORE
+ 407:common/src/tx_queue_front_send.c **** 
+ 408:common/src/tx_queue_front_send.c ****         /* No room in queue and no suspension requested, return error completion.  */
+ 409:common/src/tx_queue_front_send.c ****         status =  TX_QUEUE_FULL;
+ 410:common/src/tx_queue_front_send.c ****     }
+ 411:common/src/tx_queue_front_send.c **** 
+ 412:common/src/tx_queue_front_send.c ****     /* Return completion status.  */
+ 413:common/src/tx_queue_front_send.c ****     return(status);
+ 414:common/src/tx_queue_front_send.c **** }
+ 464              		.loc 1 414 1 view .LVU181
+ 465 0126 2846     		mov	r0, r5
+ 466 0128 70BD     		pop	{r4, r5, r6, pc}
+ 467              	.LVL55:
+ARM GAS  /tmp/ccLxM405.s 			page 27
+
+
+ 468              	.L23:
+ 284:common/src/tx_queue_front_send.c **** 
+ 469              		.loc 1 284 13 is_stmt 1 view .LVU182
+ 470              	.LBB28:
+ 471              	.LBI28:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 472              		.loc 2 551 55 view .LVU183
+ 473              	.LBB29:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 474              		.loc 2 557 5 view .LVU184
+ 475              		.syntax unified
+ 476              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 477 012a 8CF31088 		MSR  PRIMASK,ip
+ 478              	@ 0 "" 2
+ 479              	.LVL56:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 480              		.loc 2 557 5 is_stmt 0 view .LVU185
+ 481              		.thumb
+ 482              		.syntax unified
+ 483              	.LBE29:
+ 484              	.LBE28:
+ 287:common/src/tx_queue_front_send.c ****         }
+ 485              		.loc 1 287 13 is_stmt 1 view .LVU186
+ 287:common/src/tx_queue_front_send.c ****         }
+ 486              		.loc 1 287 20 is_stmt 0 view .LVU187
+ 487 012e 0B25     		movs	r5, #11
+ 488              	.LVL57:
+ 287:common/src/tx_queue_front_send.c ****         }
+ 489              		.loc 1 287 20 view .LVU188
+ 490 0130 F9E7     		b	.L1
+ 491              	.LVL58:
+ 492              	.L17:
+ 332:common/src/tx_queue_front_send.c ****                 thread_ptr -> tx_thread_suspended_next =        next_thread;
+ 493              		.loc 1 332 17 is_stmt 1 view .LVU189
+ 332:common/src/tx_queue_front_send.c ****                 thread_ptr -> tx_thread_suspended_next =        next_thread;
+ 494              		.loc 1 332 29 is_stmt 0 view .LVU190
+ 495 0132 836A     		ldr	r3, [r0, #40]
+ 496              	.LVL59:
+ 333:common/src/tx_queue_front_send.c ****                 previous_thread =                               next_thread -> tx_thread_suspended_
+ 497              		.loc 1 333 17 is_stmt 1 view .LVU191
+ 333:common/src/tx_queue_front_send.c ****                 previous_thread =                               next_thread -> tx_thread_suspended_
+ 498              		.loc 1 333 56 is_stmt 0 view .LVU192
+ 499 0134 3367     		str	r3, [r6, #112]
+ 334:common/src/tx_queue_front_send.c ****                 thread_ptr -> tx_thread_suspended_previous =    previous_thread;
+ 500              		.loc 1 334 17 is_stmt 1 view .LVU193
+ 334:common/src/tx_queue_front_send.c ****                 thread_ptr -> tx_thread_suspended_previous =    previous_thread;
+ 501              		.loc 1 334 33 is_stmt 0 view .LVU194
+ 502 0136 596F     		ldr	r1, [r3, #116]
+ 503              	.LVL60:
+ 335:common/src/tx_queue_front_send.c ****                 previous_thread -> tx_thread_suspended_next =   thread_ptr;
+ 504              		.loc 1 335 17 is_stmt 1 view .LVU195
+ 335:common/src/tx_queue_front_send.c ****                 previous_thread -> tx_thread_suspended_next =   thread_ptr;
+ 505              		.loc 1 335 60 is_stmt 0 view .LVU196
+ 506 0138 7167     		str	r1, [r6, #116]
+ 336:common/src/tx_queue_front_send.c ****                 next_thread -> tx_thread_suspended_previous =   thread_ptr;
+ 507              		.loc 1 336 17 is_stmt 1 view .LVU197
+ 336:common/src/tx_queue_front_send.c ****                 next_thread -> tx_thread_suspended_previous =   thread_ptr;
+ARM GAS  /tmp/ccLxM405.s 			page 28
+
+
+ 508              		.loc 1 336 61 is_stmt 0 view .LVU198
+ 509 013a 0E67     		str	r6, [r1, #112]
+ 510              	.LVL61:
+ 337:common/src/tx_queue_front_send.c **** 
+ 511              		.loc 1 337 17 is_stmt 1 view .LVU199
+ 337:common/src/tx_queue_front_send.c **** 
+ 512              		.loc 1 337 61 is_stmt 0 view .LVU200
+ 513 013c 5E67     		str	r6, [r3, #116]
+ 342:common/src/tx_queue_front_send.c ****             }
+ 514              		.loc 1 342 17 is_stmt 1 view .LVU201
+ 342:common/src/tx_queue_front_send.c ****             }
+ 515              		.loc 1 342 55 is_stmt 0 view .LVU202
+ 516 013e 8662     		str	r6, [r0, #40]
+ 517 0140 D8E7     		b	.L18
+ 518              	.LVL62:
+ 519              	.L15:
+ 406:common/src/tx_queue_front_send.c **** 
+ 520              		.loc 1 406 9 is_stmt 1 view .LVU203
+ 521              	.LBB30:
+ 522              	.LBI30:
+ 551:ports/cortex_m4/gnu/inc/tx_port.h **** {
+ 523              		.loc 2 551 55 view .LVU204
+ 524              	.LBB31:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 525              		.loc 2 557 5 view .LVU205
+ 526              		.syntax unified
+ 527              	@ 557 "ports/cortex_m4/gnu/inc/tx_port.h" 1
+ 528 0142 8CF31088 		MSR  PRIMASK,ip
+ 529              	@ 0 "" 2
+ 530              	.LVL63:
+ 557:ports/cortex_m4/gnu/inc/tx_port.h **** #endif
+ 531              		.loc 2 557 5 is_stmt 0 view .LVU206
+ 532              		.thumb
+ 533              		.syntax unified
+ 534              	.LBE31:
+ 535              	.LBE30:
+ 409:common/src/tx_queue_front_send.c ****     }
+ 536              		.loc 1 409 9 is_stmt 1 view .LVU207
+ 409:common/src/tx_queue_front_send.c ****     }
+ 537              		.loc 1 409 16 is_stmt 0 view .LVU208
+ 538 0146 0B25     		movs	r5, #11
+ 539              	.LVL64:
+ 409:common/src/tx_queue_front_send.c ****     }
+ 540              		.loc 1 409 16 view .LVU209
+ 541 0148 EDE7     		b	.L1
+ 542              	.LVL65:
+ 543              	.L20:
+  91:common/src/tx_queue_front_send.c **** 
+ 544              		.loc 1 91 12 view .LVU210
+ 545 014a 0025     		movs	r5, #0
+ 546              	.LVL66:
+ 413:common/src/tx_queue_front_send.c **** }
+ 547              		.loc 1 413 5 is_stmt 1 view .LVU211
+ 413:common/src/tx_queue_front_send.c **** }
+ 548              		.loc 1 413 11 is_stmt 0 view .LVU212
+ 549 014c EBE7     		b	.L1
+ 550              	.L25:
+ARM GAS  /tmp/ccLxM405.s 			page 29
+
+
+ 551 014e 00BF     		.align	2
+ 552              	.L24:
+ 553 0150 00000000 		.word	_tx_thread_preempt_disable
+ 554 0154 00000000 		.word	_tx_thread_current_ptr
+ 555 0158 00000000 		.word	_tx_queue_cleanup
+ 556              		.cfi_endproc
+ 557              	.LFE8:
+ 559              		.text
+ 560              	.Letext0:
+ 561              		.file 3 "common/inc/tx_api.h"
+ 562              		.file 4 "common/inc/tx_thread.h"
+ 563              		.file 5 "common/inc/tx_queue.h"
+ARM GAS  /tmp/ccLxM405.s 			page 30
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tx_queue_front_send.c
+     /tmp/ccLxM405.s:21     .text._tx_queue_front_send:00000000 $t
+     /tmp/ccLxM405.s:27     .text._tx_queue_front_send:00000000 _tx_queue_front_send
+     /tmp/ccLxM405.s:553    .text._tx_queue_front_send:00000150 $d
+
+UNDEFINED SYMBOLS
+_tx_thread_system_resume
+_tx_thread_system_suspend
+_tx_thread_preempt_disable
+_tx_thread_current_ptr
+_tx_queue_cleanup
