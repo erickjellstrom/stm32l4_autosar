@@ -1,4 +1,0 @@
-/home/johan/dev/stm32/b-l475e/stm32l4_autosar/build/CMakeFiles/stm32l4_autosar.elf.dir
-/home/johan/dev/stm32/b-l475e/stm32l4_autosar/build/CMakeFiles/flash.dir
-/home/johan/dev/stm32/b-l475e/stm32l4_autosar/build/CMakeFiles/edit_cache.dir
-/home/johan/dev/stm32/b-l475e/stm32l4_autosar/build/CMakeFiles/rebuild_cache.dir

@@ -33,6 +33,6 @@ static void Task_100ms(ULONG arg)
 void Rte_Start(void)
 {
     Swc_Blinker_Init();
-//    tx_thread_create(&t10,  "10ms",  Task_10ms,  0, stk10,  sizeof(stk10),  5, 5, TX_NO_TIME_SLICE, TX_AUTO_START);
+    tx_thread_create(&t10,  "10ms",  Task_10ms,  0, stk10,  sizeof(stk10),  5, 5, TX_NO_TIME_SLICE, TX_AUTO_START);
     tx_thread_create(&t100, "100ms", Task_100ms, 0, stk100, sizeof(stk100), 6, 6, TX_NO_TIME_SLICE, TX_AUTO_START);
 }

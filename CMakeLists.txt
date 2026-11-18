@@ -42,6 +42,12 @@ add_executable(${PROJECT_NAME}.elf
     src/RTE/Rte_Start.c
     src/RTE/Rte.c
     src/SWC/Swc_Blinker.c
+    src/MCAL/Fls.c
+    src/Services/NvM.c
+    src/Services/BswM.c
+    src/Services/EcuM.c
+    src/Config/NvM_Cfg.c
+    src/Config/BswM_Cfg.c
     # Assembly Sources
     src/startup_stm32l475xx.s
     src/tx_initialize_low_level.S
@@ -53,10 +59,12 @@ target_include_directories(${PROJECT_NAME}.elf PRIVATE
     src/drivers/CMSIS/Device/ST/STM32L4xx/Include
     src/drivers/CMSIS/Core/Include
     src/Common
+    src/Config
     src/ECUAL
     src/MCAL
     src/RTE
     src/SWC
+    src/Services
     src/threadx/common/inc
     src/threadx/app
     src/threadx/ports/cortex_m4/gnu/inc
