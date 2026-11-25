@@ -9,6 +9,5 @@ void tx_application_define(void *first_unused_memory)
 
 int main(void)
 {
-    EcuM_Init();       /* does not return */
-    for (;;) {}
+    EcuM_Init();       /* does not return */ for (;;) {}
 }

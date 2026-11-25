@@ -33,12 +33,12 @@ add_executable(${PROJECT_NAME}.elf
     src/system_stm32l4xx.c
     src/sysmem.c
     src/syscalls.c
-    src/uart.c
     src/timer.c
     src/Config/Port_Cfg.c
     src/ECUAL/IoHwAb.c
     src/MCAL/Dio.c
     src/MCAL/Port.c
+    src/MCAL/Uart.c
     src/RTE/Rte_Start.c
     src/RTE/Rte.c
     src/SWC/Swc_Blinker.c
@@ -46,8 +46,10 @@ add_executable(${PROJECT_NAME}.elf
     src/Services/NvM.c
     src/Services/BswM.c
     src/Services/EcuM.c
+    src/Services/Log.c
     src/Config/NvM_Cfg.c
     src/Config/BswM_Cfg.c
+    src/Config/Uart_Cfg.c
     # Assembly Sources
     src/startup_stm32l475xx.s
     src/tx_initialize_low_level.S

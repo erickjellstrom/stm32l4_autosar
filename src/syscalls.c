@@ -31,15 +31,13 @@
 #include <sys/times.h>
 
 #include "stm32l475xx.h"
+#include "Log.h"
 
-// The standard library calls __io_putchar when you use printf.
-// We override it to push characters out of the USART1 data register.
-int __io_putchar(int ch) {
-    // Wait until the Transmit Data Register is empty (TXE bit becomes 1)
-    while (!(USART1->ISR & USART_ISR_TXE));
-    
-    // Write the character to the data register
-    USART1->TDR = (ch & 0xFF);
+// printf() output goes into the Log ring buffer (never blocks, drained by the USART1 TX interrupt).
+int __io_putchar(int ch)
+{
+    char c = (char)ch;
+    Log_WriteRaw(&c, 1u);
     return ch;
 }
 
@@ -89,15 +87,10 @@ __attribute__((weak)) int _read(int file, char *ptr, int len)
   return len;
 }
 
-__attribute__((weak)) int _write(int file, char *ptr, int len)
+int _write(int file, char *ptr, int len)
 {
   (void)file;
-  int DataIdx;
-
-  for (DataIdx = 0; DataIdx < len; DataIdx++)
-  {
-    __io_putchar(*ptr++);
-  }
+  Log_WriteRaw(ptr, (uint32_t)len);
   return len;
 }
 

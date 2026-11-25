@@ -3,7 +3,7 @@
 #include "tx_api.h"
 #include "Swc_Blinker.h"
 
-#define STACK_SZ 1024
+#define STACK_SZ 2048   /* LOG_x() formats on the caller's stack */
 static TX_THREAD t10, t100;
 static ULONG stk10[STACK_SZ/4], stk100[STACK_SZ/4];
 

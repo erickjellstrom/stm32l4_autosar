@@ -18,6 +18,10 @@ void Port_Init(const Port_ConfigType *cfg)
         uint32 pin = c->channel & 0x0Fu;
 
         if (c->mode == 1u) Dio_WriteChannel(c->channel, c->initLevel);
+        if (c->mode == 2u) {
+            uint32 sh = (pin & 7u) * 4u;
+            p->AFR[pin >> 3] = (p->AFR[pin >> 3] & ~(0xFu << sh)) | ((uint32)c->af << sh);
+        }
         p->MODER = (p->MODER & ~(3u << (pin * 2u))) | ((uint32)c->mode << (pin * 2u));
     }
 }

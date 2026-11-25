@@ -3,6 +3,8 @@
 #include "Port.h"
 #include "NvM.h"
 #include "BswM.h"
+#include "Uart.h"
+#include "Log.h"
 #include "Rte.h"
 #include "stm32l475xx.h"
 
@@ -16,11 +18,13 @@ static volatile EcuM_StateType state = ECUM_STATE_STARTUP;
 
 static void EcuM_StartupTwo(void)
 {
-    (void)NvM_Init();          /* later: report failures to Det/Dem */
-    (void)NvM_ReadAll();
+    LOG_INFO("EcuM", "StartupTwo, reset cause RCC_CSR=0x%08lx", (unsigned long)RCC->CSR);
+    if (NvM_Init() != E_OK)    LOG_ERROR("NvM", "NvM_Init failed");
+    if (NvM_ReadAll() != E_OK) LOG_ERROR("NvM", "NvM_ReadAll failed");
     BswM_Init();
     Rte_Start();               /* SWC init + application threads */
     state = ECUM_STATE_RUN;
+    LOG_INFO("EcuM", "RUN");
 }
 
 static void Task_Bsw(ULONG arg)
@@ -37,6 +41,9 @@ void EcuM_Init(void)
 {
 //    SystemClock_Config();
     Port_Init(&Port_Config);
+    Log_Init();
+    Uart_Init(&Uart_Config);
+    LOG_INFO("EcuM", "Init done, starting ThreadX");
     tx_kernel_enter();
 }
 
@@ -49,7 +56,11 @@ void EcuM_CreateTasks(void)
 void EcuM_PerformReset(void)
 {
     state = ECUM_STATE_SHUTDOWN;
-    (void)NvM_WriteAll();
+    LOG_INFO("EcuM", "Shutdown: NvM_WriteAll, reset");
+    if (NvM_WriteAll() != E_OK) LOG_ERROR("NvM", "NvM_WriteAll failed");
+    for (uint8 i = 0u; (i < 50u) && Log_Pending(); i++) {   /* let the UART drain, max ~500 ms */
+        tx_thread_sleep(1u);
+    }
     NVIC_SystemReset();
 }
 
