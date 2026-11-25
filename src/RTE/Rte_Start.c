@@ -2,6 +2,7 @@
 /* RTE/Rte_Start.c */
 #include "tx_api.h"
 #include "Swc_Blinker.h"
+#include "Swc_Msg.h"
 
 #define STACK_SZ 2048   /* LOG_x() formats on the caller's stack */
 static TX_THREAD t10, t100;
@@ -25,6 +26,7 @@ static void Task_100ms(ULONG arg)
     ULONG next = tx_time_get();
     for (;;) {
         Swc_Blinker_Run_100ms();
+        Swc_Msg_Run_100ms();
         next += TX_TIMER_TICKS_PER_SECOND / 10;
         tx_thread_sleep(next - tx_time_get());
     }
