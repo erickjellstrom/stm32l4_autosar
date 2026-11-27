@@ -3,6 +3,9 @@ cmake_minimum_required(VERSION 3.20)
 # 1. Project Configuration
 project(stm32l4_autosar LANGUAGES C ASM)
 
+# Write build/compile_commands.json for clangd (editor uses the real flags)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build type" FORCE)
 endif()
@@ -94,9 +97,7 @@ target_link_options(${PROJECT_NAME}.elf PRIVATE
 # Link Precompiled ThreadX static library along with standard C and math math libraries
 target_link_libraries(${PROJECT_NAME}.elf PRIVATE
     ${THREADX_LIB}
-    c
-    m
-    nosys
+    -lm
 )
 
 # 8. Post-Build Commands: Hex, Bin, and Size Report

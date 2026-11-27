@@ -1,0 +1,11 @@
+{
+    // clangd is the C language server; cpptools stays installed for debugging only
+    "C_Cpp.intelliSenseEngine": "disabled",
+
+    "clangd.arguments": [
+        // Let clangd ask the cross-compiler for its newlib system headers and target
+        "--query-driver=/usr/bin/arm-none-eabi-gcc",
+        "--background-index",
+        "--header-insertion=never"
+    ]
+}
