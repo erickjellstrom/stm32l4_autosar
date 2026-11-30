@@ -4,7 +4,7 @@
         {
             "name": "Flash and Debug stm32l4 AUTOSAR",
             "cwd": "${workspaceFolder}",
-            "executable": "./build/${workspaceFolderBasename}.elf",
+            "executable": "./build-docker/${workspaceFolderBasename}.elf",
             "request": "launch",
             "type": "cortex-debug",
             "runToEntryPoint": "main",
