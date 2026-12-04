@@ -1,6 +1,7 @@
 #include "NvM.h"
 #include "NvM_Cfg.h"
 #include "Fls.h"
+#include "BswM.h"
 #include <string.h>
 
 #define PAGE_A        NVM_FLASH_PAGE_A
@@ -180,6 +181,7 @@ Std_ReturnType NvM_ReadAll(void)
         else
             memset(d->ramMirror, 0, d->length);
     }
+    BswM_NvM_CurrentJobMode(NVM_SID_READ_ALL, NVM_REQ_OK);
     return E_OK;
 }
 
@@ -190,6 +192,7 @@ Std_ReturnType NvM_WriteAll(void)
     Std_ReturnType ret = E_OK;
     for (uint8 i = 0; i < NVM_NUM_BLOCKS; i++)
         if (dirty[i] && (WriteRecord(i) != E_OK)) ret = E_NOT_OK;
+    BswM_NvM_CurrentJobMode(NVM_SID_WRITE_ALL, (ret == E_OK) ? NVM_REQ_OK : NVM_REQ_NOT_OK);
     return ret;
 }
 
