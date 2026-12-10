@@ -46,6 +46,7 @@ add_executable(${PROJECT_NAME}.elf
     src/RTE/Rte.c
     src/SWC/Swc_Blinker.c
     src/SWC/Swc_Msg.c
+    src/SWC/Swc_Switch.c
     src/MCAL/Fls.c
     src/Services/NvM.c
     src/Services/BswM.c

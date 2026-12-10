@@ -1,10 +1,17 @@
 
 /* RTE/Rte.c */
+#include "Rte_Swc_Switch.h"
 #include "Rte_Swc_Blinker.h"
 #include "IoHwAb.h"
 
 #include "NvM.h"
 #include "NvM_Cfg.h"
+
+Std_ReturnType Rte_Call_Button_Read(boolean *value)
+{
+    IoHwAb_ReadStatusButton(value);   
+    return E_OK;
+}
 
 Std_ReturnType Rte_Write_Led_State(boolean value)
 {
